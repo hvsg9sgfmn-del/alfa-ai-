@@ -241,7 +241,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.1</p>
     </details>
   </div></div>
 </div>
@@ -344,9 +344,10 @@ const clean=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/^\s+/,'');
 async function sse(r,each){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d=='[DONE]')continue;try{each(JSON.parse(d))}catch{}}}}
 async function fail(r,ad){let m='';try{const j=await r.json();m=j.error?.message||j.detail||j.message||j.title||''}catch{}const e=new Error(m||('Hata '+r.status));e.status=r.status;throw e}
 
-const GEM_YEDEK=['gemini-3.5-flash','gemini-flash-latest','gemini-3.5-flash-lite'];
+const GEM_YEDEK=['gemini-3.5-flash','gemini-3.5-flash-lite','gemini-flash-latest','gemini-flash-lite-latest'];
 async function callGemini(msgs,onText,signal,search){const liste=[...new Set([S.models.gemini||DEF.models.gemini,...GEM_YEDEK])];let son;
- for(const md of liste){try{const r=await callGeminiM(md,msgs,onText,signal,search);if(md!=(S.models.gemini||DEF.models.gemini)){S.models.gemini=md;store()}return r}catch(e){son=e;if(e.status!=404||signal.aborted)throw e}}throw son}
+ const ana=S.models.gemini||DEF.models.gemini;let yok=false;
+ for(const md of liste){try{const r=await callGeminiM(md,msgs,onText,signal,search);if(md!=ana&&yok){S.models.gemini=md;store()}return r}catch(e){son=e;if(signal.aborted||![404,429,500,503].includes(e.status))throw e;if(md==ana&&e.status==404)yok=true}}throw son}
 async function callGeminiM(model,msgs,onText,signal,search){
  const contents=msgs.map(m=>{const parts=[{text:m.c}];if(m.b64)parts.push({inline_data:{mime_type:'image/jpeg',data:m.b64}});return{role:m.r=='u'?'user':'model',parts}});
  const body={system_instruction:{parts:[{text:sys()}]},contents};if(search)body.tools=[{google_search:{}}];
@@ -364,7 +365,9 @@ async function callOpenAI(id,msgs,onText,signal){const p=pget(id);if(!canSee(p))
  else await sse(r,j=>{const t=j.choices?.[0]?.delta?.content??j.choices?.[0]?.message?.content;if(t){text+=t;onText(clean(text))}});
  return{text:clean(text),src:[]}}
 function nice(e){const m=String(e.message||'').replace(/\s+/g,' ').slice(0,140);const ek=m&&!/^Hata \d+$/.test(m)?' ('+m+')':'';
- return e.status==429?'kota doldu, biraz sonra tekrar dene':e.status==401?'anahtar kabul edilmedi: sitesinden yeni anahtar alıp baştan yapıştır'+ek:e.status==403?'erişim reddedildi: anahtarın bu modele izni yok ya da hesap onaylanmamış'+ek:e.status==404?'model bulunamadı: Gelişmiş ayarlarda model adı kutusunu boşalt (varsayılana döner)'+ek:e.status==402?'kredi/abonelik bitmiş'+ek:e.status==400?'servis isteği kabul etmedi'+ek:m}
+ return e.status==429?'kota doldu, biraz sonra tekrar dene':e.status==401?'anahtar kabul edilmedi: sitesinden yeni anahtar alıp baştan yapıştır'+ek:e.status==403?'erişim reddedildi: anahtarın bu modele izni yok ya da hesap onaylanmamış'+ek:e.status==404?'model bulunamadı: Gelişmiş ayarlarda model adı kutusunu boşalt (varsayılana döner)'+ek:e.status==402?'kredi/abonelik bitmiş'+ek:e.status==400?'servis isteği kabul etmedi'+ek:e.status==503||e.status==500||e.status==529?'servis şu an çok yoğun, biraz sonra tekrar dene':m}
+const KEY_SIG=[['nvidia',/^nvapi-/],['gemini',/^AIza/],['openrouter',/^sk-or-/],['groq',/^gsk_/],['cerebras',/^csk-/],['huggingface',/^hf_/],['github',/^(github_pat_|ghp_)/]];
+function keyHint(id){const k=keyOf(id);if(!k)return'';const sahip=KEY_SIG.find(([,r])=>r.test(k));if(sahip&&sahip[0]!=id)return' — bu kutudaki anahtar '+nameOf(sahip[0])+' anahtarı, yanlış kutuya yapıştırılmış';const ben=KEY_SIG.find(([i])=>i==id);if(ben&&!ben[1].test(k))return' — '+nameOf(id)+' anahtarı "'+String(ben[1]).replace(/^\/\^\(?|\)?\/$/g,'').split('|')[0]+'" ile başlamalı, bu kutudaki anahtar yanlış';return''}
 async function callOne(id,msgs,onText,signal,search){if(id=='gemini'){try{return await callGemini(msgs,onText,signal,search)}catch(e){if(search&&!signal.aborted&&[400,403,429].includes(e.status))return await callGemini(msgs,onText,signal,false);throw e}}return callOpenAI(id,msgs,onText,signal)}
 
 /* ---------- işlem kartları (her işlem senin onayınla) ---------- */
@@ -521,12 +524,11 @@ async function ask(){busy=true;grow();
  if(resimli){const gor=list.filter(id=>canSee(pget(id)));if(gor.length)list=gor;else if(list.length){list=[];errs.push('Fotoğrafı okuyabilen bir servisin anahtarı yok. Panelden Gemini (ücretsiz) anahtarı ekle.')}}
  const fresh=list.filter(p=>!(COOL[p]>Date.now()));list=fresh.length?[...fresh,...list.filter(p=>!fresh.includes(p))]:list;
  for(const p of list){if(ctrl.signal.aborted)break;text='';stateEl.textContent=nameOf(p)+(search&&p=='gemini'?' · arıyor':'');
-  const sub=new AbortController();const stop=()=>sub.abort();ctrl.signal.addEventListener('abort',stop);let first=false,timedOut=false;
-  const tm=setTimeout(()=>{if(!first){timedOut=true;sub.abort()}},FIRST_MS);
-  try{res=await callOne(p,hist,t=>{first=true;on(t)},sub.signal,search);if(res&&res.text){via=nameOf(p);delete COOL[p];break}errs.push(nameOf(p)+': boş cevap')}
-  catch(e){if(ctrl.signal.aborted)break;const st=timedOut?0:e.status;COOL[p]=Date.now()+(st==429?60e3:st==401||st==403||st==404||st==402?600e3:timedOut?120e3:30e3);errs.push(nameOf(p)+': '+(timedOut?'cevap gecikti, sıradakine geçildi':nice(e)))}
+  const sub=new AbortController();const stop=()=>sub.abort();ctrl.signal.addEventListener('abort',stop);let first=false,timedOut=false,tm=0;const arm=ms=>{clearTimeout(tm);tm=setTimeout(()=>{timedOut=true;sub.abort()},ms)};arm(Math.min(FIRST_MS,25000));
+  try{res=await callOne(p,hist,t=>{first=true;arm(30000);on(t)},sub.signal,search);if(res&&res.text){via=nameOf(p);delete COOL[p];break}errs.push(nameOf(p)+': boş cevap')}
+  catch(e){if(ctrl.signal.aborted)break;const st=timedOut?0:e.status;COOL[p]=Date.now()+(st==429?60e3:st==401||st==403||st==404||st==402?600e3:timedOut?120e3:30e3);errs.push(nameOf(p)+': '+(timedOut?(first?'cevap yarıda kaldı, sıradakine geçildi':'cevap gecikti, sıradakine geçildi'):nice(e)+([401,403].includes(e.status)?keyHint(p):'')))}
   finally{clearTimeout(tm);ctrl.signal.removeEventListener('abort',stop)}}
- let m=null;const txt=res&&res.text?res.text:text;
+ let m=null;const txt=res&&res.text?res.text:text;if(!res&&text&&errs.length)errs.length=0;
  if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m))}
  else if(!ctrl.signal.aborted&&errs.length){b.innerHTML='';for(const t of errs){const p=document.createElement('p');p.className='err';p.textContent=t;b.append(p)}}
  else d.remove();
@@ -600,7 +602,7 @@ $('pSave').onclick=()=>{collect();$('panel').classList.remove('show');toast('Kay
 $('pClose').onclick=()=>$('panel').classList.remove('show');
 $('pTest').onclick=async()=>{collect();const btn=$('pTest');btn.disabled=true;btn.textContent='Test ediliyor…';
  await Promise.all(order().map(async p=>{const e=$('st-'+p);if(!e)return;if(!keyOf(p)){e.className='chipst';e.textContent='boş';return}if(needsBridge(pget(p))){e.className='chipst no';e.textContent='köprü gerekli';return}e.className='chipst';e.textContent='deneniyor…';const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);
-  try{const r=await callOne(p,[{r:'u',c:'Sadece "tamam" yaz.'}],()=>{},c.signal,false);e.className='chipst '+(r.text?'ok':'no');e.textContent=r.text?'çalışıyor':'boş cevap'}catch(x){e.className='chipst no';e.textContent=c.signal.aborted?'zaman aşımı':nice(x).slice(0,60)}clearTimeout(to)}));
+  try{const r=await callOne(p,[{r:'u',c:'Sadece "tamam" yaz.'}],()=>{},c.signal,false);e.className='chipst '+(r.text?'ok':'no');e.textContent=r.text?'çalışıyor':'boş cevap'}catch(x){e.className='chipst no';e.textContent=c.signal.aborted?'zaman aşımı':([401,403].includes(x.status)&&keyHint(p)?'yanlış kutu / yanlış anahtar':nice(x).slice(0,60))}clearTimeout(to)}));
  btn.disabled=false;btn.textContent='Kaydet ve test et'};
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){chats=[];saveChats();cur=newChat();render();delete $('wipe').dataset.sure;$('wipe').textContent='Tüm sohbetleri sil';toast('Silindi')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Emin misin? Tekrar bas'}};
 $('panelBtn').onclick=openPanel;

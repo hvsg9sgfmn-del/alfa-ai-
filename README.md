@@ -7,6 +7,11 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.1
+- Gemini yoğun olduğunda ("high demand") otomatik olarak Gemini 3.5 Flash-Lite ve diğer yedek modellere geçer.
+- Cevap takılırsa (25 sn hiç cevap yok ya da 30 sn duraklama) sıradaki servise geçer; "düşünüyor"da kalmaz.
+- Yanlış kutuya yapıştırılan anahtarı tanır ve söyler (ör. OpenRouter kutusunda Groq anahtarı).
+
 ## Sürüm 3 (Aralık 2026)
 - Gemini'nin varsayılan modeli `gemini-3.5-flash` oldu (`gemini-2.5-flash` kapatıldı). Eski ayar otomatik güncellenir; model bulunamazsa yenisi denenir.
 - Köprü bölümü panelde görünür hale geldi: köprü kodunu kopyalama, köprüyü test etme.
