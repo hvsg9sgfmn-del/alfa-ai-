@@ -7,6 +7,15 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.5: akıcı sesli sohbet
+- Eller serbest: sesli sohbet açılınca hemen dinler, konuşman bitince kendisi gönderir, cevabı okuyunca yine kendisi dinlemeye geçer. Butona basmak gerekmez.
+- Cevap gelirken cümle cümle konuşmaya başlar (beklemeden).
+- Mia konuşurken küreye dokunursan sözünü keser ve seni dinler; dinlerken dokunursan hemen gönderir.
+- Sesli sohbette Mia kısa ve doğal konuşur (madde, başlık, link okumaz).
+- Kapatınca, uygulamadan çıkınca ya da ekran kilitlenince mikrofon ve ses tamamen durur.
+- 3 kez sessizlik olursa dinlemeyi bırakır, dokununca devam eder.
+- Telefonda varsa daha doğal (Gelişmiş/Premium) Türkçe ses seçilir.
+
 ## Sürüm 3.3
 - Anahtar gerektirmeyen "Ücretsiz yedek" servis eklendi; diğer servislerin hepsi çalışmazsa Mia yine cevap verir (fotoğraf dahil).
 - Gemini daha kısa düşünür, Gemini için bekleme süresi 50 saniye.

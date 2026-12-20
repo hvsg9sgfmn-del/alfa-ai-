@@ -158,7 +158,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
 <div class="voice" id="voice" role="dialog" aria-label="Sesli sohbet">
   <div class="top"><b>Sesli sohbet</b><button class="ib" id="vClose" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <button class="orb" id="orb" aria-label="Konuşmak için dokun"></button>
-  <div><p class="vstate" id="vState">Dokun ve konuş</p><p class="vtext" id="vText"></p></div>
+  <div><p class="vstate" id="vState">Dinliyorum…</p><p class="vtext" id="vText"></p></div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -241,7 +241,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.4</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.5</p>
     </details>
   </div></div>
 </div>
@@ -298,7 +298,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 
 /* ---------- Mia'nın beyni: talimat ---------- */
 function sys(){const n=S.name||'Mia',on=PERMS.filter(p=>S.perm[p[0]]).map(p=>p[0]),off=PERMS.filter(p=>!S.perm[p[0]]).map(p=>p[1]);
-return `Sen ${n}'sın: kullanıcının kişisel asistanı. Türkçe konuş. Kısa, net ve doğru cevap ver; önce cevabı söyle. Telefonda okunuyor: basit sorulara 1-3 cümle, uzun konularda başlık ve madde (Markdown). Bilmediğini uydurma; emin değilsen söyle. Kullanıcı "detaylı araştır" derse kapsamlı rapor yaz (Özet, Detaylar, Öneri).
+return (VOICE_MODE?VOICE_NOTE:'')+`Sen ${n}'sın: kullanıcının kişisel asistanı. Türkçe konuş. Kısa, net ve doğru cevap ver; önce cevabı söyle. Telefonda okunuyor: basit sorulara 1-3 cümle, uzun konularda başlık ve madde (Markdown). Bilmediğini uydurma; emin değilsen söyle. Kullanıcı "detaylı araştır" derse kapsamlı rapor yaz (Özet, Detaylar, Öneri).
 
 GÖREVLER: Kullanıcı bir iş yaptırmak isterse önce tek cümleyle ne hazırladığını söyle, sonra her iş için şu biçimde bir blok ekle (JSON, tek satır olabilir):
 \`\`\`islem
@@ -326,6 +326,8 @@ Bugün: ${new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year
 +(S.extra?`\nKullanıcının kalıcı talimatları:\n${S.extra}`:'')}
 
 /* ---------- yapay zeka kaynakları ---------- */
+let VOICE_HOOK=null,VOICE_MODE=false;
+const VOICE_NOTE=`SESLİ SOHBET MODU: Kullanıcıyla şu an sesli, karşılıklı konuşuyorsun; cevabın sesli okunacak. Bir insanla sohbet eder gibi doğal ve sıcak konuş. Genelde 1-3 kısa cümle yeterli; kullanıcı detay isterse biraz uzat. Markdown, madde işareti, başlık, emoji, tablo ve link kullanma. Sayıları ve kısaltmaları okunacak gibi yaz. Konuşmayı canlı tutmak için uygun yerde kısa bir soru sorabilirsin. Kendini tekrar etme, "tabii ki", "harika soru" gibi kalıplarla başlama.\n\n`;
 const COOL={},FIRST_MS=+(localStorage.getItem('alfa-first-ms')||30000);
 const provs=()=>[...PRESETS,...S.custom.map(c=>({...c,custom:true,kisa:c.ad}))];
 const order=()=>provs().map(p=>p.id);
@@ -518,7 +520,7 @@ async function ask(){busy=true;grow();
  const last=cur.msgs[cur.msgs.length-1].c,search=S.search&&SEARCH_RE.test(last);
  const hist=cur.msgs.slice(-24).map(x=>({r:x.r,c:x.c,b64:x.b64}));while(hist.length&&hist[0].r!='u')hist.shift();
  ctrl=new AbortController();let text='',res=null,via='';const errs=[];
- const on=t=>{text=t;b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
+ const on=t=>{text=t;if(VOICE_HOOK)try{VOICE_HOOK(t)}catch{};b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
  let list=S.prov=='auto'?order().filter(p=>keyOf(p)):[S.prov].filter(p=>keyOf(p));
  if(!list.length)errs.push(S.prov=='auto'?'Hiç anahtar yok. Panelden ekle.':nameOf(S.prov)+' için anahtar yok.');
  const resimli=!!cur.msgs[cur.msgs.length-1].b64;
@@ -546,21 +548,54 @@ const toB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(
 
 /* ses (telefonun kendi, ücretsiz) */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function speak(t){return new Promise(res=>{if(!('speechSynthesis' in window))return res();speechSynthesis.cancel();const parts=plain(t).match(/[^.!?\n]+[.!?\n]*/g)||[];let i=0;const tr=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));const next=()=>{if(i>=parts.length)return res();const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='tr-TR';if(tr)u.voice=tr;u.rate=Number(S.rate)||1;u.onend=next;u.onerror=()=>res();speechSynthesis.speak(u)};next()})}
-const orb=$('orb'),vState=$('vState'),vText=$('vText');let rec=null,heard='';
+function speak(t){return new Promise(res=>{if(!('speechSynthesis' in window))return res();speechSynthesis.cancel();const parts=plain(t).match(/[^.!?\n]+[.!?\n]*/g)||[];let i=0;const tr=pickVoice();const next=()=>{if(i>=parts.length)return res();const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='tr-TR';if(tr)u.voice=tr;u.rate=Number(S.rate)||1;u.onend=next;u.onerror=()=>res();speechSynthesis.speak(u)};next()})}
+const orb=$('orb'),vState=$('vState'),vText=$('vText');
+let rec=null,vOn=false,vPhase='idle',silT=0,maxT=0,miss=0,vGen=0,spoken=0,ttsQ=[],ttsBusy=false,streamDone=false,afterTalk=null;
 function vSet(c,t){orb.className='orb '+c;vState.textContent=t}
-function openVoice(){if(!SR){toast('Bu tarayıcıda sesli giriş yok. iPhone\'da Safari, Android\'de Chrome kullan.');return}if(!anyKey()){openPanel();return}$('voice').classList.add('show');vSet('','Dokun ve konuş');vText.textContent=''}
-const closeVoice=()=>{rec?.abort();speechSynthesis.cancel();$('voice').classList.remove('show')};$('vClose').onclick=closeVoice;
-orb.onclick=()=>{if(busy)return;if(speechSynthesis.speaking){speechSynthesis.cancel();vSet('','Dokun ve konuş');return}if(rec){rec.stop();return}
- heard='';vText.textContent='';rec=new SR();rec.lang='tr-TR';rec.interimResults=true;rec.continuous=false;
- rec.onstart=()=>vSet('listen','Dinliyorum…');
- rec.onresult=e=>{let f='',p='';for(const r of e.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));heard=f||heard;vText.textContent=(f+' '+p).trim()};
- rec.onerror=e=>{vSet('',e.error=='not-allowed'?'Mikrofon izni ver':'Duyamadım, tekrar dokun')};
- rec.onend=async()=>{rec=null;const q=(heard||vText.textContent).trim();if(!q){if(orb.classList.contains('listen'))vSet('','Dokun ve konuş');return}vSet('think','Düşünüyorum…');const m=await send(q);if(!m){vSet('','Bir sorun oldu, tekrar dokun');return}
-  const t=plain(strip(m.c));vText.textContent=t.slice(0,400);if(S.autoSpeak){vSet('speak','Konuşuyorum… (durdurmak için dokun)');await speak(t)}
-  if(m.acts&&m.acts.length){closeVoice();toast('Onayın için ekranda hazır')}else vSet('','Dokun ve konuş')};
- try{rec.start()}catch{rec=null}};
-try{speechSynthesis.getVoices()}catch{}
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));return vs.find(v=>/premium|enhanced|neural|natural|geliştirilmiş/i.test(v.name+' '+(v.voiceURI||'')))||vs.find(v=>/yelda|emel|seda/i.test(v.name))||vs[0]||null}catch{return null}}
+const sayable=t=>plain(strip(t)).replace(/https?:\/\/\S+/g,'').replace(/[•–—]/g,', ').replace(/\s+/g,' ');
+/* konuşma kuyruğu: cevap gelirken cümle cümle okur */
+function playNext(g){if(g!==vGen||!vOn)return;if(!ttsQ.length){ttsBusy=false;if(streamDone){const f=afterTalk;afterTalk=null;f&&f()}return}
+ ttsBusy=true;const u=new SpeechSynthesisUtterance(ttsQ.shift());u.lang='tr-TR';const v=pickVoice();if(v)u.voice=v;u.rate=Number(S.rate)||1.05;u.pitch=1;
+ let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(wd);playNext(g)};u.onend=fin;u.onerror=fin;
+ const wd=setTimeout(fin,Math.max(6000,u.text.length*140));speechSynthesis.speak(u)}
+function enqueue(s,g){s=s.trim();if(!s||!/[\p{L}\p{N}]/u.test(s))return;if(vPhase!='speak'){vPhase='speak';vSet('speak','Konuşuyorum… (sözünü kesmek için dokun)')}ttsQ.push(s);if(!ttsBusy)playNext(g)}
+function feed(full,final,g){const p=sayable(full);let rest=p.slice(spoken);
+ for(;;){const m=rest.match(/^[\s\S]*?[.!?…:;](?=\s|$)|^[\s\S]{160,}?[,](?=\s)/);if(!m)break;enqueue(m[0],g);spoken+=m[0].length;rest=p.slice(spoken)}
+ if(final&&rest.trim()){enqueue(rest,g);spoken=p.length}}
+function stopRec(){clearTimeout(silT);clearTimeout(maxT);if(rec){const r=rec;rec=null;r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}}
+function stopTalk(){vGen++;ttsQ=[];ttsBusy=false;afterTalk=null;VOICE_HOOK=null;try{speechSynthesis.cancel()}catch{}}
+/* dinleme: konuşman bitince (kısa sessizlik) kendisi gönderir */
+function listen(){if(!vOn)return;stopRec();vPhase='listen';vSet('listen','Dinliyorum…');vText.textContent='';
+ let fin='',mid='';const r=new SR();rec=r;r.lang='tr-TR';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+ const finish=()=>{if(rec===r)try{r.stop()}catch{}};
+ r.onresult=e=>{fin='';mid='';for(const x of e.results)x.isFinal?fin+=x[0].transcript:mid+=x[0].transcript;vText.textContent=(fin+' '+mid).trim();clearTimeout(silT);silT=setTimeout(finish,mid?1500:900)};
+ r.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){vOn&&(vPhase='idle',vSet('','Mikrofon izni gerekli: dokun ve izin ver'));r.onend=null;rec=null}};
+ r.onend=()=>{if(rec!==r)return;rec=null;clearTimeout(silT);clearTimeout(maxT);if(!vOn)return;const q=(fin+' '+mid).trim();
+  if(!q){if(++miss>=3){vPhase='idle';vSet('','Buradayım. Konuşmak için dokun.');return}return setTimeout(()=>vOn&&vPhase=='listen'&&listen(),200)}
+  miss=0;answer(q)};
+ maxT=setTimeout(finish,45000);
+ try{r.start()}catch{rec=null;vPhase='idle';vSet('','Konuşmak için dokun')}}
+async function answer(q){const g=++vGen;vPhase='think';vSet('think','Düşünüyorum…');vText.textContent=q;spoken=0;ttsQ=[];ttsBusy=false;streamDone=false;
+ VOICE_HOOK=t=>{if(g===vGen)feed(t,false,g)};
+ const m=await send(q);VOICE_HOOK=null;if(g!==vGen||!vOn)return;
+ if(!m){vPhase='idle';vSet('','Bağlantıda sorun oldu. Tekrar denemek için dokun.');return}
+ const acts=m.acts&&m.acts.length;
+ afterTalk=()=>{if(g!==vGen||!vOn)return;if(acts){closeVoice();toast('Onayın için ekranda hazır');return}setTimeout(()=>{if(g===vGen&&vOn)listen()},350)};
+ streamDone=true;feed(m.c,true,g);if(!ttsBusy&&!ttsQ.length){const f=afterTalk;afterTalk=null;f()}}
+function openVoice(){if(!SR){toast('Bu tarayıcıda sesli giriş yok. iPhone\'da Safari, Android\'de Chrome kullan.');return}if(!anyKey()){openPanel();return}
+ vOn=true;VOICE_MODE=true;miss=0;$('voice').classList.add('show');
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{} /* iPhone'da sesi açar */
+ listen()}
+function closeVoice(){if(!vOn&&!$('voice').classList.contains('show'))return;vOn=false;VOICE_MODE=false;stopRec();stopTalk();if(busy)ctrl?.abort();vPhase='idle';$('voice').classList.remove('show')}
+$('vClose').onclick=closeVoice;
+orb.onclick=()=>{if(!vOn){vOn=true;VOICE_MODE=true}
+ if(vPhase=='listen'&&rec){clearTimeout(silT);try{rec.stop()}catch{};return}  /* hemen gönder */
+ if(vPhase=='speak'||vPhase=='think'){stopTalk();if(busy)ctrl?.abort();miss=0;setTimeout(listen,150);return} /* sözünü kes, dinle */
+ miss=0;listen()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)closeVoice()});
+addEventListener('pagehide',closeVoice);addEventListener('blur',()=>{if(vOn&&document.hidden)closeVoice()});
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch{}
 
 /* sohbet listesi */
 const body=document.body;
