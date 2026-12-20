@@ -180,6 +180,12 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
         <button class="btn alt" id="cuAdd">Servisi ekle</button>
       </details>
       <button class="btn" id="pTest" style="width:100%;margin-top:12px">Kaydet ve test et</button>
+    </div>
+
+    <div class="sec"><h3>Köprü <small style="font-weight:400;color:var(--mute)">(NVIDIA Nemotron ve Cerebras için)</small></h3>
+      <p class="hint">Bu iki servis telefondan doğrudan bağlanmaya izin vermiyor. Ücretsiz Cloudflare hesabında bir kez köprü kurarsın, adresini buraya yapıştırırsın. Adımlar: <a id="kurLink" target="_blank" rel="noopener" style="color:var(--link)">KURULUM</a></p>
+      <label class="fld"><span>Köprü adresi</span><input id="sProxy" inputmode="url" placeholder="https://mia-kopru.….workers.dev"></label>
+      <div class="grid2" style="gap:8px"><button class="btn alt" id="kCopy">Köprü kodunu kopyala</button><button class="btn alt" id="kTest">Köprüyü test et</button></div>
       <p class="hint" id="proxyNote" style="margin-top:10px"></p>
     </div>
 
@@ -221,7 +227,6 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <p class="hint" style="margin:14px 0 0">Model adları (boş bırakırsan varsayılan kullanılır)</p>
       <div class="grid2" id="modelsL"></div>
       <label class="tg"><span>Güncel sorularda Google'da ara <small>Gemini ile</small></span><input type="checkbox" id="sSearch"></label>
-      <label class="fld"><span>Köprü adresi <small style="font-weight:400;color:var(--mute)">(Cloudflare kurulumunda otomatik, boş bırak)</small></span><input id="sProxy" inputmode="url"></label>
       <label class="tg"><span>Sesle sorduğumda sesli cevap ver</span><input type="checkbox" id="sAuto"></label>
       <label class="fld"><span>Konuşma hızı</span><select id="sRate"><option value="0.9">Yavaş</option><option value="1">Normal</option><option value="1.15">Hızlı</option></select></label>
       <h3 style="font:700 17px 'Inter Tight',sans-serif;margin:20px 0 0">Fiyat teklifi bilgileri</h3>
@@ -236,6 +241,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3</p>
     </details>
   </div></div>
 </div>
@@ -257,21 +263,21 @@ const I={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"
 /* ---------- ayarlar ---------- */
 const PERMS=[['mail','Mail hazırlama','Mail uygulamanı doldurup açar'],['whatsapp','WhatsApp mesajı','Mesajı yazıp WhatsApp\'ı açar'],['sms','SMS','Mesajı yazıp SMS uygulamasını açar'],['ara','Telefonla arama','Aranacak kişiyi gösterir'],['harita','Yol tarifi','Haritada yol tarifini açar'],['uygulama','Uygulama açma','Kayıtlı uygulamalarını açar'],['teklif','Fiyat teklifi / Excel','Tablo hazırlar, Excel indirir'],['not','Hafızaya kaydetme','Onaylarsan bir bilgiyi hatırlar'],['site','Web sitemi yönetme','SEO denetimi, düzeltme ve yeni sayfa; onayınla uygular']];
 const PRESETS=[
- {id:'nvidia',ad:'NVIDIA Nemotron',kisa:'Nemotron',not:'ana motor',url:'https://integrate.api.nvidia.com/v1/chat/completions',model:'nvidia/nemotron-3.5-super-vl-120b-a12b',link:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…'},
- {id:'gemini',ad:'Google Gemini',kisa:'Gemini',not:'ücretsiz, Google araması yapar',gemini:true,model:'gemini-2.5-flash',link:'https://aistudio.google.com/apikey',ph:'AIza…'},
- {id:'openrouter',ad:'OpenRouter',kisa:'OpenRouter',not:'ücretsiz modeller',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free',link:'https://openrouter.ai/keys',ph:'sk-or-…'},
+ {id:'nvidia',ad:'NVIDIA Nemotron',kisa:'Nemotron',not:'ana motor',url:'https://integrate.api.nvidia.com/v1/chat/completions',model:'nvidia/nemotron-3.5-super-vl-120b-a12b',vision:true,kopru:true,link:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…'},
+ {id:'gemini',ad:'Google Gemini',kisa:'Gemini',not:'ücretsiz, Google araması yapar',gemini:true,vision:true,model:'gemini-3.5-flash',link:'https://aistudio.google.com/apikey',ph:'AIza…'},
+ {id:'openrouter',ad:'OpenRouter',kisa:'OpenRouter',not:'ücretsiz modeller',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free',vision:true,link:'https://openrouter.ai/keys',ph:'sk-or-…'},
  {id:'groq',ad:'Groq',kisa:'Groq',not:'ücretsiz, çok hızlı',url:'https://api.groq.com/openai/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://console.groq.com/keys',ph:'gsk_…'},
- {id:'cerebras',ad:'Cerebras',kisa:'Cerebras',not:'ücretsiz, çok hızlı',url:'https://api.cerebras.ai/v1/chat/completions',model:'gpt-oss-120b',link:'https://cloud.cerebras.ai',ph:'csk-…'},
- {id:'mistral',ad:'Mistral',kisa:'Mistral',not:'ücretsiz deneme planı',url:'https://api.mistral.ai/v1/chat/completions',model:'mistral-small-latest',link:'https://console.mistral.ai/api-keys',ph:''},
+ {id:'cerebras',ad:'Cerebras',kisa:'Cerebras',not:'ücretsiz, çok hızlı',url:'https://api.cerebras.ai/v1/chat/completions',model:'gpt-oss-120b',kopru:true,link:'https://cloud.cerebras.ai',ph:'csk-…'},
+ {id:'mistral',ad:'Mistral',kisa:'Mistral',not:'ücretsiz deneme planı',url:'https://api.mistral.ai/v1/chat/completions',model:'mistral-small-latest',vision:true,link:'https://console.mistral.ai/api-keys',ph:''},
  {id:'huggingface',ad:'Hugging Face',kisa:'Hugging Face',not:'aylık ücretsiz kredi',url:'https://router.huggingface.co/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://huggingface.co/settings/tokens',ph:'hf_…'},
  {id:'sambanova',ad:'SambaNova',kisa:'SambaNova',not:'ücretsiz katman',url:'https://api.sambanova.ai/v1/chat/completions',model:'Meta-Llama-3.3-70B-Instruct',link:'https://cloud.sambanova.ai/apis',ph:''},
  {id:'cohere',ad:'Cohere',kisa:'Cohere',not:'ücretsiz deneme anahtarı',url:'https://api.cohere.ai/compatibility/v1/chat/completions',model:'command-a-03-2025',link:'https://dashboard.cohere.com/api-keys',ph:''},
- {id:'github',ad:'GitHub Models',kisa:'GitHub',not:'ücretsiz, sınırlı',url:'https://models.github.ai/inference/chat/completions',model:'openai/gpt-4.1-mini',link:'https://github.com/settings/personal-access-tokens/new',ph:'github_pat_…',yardim:'İzinlerde "Models: Read" seç'},
- {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'}];
+ {id:'github',ad:'GitHub Models',kisa:'GitHub',not:'ücretsiz, sınırlı',url:'https://models.github.ai/inference/chat/completions',model:'openai/gpt-4.1-mini',vision:true,link:'https://github.com/settings/personal-access-tokens/new',ph:'github_pat_…',yardim:'İzinlerde "Models: Read" seç'},
+ {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'}];
 const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{ad:'',tel:'',mail:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.'},site:{url:'',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:''},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true]))};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-function migrate(o){if(!o)return clone(DEF);const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};s.firm={...DEF.firm,...(o.firm||{})};s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};
+function migrate(o){if(!o)return clone(DEF);const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};if(/^gemini-(1|2)(\.|-)/.test(s.models.gemini||''))s.models.gemini=DEF.models.gemini;s.firm={...DEF.firm,...(o.firm||{})};s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};
  if(o.key&&!s.keys.gemini)s.keys.gemini=o.key;if(o.ghKey&&!s.keys.github)s.keys.github=o.ghKey;if(o.nvKey&&!s.keys.nvidia)s.keys.nvidia=o.nvKey;if(o.abKey&&!s.keys.abacus)s.keys.abacus=o.abKey;if(o.links&&!o.app)s.app=o.links;
  for(const k of['notes','kisi','yer','app','custom'])if(!Array.isArray(s[k]))s[k]=[];return s}
 let S=migrate(load('mia-s',null));
@@ -327,6 +333,9 @@ const keyOf=id=>{const p=pget(id);return p?(p.custom?p.key:S.keys[id])||'':''};
 const modelOf=id=>{const p=pget(id);return p?(p.custom?p.model:(S.models[id]||p.model)):''};
 const urlOf=p=>p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
 const nameOf=id=>pget(id)?.kisa||id;
+const canSee=p=>!!p&&(p.custom||!!p.vision);
+const needsBridge=p=>!!p&&!!p.kopru&&!proxyBase();
+const KURULUM_URL='https://github.com/hvsg9sgfmn-del/alfa-ai-/blob/main/KURULUM.md';
 const anyKey=()=>provs().some(p=>keyOf(p.id));
 const proxyBase=()=>(S.proxy||autoProxy||'').trim().replace(/\/+$/,'');
 const SEARCH_RE=/(bugün|güncel|son dakika|haber|fiyat|piyasa|kur|dolar|euro|altın|borsa|hava durumu|maç|skor|araştır|nerede|en yakın|şu an|şimdi|kaç para|ne kadar)/i;
@@ -335,23 +344,27 @@ const clean=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/^\s+/,'');
 async function sse(r,each){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d=='[DONE]')continue;try{each(JSON.parse(d))}catch{}}}}
 async function fail(r,ad){let m='';try{const j=await r.json();m=j.error?.message||j.detail||j.message||j.title||''}catch{}const e=new Error(m||('Hata '+r.status));e.status=r.status;throw e}
 
-async function callGemini(msgs,onText,signal,search){
+const GEM_YEDEK=['gemini-3.5-flash','gemini-flash-latest','gemini-3.5-flash-lite'];
+async function callGemini(msgs,onText,signal,search){const liste=[...new Set([S.models.gemini||DEF.models.gemini,...GEM_YEDEK])];let son;
+ for(const md of liste){try{const r=await callGeminiM(md,msgs,onText,signal,search);if(md!=(S.models.gemini||DEF.models.gemini)){S.models.gemini=md;store()}return r}catch(e){son=e;if(e.status!=404||signal.aborted)throw e}}throw son}
+async function callGeminiM(model,msgs,onText,signal,search){
  const contents=msgs.map(m=>{const parts=[{text:m.c}];if(m.b64)parts.push({inline_data:{mime_type:'image/jpeg',data:m.b64}});return{role:m.r=='u'?'user':'model',parts}});
  const body={system_instruction:{parts:[{text:sys()}]},contents};if(search)body.tools=[{google_search:{}}];
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.models.gemini||DEF.models.gemini)}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.keys.gemini},body:JSON.stringify(body),signal});
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.keys.gemini},body:JSON.stringify(body),signal});
  if(!r.ok)await fail(r);let text='',src=[];
  await sse(r,j=>{const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought)text+=p.text;for(const g of c?.groundingMetadata?.groundingChunks||[])if(g.web?.uri&&!src.some(s=>s.url==g.web.uri))src.push({url:g.web.uri,title:g.web.title||''});onText(text)});
  return{text,src}}
-async function callOpenAI(id,msgs,onText,signal){const p=pget(id);
+async function callOpenAI(id,msgs,onText,signal){const p=pget(id);if(!canSee(p))msgs=msgs.map(m=>m.b64?{r:m.r,c:m.c+' [fotoğraf eklenmişti]'}:m);
  const messages=[{role:'system',content:sys()},...msgs.map(m=>m.b64&&m.r=='u'?{role:'user',content:[{type:'text',text:m.c},{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+m.b64}}]}:{role:m.r=='u'?'user':'assistant',content:m.c})];
  const pb=proxyBase();const target=urlOf(p);const url=pb?pb+'?u='+encodeURIComponent(target):target;
  let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+keyOf(id)},body:JSON.stringify({model:modelOf(id),messages,stream:true,max_tokens:4096}),signal})}
- catch(e){if(signal.aborted)throw e;const x=new Error(pb?'Köprüye ulaşılamadı. İnternetini kontrol et.':p.ad+' bu adresten doğrudan bağlanmaya izin vermiyor; Alfa AI\'yı Cloudflare kurulumuyla aç (KURULUM.md).');x.status=0;throw x}
+ catch(e){if(signal.aborted)throw e;const x=new Error(pb?'Köprüye ulaşılamadı. İnternetini kontrol et.':p.ad+' tarayıcıdan doğrudan bağlanmaya izin vermiyor; köprü gerekiyor (Panel → Köprü).');x.status=0;throw x}
  if(!r.ok)await fail(r);let text='';
  if(/json/.test(r.headers.get('content-type')||'')&&!/event-stream/.test(r.headers.get('content-type')||'')){const j=await r.json();text=j.choices?.[0]?.message?.content||'';onText(clean(text))}
  else await sse(r,j=>{const t=j.choices?.[0]?.delta?.content??j.choices?.[0]?.message?.content;if(t){text+=t;onText(clean(text))}});
  return{text:clean(text),src:[]}}
-function nice(e){return e.status==429?'kota doldu, biraz sonra tekrar dene':e.status==401||e.status==403?'anahtar geçersiz ya da bu modele izin yok':e.status==404?'model bulunamadı (Gelişmiş ayarlardan model adını kontrol et)':e.status==402?'kredi/abonelik bitmiş':e.message}
+function nice(e){const m=String(e.message||'').replace(/\s+/g,' ').slice(0,140);const ek=m&&!/^Hata \d+$/.test(m)?' ('+m+')':'';
+ return e.status==429?'kota doldu, biraz sonra tekrar dene':e.status==401?'anahtar kabul edilmedi: sitesinden yeni anahtar alıp baştan yapıştır'+ek:e.status==403?'erişim reddedildi: anahtarın bu modele izni yok ya da hesap onaylanmamış'+ek:e.status==404?'model bulunamadı: Gelişmiş ayarlarda model adı kutusunu boşalt (varsayılana döner)'+ek:e.status==402?'kredi/abonelik bitmiş'+ek:e.status==400?'servis isteği kabul etmedi'+ek:m}
 async function callOne(id,msgs,onText,signal,search){if(id=='gemini'){try{return await callGemini(msgs,onText,signal,search)}catch(e){if(search&&!signal.aborted&&[400,403,429].includes(e.status))return await callGemini(msgs,onText,signal,false);throw e}}return callOpenAI(id,msgs,onText,signal)}
 
 /* ---------- işlem kartları (her işlem senin onayınla) ---------- */
@@ -503,6 +516,9 @@ async function ask(){busy=true;grow();
  const on=t=>{text=t;b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
  let list=S.prov=='auto'?order().filter(p=>keyOf(p)):[S.prov].filter(p=>keyOf(p));
  if(!list.length)errs.push(S.prov=='auto'?'Hiç anahtar yok. Panelden ekle.':nameOf(S.prov)+' için anahtar yok.');
+ const resimli=!!cur.msgs[cur.msgs.length-1].b64;
+ if(S.prov=='auto'){const atla=list.filter(id=>needsBridge(pget(id)));if(atla.length&&list.length>atla.length){list=list.filter(id=>!atla.includes(id));errs.push(atla.map(nameOf).join(', ')+': köprü kurulmadığı için atlandı (Panel → Köprü)')}}
+ if(resimli){const gor=list.filter(id=>canSee(pget(id)));if(gor.length)list=gor;else if(list.length){list=[];errs.push('Fotoğrafı okuyabilen bir servisin anahtarı yok. Panelden Gemini (ücretsiz) anahtarı ekle.')}}
  const fresh=list.filter(p=>!(COOL[p]>Date.now()));list=fresh.length?[...fresh,...list.filter(p=>!fresh.includes(p))]:list;
  for(const p of list){if(ctrl.signal.aborted)break;text='';stateEl.textContent=nameOf(p)+(search&&p=='gemini'?' · arıyor':'');
   const sub=new AbortController();const stop=()=>sub.abort();ctrl.signal.addEventListener('abort',stop);let first=false,timedOut=false;
@@ -520,7 +536,8 @@ async function ask(){busy=true;grow();
 $('photoBtn').onclick=()=>file.click();
 file.onchange=()=>{const f=file.files[0];file.value='';if(!f)return;if(!/^image\//.test(f.type)){if(f.size>3e6)return toast('Dosya çok büyük');const fr=new FileReader();fr.onload=()=>{const t=String(fr.result);inp.value=(inp.value?inp.value.trim()+'\n\n':'Bu dosyayı incele:\n\n')+'[Dosya: '+f.name+']\n'+t.slice(0,20000)+(t.length>20000?'\n…(kısaltıldı)':'');grow();toast(f.name+' eklendi')};fr.readAsText(f);return}shrink(f).then(b=>{img=b;$('pvImg').src=URL.createObjectURL(b);$('pv').classList.add('show');grow()})};
 $('pvX').onclick=clearImg;function clearImg(){img=null;$('pv').classList.remove('show');grow()}
-function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
+function isBlank(c){try{const k=document.createElement('canvas');k.width=k.height=48;const g=k.getContext('2d');g.drawImage(c,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let s=0,s2=0,n=0;for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;s+=v;s2+=v*v;n++}const m=s/n;return s2/n-m*m<40}catch{return false}}
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);if(isBlank(c))toast('Bu fotoğraf boş görünüyor (tek renk). Doğru fotoğrafı seçtiğinden emin ol.');c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)})}
 const toB64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(b)});
 
 /* ses (telefonun kendi, ücretsiz) */
@@ -563,7 +580,7 @@ function drawModels(){const M=$('modelsL');M.innerHTML='';for(const p of PRESETS
 const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'],['wToken','token']];
 const F=[['sName','name'],['sExtra','extra'],['sProv','prov'],['sProxy','proxy'],['sRate','rate'],['sKdv','kdv'],['sCur','cur']],FF=[['fAd','ad'],['fTel','tel'],['fMail','mail'],['fVergi','vergi'],['fAdres','adres'],['fNot','not']];
 function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son kontrol: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('sAuto').checked=!!D.autoSpeak;$('sSearch').checked=!!D.search;
- $('proxyNote').textContent=autoProxy?'Köprü hazır: bütün servisler çalışır.':(D.proxy?'Köprü adresi girilmiş.':'Köprü bulunamadı: Nemotron ve bazı servisler için Alfa AI\'yı Cloudflare kurulumuyla aç (KURULUM.md). Gemini, OpenRouter ve Groq her yerde çalışır.');
+ $('kurLink').href=KURULUM_URL;$('proxyNote').textContent=autoProxy?'Köprü hazır: bütün servisler çalışır.':(D.proxy?'Köprü adresi girilmiş. Emin olmak için "Köprüyü test et"e bas.':'Köprü yok: Nemotron ve Cerebras atlanır, diğerleri çalışır.');
  drawPL();$('panel').classList.add('show')}
 function li(main,sub,del){const d=document.createElement('div');d.className='li';const s=document.createElement('span');s.textContent=main;if(sub){const sm=document.createElement('small');sm.textContent=sub;s.append(sm)}const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil: '+main);x.onclick=del;d.append(s,x);return d}
 function drawPL(){const L=(id,arr,f)=>{const e=$(id);e.innerHTML='';if(!arr.length)e.innerHTML='<p class="empty">Henüz yok.</p>';arr.forEach((x,i)=>e.append(li(...f(x),()=>{arr.splice(i,1);drawPL()})))};
@@ -573,17 +590,22 @@ $('cAdd').onclick=()=>{const ad=$('cAd').value.trim();if(!ad)return toast('Ad ya
 $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.trim();if(!ad||!adres)return toast('Ad ve adres yaz');D.yer.push({ad,adres});$('yAd').value=$('yAdres').value='';drawPL()};
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad||!url)return toast('Ad ve adres yaz');if(!/^https?:\/\//i.test(url))url='https://'+url;D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=i.value.trim();const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
+async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
+$('kTest').onclick=async()=>{const u=normProxy($('sProxy').value);$('sProxy').value=u;const n=$('proxyNote');if(!u){n.textContent='Önce köprü adresini yapıştır.';return}n.textContent='Köprü deneniyor…';n.textContent=await pingProxy(u)?'Köprü çalışıyor ✓ Şimdi "Kaydet ve test et"e bas.':'Köprüye ulaşılamadı. Adresi ve KURULUM adımlarını kontrol et.'};
+$('kCopy').onclick=async()=>{try{const r=await fetch('worker.js',{cache:'no-store'});if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());toast('Köprü kodu kopyalandı, Cloudflare\'a yapıştır')}catch{window.open('worker.js','_blank')}};
 $('pSave').onclick=()=>{collect();$('panel').classList.remove('show');toast('Kaydedildi')};
 $('pClose').onclick=()=>$('panel').classList.remove('show');
 $('pTest').onclick=async()=>{collect();const btn=$('pTest');btn.disabled=true;btn.textContent='Test ediliyor…';
- await Promise.all(order().map(async p=>{const e=$('st-'+p);if(!e)return;if(!keyOf(p)){e.className='chipst';e.textContent='boş';return}e.className='chipst';e.textContent='deneniyor…';const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);
+ await Promise.all(order().map(async p=>{const e=$('st-'+p);if(!e)return;if(!keyOf(p)){e.className='chipst';e.textContent='boş';return}if(needsBridge(pget(p))){e.className='chipst no';e.textContent='köprü gerekli';return}e.className='chipst';e.textContent='deneniyor…';const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);
   try{const r=await callOne(p,[{r:'u',c:'Sadece "tamam" yaz.'}],()=>{},c.signal,false);e.className='chipst '+(r.text?'ok':'no');e.textContent=r.text?'çalışıyor':'boş cevap'}catch(x){e.className='chipst no';e.textContent=c.signal.aborted?'zaman aşımı':nice(x).slice(0,60)}clearTimeout(to)}));
  btn.disabled=false;btn.textContent='Kaydet ve test et'};
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){chats=[];saveChats();cur=newChat();render();delete $('wipe').dataset.sure;$('wipe').textContent='Tüm sohbetleri sil';toast('Silindi')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Emin misin? Tekrar bas'}};
 $('panelBtn').onclick=openPanel;
 $('cuAdd').onclick=()=>{const ad=$('cuAd').value.trim(),url=$('cuUrl').value.trim(),key=$('cuKey').value.trim(),model=$('cuModel').value.trim();if(!ad||!/^https:\/\//i.test(url)||!model)return toast('Ad, https ile başlayan adres ve model adı gerekli');collectKeys();D.custom.push({id:'c'+Date.now().toString(36),ad,url,key,model});['cuAd','cuUrl','cuKey','cuModel'].forEach(i=>$(i).value='');drawKeys();drawModels();toast(ad+' eklendi, Kaydet ve test et\'e bas')};
-function collectKeys(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=i.value.trim();const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v})}
+function collectKeys(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v})}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('alfa-ai:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 $('pinSet').onclick=async()=>{const v=$('pinIn').value.trim();if(!/^\d{4,8}$/.test(v))return toast('PIN 4-8 rakam olmalı');S.pin=await sha(v);if(D)D.pin=S.pin;store();$('pinIn').value='';$('pinNote').textContent='PIN açık.';toast('PIN kondu')};
 $('pinDel').onclick=()=>{S.pin='';if(D)D.pin='';store();$('pinNote').textContent='PIN yok.';toast('PIN kaldırıldı')};
