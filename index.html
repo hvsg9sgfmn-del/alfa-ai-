@@ -241,7 +241,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.2</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.3</p>
     </details>
   </div></div>
 </div>
@@ -273,7 +273,8 @@ const PRESETS=[
  {id:'sambanova',ad:'SambaNova',kisa:'SambaNova',not:'ücretsiz katman',url:'https://api.sambanova.ai/v1/chat/completions',model:'Meta-Llama-3.3-70B-Instruct',link:'https://cloud.sambanova.ai/apis',ph:''},
  {id:'cohere',ad:'Cohere',kisa:'Cohere',not:'ücretsiz deneme anahtarı',url:'https://api.cohere.ai/compatibility/v1/chat/completions',model:'command-a-03-2025',link:'https://dashboard.cohere.com/api-keys',ph:''},
  {id:'github',ad:'GitHub Models',kisa:'GitHub',not:'ücretsiz, sınırlı',url:'https://models.github.ai/inference/chat/completions',model:'openai/gpt-4.1-mini',vision:true,link:'https://github.com/settings/personal-access-tokens/new',ph:'github_pat_…',yardim:'İzinlerde "Models: Read" seç'},
- {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'}];
+ {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'},
+ {id:'yedek',ad:'Ücretsiz yedek',kisa:'Yedek',not:'anahtar gerekmez, her zaman açık; diğerleri çalışmazsa devreye girer',url:'https://text.pollinations.ai/openai',model:'openai',vision:true,nokey:true}];
 const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{ad:'',tel:'',mail:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.'},site:{url:'',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:''},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true]))};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
@@ -329,7 +330,7 @@ const COOL={},FIRST_MS=+(localStorage.getItem('alfa-first-ms')||30000);
 const provs=()=>[...PRESETS,...S.custom.map(c=>({...c,custom:true,kisa:c.ad}))];
 const order=()=>provs().map(p=>p.id);
 const pget=id=>provs().find(p=>p.id==id);
-const keyOf=id=>{const p=pget(id);return p?(p.custom?p.key:S.keys[id])||'':''};
+const keyOf=id=>{const p=pget(id);return p?(p.custom?p.key:S.keys[id])||(p.nokey?'free':''):''};
 const modelOf=id=>{const p=pget(id);return p?(p.custom?p.model:(S.models[id]||p.model)):''};
 const urlOf=p=>p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
 const nameOf=id=>pget(id)?.kisa||id;
@@ -576,7 +577,7 @@ function drawKeys(){const L=$('keysL');L.innerHTML='';
   const st=document.createElement('span');st.className='chipst';st.id='st-'+p.id;const v=p.custom?p.key:D.keys[p.id];st.textContent=v?'kayıtlı':'boş';
   const help=document.createElement('small');if(p.link){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.style.color='var(--link)';a.textContent='Anahtar al';help.append(a,document.createTextNode(p.yardim?' · '+p.yardim:''))}else help.textContent=p.url||'';
   const right=document.createElement('span');if(p.custom){const x=document.createElement('button');x.className='btn alt';x.style.cssText='min-height:36px;padding:0 12px;font-size:14px';x.textContent='Sil';x.onclick=()=>{D.custom=D.custom.filter(c=>c.id!=p.id);drawKeys();drawModels()};right.append(x)}
-  const i=document.createElement('input');i.type='password';i.autocomplete='off';i.placeholder=p.ph||'anahtarı yapıştır';i.dataset.k=p.id;i.value=v||'';i.setAttribute('aria-label',p.ad+' anahtarı');
+  if(p.nokey){st.textContent='hazır';w.append(b,st);L.append(w);continue}const i=document.createElement('input');i.type='password';i.autocomplete='off';i.placeholder=p.ph||'anahtarı yapıştır';i.dataset.k=p.id;i.value=v||'';i.setAttribute('aria-label',p.ad+' anahtarı');
   w.append(b,st,help,right,i);L.append(w)}}
 function drawModels(){const M=$('modelsL');M.innerHTML='';for(const p of PRESETS){const l=document.createElement('label');l.className='fld';const s=document.createElement('span');s.textContent=p.ad;const i=document.createElement('input');i.dataset.m=p.id;i.value=D.models[p.id]||'';i.placeholder=p.model;l.append(s,i);M.append(l)}
  const sel=$('sProv');sel.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;sel.append(e)};o('auto','Otomatik: önce Nemotron, olmazsa sıradaki');for(const p of [...PRESETS,...D.custom])o(p.id,'Sadece '+(p.kisa||p.ad));sel.value=D.prov||'auto'}

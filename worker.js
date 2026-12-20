@@ -27,6 +27,7 @@ const IZINLI_SERVISLER = [
   'api.deepseek.com',
   'api.together.xyz',
   'vincen.space',
+  'pollinations.ai',
 ];
 
 const SAYFA_SINIRI = 3_000_000; // web sitesi kontrolünde en fazla 3 MB

@@ -7,6 +7,10 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.3
+- Anahtar gerektirmeyen "Ücretsiz yedek" servis eklendi; diğer servislerin hepsi çalışmazsa Mia yine cevap verir (fotoğraf dahil).
+- Gemini daha kısa düşünür, Gemini için bekleme süresi 50 saniye.
+
 ## Sürüm 3.1
 - Gemini yoğun olduğunda ("high demand") otomatik olarak Gemini 3.5 Flash-Lite ve diğer yedek modellere geçer.
 - Cevap takılırsa (25 sn hiç cevap yok ya da 30 sn duraklama) sıradaki servise geçer; "düşünüyor"da kalmaz.
