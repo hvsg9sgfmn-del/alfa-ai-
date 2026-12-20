@@ -7,6 +7,11 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.7: "Hey Siri, Mia"
+- Panel → "Hey Siri, Mia" ile aç: bağlantı kopyalanır, Kestirmeler'de "URL'leri Aç" ile "Mia" adlı kestirme kurulur. "Hey Siri, Mia" deyince Mia açılır ve dinlemeye başlar.
+- Bağlantıyla açılınca ayarlar ilk seferde onayla yüklenir; GitHub anahtarı bağlantıya konmaz.
+- Android: ana ekran simgesine basılı tutunca "Mia ile konuş" kısayolu.
+
 ## Sürüm 3.6: uygulama açma
 - "Excel'i aç", "mailimi aç", "WhatsApp'ı aç", "Ziraat'i aç" gibi komutlarla uygulama kendiliğinden açılır; şifreyi kullanıcı girer.
 - Hazır uygulamalar: Excel, Word, PowerPoint, Outlook, Gmail, Apple Mail, Yandex Mail, WhatsApp, Telegram, Instagram, YouTube, Facebook, LinkedIn, X, Spotify, Haritalar, Google Haritalar, Drive, Teams, Zoom, Chrome, Takvim, Notlar, Fotoğraflar, Müzik.

@@ -182,6 +182,13 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <button class="btn" id="pTest" style="width:100%;margin-top:12px">Kaydet ve test et</button>
     </div>
 
+    <div class="sec"><h3>"Hey Siri, Mia" ile aç</h3>
+      <p class="hint">iPhone uygulamaların kendi uyandırma sözcüğünü dinlemesine izin vermiyor, "Hey Mia" sadece Siri üzerinden çalışabiliyor. Bir kez kurarsın, sonra <b>"Hey Siri, Mia"</b> dediğinde Mia açılır ve seni hemen dinlemeye başlar. Ekran kilitliyken de çalışır, telefon önce kilidi açmanı ister.</p>
+      <button class="btn" id="siriCopy" style="width:100%;margin:8px 0">Siri bağlantısını kopyala</button>
+      <ol class="hint" style="padding-left:18px;margin:6px 0"><li>Yukarıdaki düğmeye bas, bağlantı kopyalanır.</li><li><b>Kestirmeler</b> uygulamasını aç → sağ üstte <b>+</b> → <b>Eylem Ekle</b> → <b>URL'leri Aç</b> eylemini seç.</li><li>URL kısmına dokun, kopyaladığın bağlantıyı yapıştır.</li><li>Kestirmenin adını <b>Mia</b> yap ve kaydet.</li><li>"Hey Siri, Mia" de. İlk seferde ayarları yükleme sorusuna <b>Tamam</b>, mikrofon iznine <b>İzin Ver</b> de.</li></ol>
+      <p class="hint">Bu kestirme Mia'yı Safari'de açar. Sohbet geçmişin ana ekrandaki Alfa AI'dan ayrı tutulur ama anahtarların ve ayarların aynıdır. Anahtar ya da ayar değiştirirsen bağlantıyı yeniden kopyalayıp kestirmeye yapıştır. Bağlantıda anahtarların var, kimseyle paylaşma. iPhone 15 Pro ve sonrasında bu kestirmeyi yan taraftaki Eylem düğmesine de atayabilirsin. Android'de ana ekrandaki Alfa AI simgesine basılı tut ve "Mia ile konuş"a dokun.</p>
+    </div>
+
     <div class="sec"><h3>Köprü <small style="font-weight:400;color:var(--mute)">(NVIDIA Nemotron ve Cerebras için)</small></h3>
       <p class="hint">Bu iki servis telefondan doğrudan bağlanmaya izin vermiyor. Ücretsiz Cloudflare hesabında bir kez köprü kurarsın, adresini buraya yapıştırırsın. Adımlar: <a id="kurLink" target="_blank" rel="noopener" style="color:var(--link)">KURULUM</a></p>
       <label class="fld"><span>Köprü adresi</span><input id="sProxy" inputmode="url" placeholder="https://mia-kopru.….workers.dev"></label>
@@ -247,7 +254,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.6</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.7</p>
     </details>
   </div></div>
 </div>
@@ -703,6 +710,7 @@ const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“
 function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
+$('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};
 $('kTest').onclick=async()=>{const u=normProxy($('sProxy').value);$('sProxy').value=u;const n=$('proxyNote');if(!u){n.textContent='Önce köprü adresini yapıştır.';return}n.textContent='Köprü deneniyor…';n.textContent=await pingProxy(u)?'Köprü çalışıyor ✓ Şimdi "Kaydet ve test et"e bas.':'Köprüye ulaşılamadı. Adresi ve KURULUM adımlarını kontrol et.'};
 $('kCopy').onclick=async()=>{try{const r=await fetch('worker.js',{cache:'no-store'});if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());toast('Köprü kodu kopyalandı, Cloudflare\'a yapıştır')}catch{window.open('worker.js','_blank')}};
 $('pSave').onclick=()=>{collect();$('panel').classList.remove('show');toast('Kaydedildi')};
@@ -720,13 +728,25 @@ $('pinSet').onclick=async()=>{const v=$('pinIn').value.trim();if(!/^\d{4,8}$/.te
 $('pinDel').onclick=()=>{S.pin='';if(D)D.pin='';store();$('pinNote').textContent='PIN yok.';toast('PIN kaldırıldı')};
 let hiddenAt=0;const lockEl=$('lock');
 function lock(){if(!S.pin)return;lockEl.style.display='flex';$('lockIn').value='';$('lockErr').textContent='';setTimeout(()=>$('lockIn').focus(),50)}
-async function tryUnlock(){if(await sha($('lockIn').value.trim())===S.pin){lockEl.style.display='none'}else{$('lockErr').textContent='PIN yanlış';$('lockIn').value=''}}
+async function tryUnlock(){if(await sha($('lockIn').value.trim())===S.pin){lockEl.style.display='none';if(pendingVoice){pendingVoice=false;openVoice()}}else{$('lockErr').textContent='PIN yanlış';$('lockIn').value=''}}
 $('lockGo').onclick=tryUnlock;$('lockIn').onkeydown=e=>{if(e.key=='Enter')tryUnlock()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S.pin&&hiddenAt&&Date.now()-hiddenAt>300000)lock()});
 $('wTest').onclick=()=>{collect();if(!S.site.url)return toast('Önce site adresini yaz');if(!S.perm.site)return toast('Yetkiler → Web sitemi yönetme açık olmalı');$('panel').classList.remove('show');addAction({tur:'seo'},'Web siteni kontrol ediyorum.')};
 function apply(){$('nameEl').textContent=S.name;inp.placeholder=S.name+"'ya yaz…";document.title='Alfa AI';if(!cur.msgs.length)render()}
 
+/* ---------- Hey Siri ile açılış ---------- */
+const b64u={enc:t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))))};
+const hstr=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+function siriLink(){const o=JSON.parse(JSON.stringify(S));if(o.site)o.site.token='';return new URL('./?ses=1',location.href).href+'#k='+b64u.enc(JSON.stringify(o))}
+let wantVoice=false,pendingVoice=false;
+(()=>{let q;try{q=new URLSearchParams(location.search)}catch{return}wantVoice=q.has('ses');const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+ if(wantVoice||m)history.replaceState(null,'',location.pathname);
+ if(!m)return;try{const raw=b64u.dec(m[1]);const h=hstr(raw);if(localStorage.getItem('mia-imp')===h)return;
+  if(!confirm('Bu bağlantı Alfa AI ayarlarını (anahtarlar dahil) bu tarayıcıya yükleyecek. Bağlantıyı kendi panelinden sen kopyaladıysan Tamam\'a bas.'))return;
+  const tok=S.site&&S.site.token;S=migrate(JSON.parse(raw));if(tok)S.site.token=tok;store();localStorage.setItem('mia-imp',h)}catch{}})();
+
 cur=newChat();apply();render();grow();lock();
+if(wantVoice){if(S.pin&&lockEl.style.display=='flex')pendingVoice=true;else setTimeout(openVoice,500)}
 /* Cloudflare kurulumunda köprü aynı adreste: otomatik bul */
 fetch('api/ping',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(t.trim()=='mia-kopru'){autoProxy=new URL('api',location.href).href}}).catch(()=>{});
 setTimeout(async()=>{if(!S.site.url||!S.perm.site||Date.now()-(S.site.last||0)<7*864e5)return;try{const r=await audit();S.site.last=Date.now();S.site.ozet=`puan ${r.score}/100, ${r.bad.length} sorun`;store();if(r.bad.length)toast(`Web siten kontrol edildi: ${r.bad.length} sorun var. "Siteni kontrol et" de.`)}catch{}},4000);
