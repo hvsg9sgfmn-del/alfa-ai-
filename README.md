@@ -7,6 +7,12 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.6: uygulama açma
+- "Excel'i aç", "mailimi aç", "WhatsApp'ı aç", "Ziraat'i aç" gibi komutlarla uygulama kendiliğinden açılır; şifreyi kullanıcı girer.
+- Hazır uygulamalar: Excel, Word, PowerPoint, Outlook, Gmail, Apple Mail, Yandex Mail, WhatsApp, Telegram, Instagram, YouTube, Facebook, LinkedIn, X, Spotify, Haritalar, Google Haritalar, Drive, Teams, Zoom, Chrome, Takvim, Notlar, Fotoğraflar, Müzik.
+- Bankalar ve e-Devlet: Ziraat, Garanti, İşCep, Akbank, Yapı Kredi, VakıfBank, Halkbank, QNB, Enpara, DenizBank, TEB, ING, Kuveyt Türk, Albaraka, Papara. iPhone'da Kestirmeler ile (Panel → Uygulamalarım'da anlatılıyor), Android'de doğrudan açılır.
+- "Mailimi aç" için hangi mail uygulamasının açılacağı panelden seçilir.
+
 ## Sürüm 3.5: akıcı sesli sohbet
 - Eller serbest: sesli sohbet açılınca hemen dinler, konuşman bitince kendisi gönderir, cevabı okuyunca yine kendisi dinlemeye geçer. Butona basmak gerekmez.
 - Cevap gelirken cümle cümle konuşmaya başlar (beklemeden).
