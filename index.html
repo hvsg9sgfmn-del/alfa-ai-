@@ -72,7 +72,10 @@ main{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .qt td{padding:3px 2px;border-bottom:1px solid var(--line)}
 .qt input{width:100%;border:1px solid transparent;background:none;border-radius:6px;padding:6px;font-size:16px}
 .qt input:focus{border-color:var(--g);background:var(--card);outline:none}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::after{content:'▾';margin-left:auto;padding-left:10px;color:var(--mute);font-size:14px}details[open]>summary::after{content:'▴'}
 .qt .n,.qt td.t{text-align:right}.qt td.t{white-space:nowrap;padding-right:6px}
+.qt .del{width:32px;text-align:center}.qt .del button{border:0;background:none;color:var(--mute);font-size:20px;min-width:32px;min-height:32px;cursor:pointer}
+@media(max-width:560px){.qt{min-width:0}.qt,.qt tbody{display:block}.qt thead{display:none}.qt tr{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:2px 6px;padding:8px 0;border-bottom:1px solid var(--line)}.qt td{border:0;padding:0}.qt td:first-child{grid-column:1/4}.qt td.del{grid-column:4;grid-row:1}.qt td.t{grid-column:1/-1;font-weight:600;padding-top:4px}.qt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute);padding:0 6px}.qt td.t::before{display:inline;padding:0 6px 0 0}}
 .sum{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-top:10px}
 .sum b{font:700 20px "Inter Tight",sans-serif;color:var(--link)}
 .sum span:nth-child(odd){color:var(--mute)}
@@ -269,7 +272,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.8</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.9</p>
     </details>
   </div></div>
 </div>
@@ -386,7 +389,9 @@ function resolveApp(name){const q0=low(name).replace(/[’`]/g,"'").replace(/\s+
  if(c&&c.ios&&!c.banka)return {ad,url:c.ios};
  if(IS_IOS)return {ad,url:shortcutUrl(ad),kisayol:1};
  return c&&c.ios?{ad,url:c.ios}:null}
-function openApp(r){if(!r)return false;try{if(/^https?:/i.test(r.url))window.open(r.url,'_blank','noopener');else location.href=r.url;return true}catch{return false}}
+/* tel:, sms:, uygulama adresleri: sayfayı terk etmeden aç */
+function goUrl(u){try{const a=document.createElement('a');a.href=u;a.rel='noopener';a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000)}catch{try{location.href=u}catch{}}}
+function openApp(r){if(!r)return false;try{if(/^https?:/i.test(r.url))window.open(r.url,'_blank','noopener');else goUrl(r.url);return true}catch{return false}}
 
 /* ---------- Mia'nın beyni: talimat ---------- */
 function sys(){const n=S.name||'Mia',on=PERMS.filter(p=>S.perm[p[0]]).map(p=>p[0]),off=PERMS.filter(p=>!S.perm[p[0]]).map(p=>p[1]);
@@ -436,7 +441,7 @@ const proxyBase=()=>(S.proxy||autoProxy||'').trim().replace(/\/+$/,'');
 const SEARCH_RE=/(bugün|güncel|son dakika|haber|fiyat|piyasa|kur|dolar|euro|altın|borsa|hava durumu|maç|skor|araştır|nerede|en yakın|şu an|şimdi|kaç para|ne kadar)/i;
 const clean=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/^\s+/,'');
 
-async function sse(r,each){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d=='[DONE]')continue;try{each(JSON.parse(d))}catch{}}}}
+async function sse(r,each){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d=='[DONE]')continue;try{each(JSON.parse(d))}catch{}}}const l=buf.trim();if(l.startsWith('data:')){const d=l.slice(5).trim();if(d&&d!='[DONE]')try{each(JSON.parse(d))}catch{}}}
 async function fail(r,ad){let m='';try{const j=await r.json();m=j.error?.message||j.detail||j.message||j.title||''}catch{}const e=new Error(m||('Hata '+r.status));e.status=r.status;throw e}
 
 const GEM_NOTHINK={};const GEM_YEDEK=['gemini-3.5-flash','gemini-3.5-flash-lite','gemini-flash-latest','gemini-flash-lite-latest'];
@@ -485,10 +490,10 @@ function callIntent(text){const t=String(text).trim();if(/araştır/i.test(t))re
 function quickCall(text,ci){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
  cur.msgs.push({r:'u',c:text});const tel=ci.k&&telOnly(ci.k.tel);
  const m={r:'a',c:(tel?`${ci.k.ad} aranıyor.`:`${ci.name} kayıtlı değil, rehberinden seç; bir kez seçince kaydederim, bir dahakine doğrudan ararım.`)+'\n```islem\n'+JSON.stringify({tur:'ara',kime:ci.name})+'\n```'};
- cur.msgs.push(m);cur.updated=Date.now();inp.value='';render();grow();saveChats();if(tel)location.href='tel:'+tel;return Promise.resolve(m)}
+ cur.msgs.push(m);cur.updated=Date.now();inp.value='';render();grow();saveChats();if(tel)goUrl('tel:'+tel);return Promise.resolve(m)}
 /* kart için rehber düğmeleri */
 function rehberBtn(ft,bd,kime,tur,telEl,upd,metinEl,sub){if(telOnly(telEl.value))return;
- if(HAS_CP){const b=document.createElement('button');b.className='btn alt';b.textContent='Rehberden seç';b.onclick=async()=>{const c=await pickContact(kime);if(!c)return;if(!c.tel)return toast('Bu kişide telefon yok');telEl.value=c.tel;upd();rememberContact(kime||c.ad,c);if(sub)sub.textContent=c.ad;b.remove();toast('Kaydedildi, bir dahakine doğrudan bulurum');if(tur=='ara')location.href='tel:'+telOnly(c.tel)};ft.prepend(b);return}
+ if(HAS_CP){const b=document.createElement('button');b.className='btn alt';b.textContent='Rehberden seç';b.onclick=async()=>{const c=await pickContact(kime);if(!c)return;if(!c.tel)return toast('Bu kişide telefon yok');telEl.value=c.tel;upd();rememberContact(kime||c.ad,c);if(sub)sub.textContent=c.ad;b.remove();toast('Kaydedildi, bir dahakine doğrudan bulurum');if(tur=='ara')goUrl('tel:'+telOnly(c.tel))};ft.prepend(b);return}
  if(IOS&&kime&&tur!='whatsapp'){const b=document.createElement('a');b.className='btn alt';b.textContent=tur=='ara'?'Rehberden ara':'Rehberden gönder';b.onclick=()=>{b.href=iosShortcut(tur,kime,metinEl&&metinEl.value)};b.href=iosShortcut(tur,kime,metinEl&&metinEl.value);ft.prepend(b);
   const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent=`iPhone rehberi Kestirmeler ile açılır (ilk sefer: Panel → Kişiler → "iPhone rehberi" kurulumu). İstersen numarayı yukarıya yaz, kaydederim.`;bd.append(p)}
  else if(tur!='whatsapp'){const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent='Bu tarayıcı rehbere izin vermiyor (Android\'de Chrome izin verir). Numarayı yukarıya yaz, kaydederim.';bd.append(p)}}
@@ -521,10 +526,11 @@ function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.class
 
 function quoteCard(d){d.kalemler=(d.kalemler||[]).map(k=>({aciklama:String(k.aciklama||''),birim:String(k.birim||''),miktar:Number(k.miktar)||0,birim_fiyat:Number(k.birim_fiyat)||0}));
  const w=document.createElement('div');w.className='card';
- w.innerHTML=`<div class="hd"><b>${esc(d.baslik||'Fiyat teklifi')}</b><small>${esc(d.musteri?d.musteri+' · ':'')}Fiyatları kontrol et, sonra onayla</small></div><div class="bd"><div class="scroll"><table class="qt"><thead><tr><th style="width:42%">İş kalemi</th><th style="width:12%">Birim</th><th class="n" style="width:14%">Miktar</th><th class="n" style="width:16%">Birim fiyat</th><th class="n">Tutar</th></tr></thead><tbody></tbody></table></div><div class="sum"></div></div><div class="ft"></div>`;
+ w.innerHTML=`<div class="hd"><b>${esc(d.baslik||'Fiyat teklifi')}</b><small>${esc(d.musteri?d.musteri+' · ':'')}Fiyatları kontrol et, sonra onayla</small></div><div class="bd"><div class="scroll"><table class="qt"><thead><tr><th style="width:42%">İş kalemi</th><th style="width:12%">Birim</th><th class="n" style="width:14%">Miktar</th><th class="n" style="width:16%">Birim fiyat</th><th class="n">Tutar</th><th class="del"></th></tr></thead><tbody></tbody></table></div><div class="sum"></div></div><div class="ft"></div>`;
  const tb=w.querySelector('tbody'),sum=w.querySelector('.sum'),ft=w.querySelector('.ft');
  const tot=()=>{const a=d.kalemler.reduce((s,k)=>s+k.miktar*k.birim_fiyat,0),k=a*(Number(S.kdv)||0)/100;sum.innerHTML=`<span>Ara toplam</span><span>${esc(money(a))}</span><span>KDV %${esc(S.kdv)}</span><span>${esc(money(k))}</span><span>Genel toplam</span><b>${esc(money(a+k))}</b>`;tb.querySelectorAll('td.t').forEach((td,i)=>td.textContent=money(d.kalemler[i].miktar*d.kalemler[i].birim_fiyat))};
- d.kalemler.forEach((k,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td><input data-f="aciklama"></td><td><input data-f="birim"></td><td><input class="n" inputmode="decimal" data-f="miktar"></td><td><input class="n" inputmode="decimal" data-f="birim_fiyat"></td><td class="t"></td>';tr.querySelectorAll('input').forEach(e=>{const f=e.dataset.f;e.setAttribute('aria-label',f+' '+(i+1));e.value=typeof k[f]=='number'?String(k[f]).replace('.',','):k[f];e.oninput=()=>{k[f]=(f=='miktar'||f=='birim_fiyat')?num(e.value):e.value;tot();saveChats()}});tb.append(tr)});tot();
+ const rows=()=>{tb.innerHTML='';d.kalemler.forEach((k,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td data-l="İş kalemi"><input data-f="aciklama"></td><td data-l="Birim"><input data-f="birim"></td><td data-l="Miktar"><input class="n" inputmode="decimal" data-f="miktar"></td><td data-l="Birim fiyat"><input class="n" inputmode="decimal" data-f="birim_fiyat"></td><td class="t" data-l="Tutar"></td><td class="del"><button aria-label="Kalemi sil">×</button></td>';const L={aciklama:'İş kalemi',birim:'Birim',miktar:'Miktar',birim_fiyat:'Birim fiyat'};tr.querySelectorAll('input').forEach(e=>{const f=e.dataset.f;e.setAttribute('aria-label',L[f]+' '+(i+1));e.value=typeof k[f]=='number'?String(k[f]).replace('.',','):k[f];e.oninput=()=>{k[f]=(f=='miktar'||f=='birim_fiyat')?num(e.value):e.value;tot();saveChats()}});tr.querySelector('.del button').onclick=()=>{d.kalemler.splice(i,1);rows();saveChats()};tb.append(tr)});tot()};rows();
+ const ek=document.createElement('button');ek.className='btn alt';ek.style.marginTop='8px';ek.textContent='+ Kalem ekle';ek.onclick=()=>{d.kalemler.push({aciklama:'',birim:'adet',miktar:1,birim_fiyat:0});rows();saveChats();const i=tb.querySelectorAll('input[data-f="aciklama"]');i[i.length-1]?.focus()};w.querySelector('.bd').insertBefore(ek,sum);
  const go=document.createElement('button');go.className='btn';go.textContent='Onayla, Excel indir';go.onclick=async()=>{go.disabled=true;try{await excel(d);toast('Excel hazır')}catch(e){toast(e.message||'Excel oluşturulamadı')}go.disabled=false};
  const cp=document.createElement('button');cp.className='btn alt';cp.textContent='Metni kopyala';cp.onclick=async()=>{try{await navigator.clipboard.writeText(quoteText(d));toast('Kopyalandı')}catch{toast('Kopyalanamadı')}};
  ft.append(go,cp);
@@ -729,7 +735,7 @@ async function ask(){busy=true;grow();
   catch(e){if(ctrl.signal.aborted)break;const st=timedOut?0:e.status;COOL[p]=Date.now()+(st==429?60e3:st==401||st==403||st==404||st==402?600e3:timedOut?120e3:30e3);errs.push(nameOf(p)+': '+(timedOut?(first?'cevap yarıda kaldı, sıradakine geçildi':'cevap gecikti, sıradakine geçildi'):nice(e)+([401,403].includes(e.status)?keyHint(p):'')))}
   finally{clearTimeout(tm);ctrl.signal.removeEventListener('abort',stop)}}
  let m=null;const txt=res&&res.text?res.text:text;if(!res&&text&&errs.length)errs.length=0;
- if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}if(S.perm.site&&(m.acts||[]).some(x=>x.tur=='site_ac'))setTimeout(()=>openSite(),VOICE_MODE?900:300);if(S.perm.ara){const aa=(m.acts||[]).find(x=>x.tur=='ara');const kk=aa&&find(S.kisi,cleanName(aa.kime));if(kk&&telOnly(kk.tel))setTimeout(()=>location.href='tel:'+telOnly(kk.tel),VOICE_MODE?900:300)}}
+ if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}if(S.perm.site&&(m.acts||[]).some(x=>x.tur=='site_ac'))setTimeout(()=>openSite(),VOICE_MODE?900:300);if(S.perm.ara){const aa=(m.acts||[]).find(x=>x.tur=='ara');const kk=aa&&find(S.kisi,cleanName(aa.kime));if(kk&&telOnly(kk.tel))setTimeout(()=>goUrl('tel:'+telOnly(kk.tel)),VOICE_MODE?900:300)}}
  else if(!ctrl.signal.aborted&&errs.length){b.innerHTML='';for(const t of errs){const p=document.createElement('p');p.className='err';p.textContent=t;b.append(p)}}
  else d.remove();
  stateEl.textContent='';busy=false;grow();cur.updated=Date.now();saveChats();toEnd();return m}
@@ -796,6 +802,7 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch{}
 /* sohbet listesi */
 const body=document.body;
 $('menuBtn').onclick=()=>{drawList();body.classList.add('open')};$('scrim').onclick=()=>body.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if($('voice').classList.contains('show'))closeVoice();else if($('panel').classList.contains('show'))$('pClose').click();else body.classList.remove('open')});
 $('newBtn').onclick=()=>{if(busy)ctrl?.abort();cur=newChat();render()};
 function drawList(){const L=$('list');L.innerHTML='';const items=chats.filter(c=>c.msgs.length).sort((a,b)=>b.updated-a.updated);if(!items.length)L.innerHTML='<p class="empty">Henüz sohbet yok.</p>';
  for(const c of items){const r=document.createElement('div');r.className='row'+(c===cur?' cur':'');const t=document.createElement('button');t.className='t';t.textContent=c.title;t.onclick=()=>{if(busy)return;cur=c;render();body.classList.remove('open')};const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil');x.onclick=()=>{chats=chats.filter(z=>z!==c);saveChats();if(cur===c){cur=newChat();render()}drawList()};r.append(t,x);L.append(r)}}
@@ -869,7 +876,7 @@ let wantVoice=false,pendingVoice=false;
 cur=newChat();apply();render();grow();lock();if(!IOS)$('iosRehber').style.display='none';
 if(wantVoice){if(S.pin&&lockEl.style.display=='flex')pendingVoice=true;else setTimeout(openVoice,500)}
 /* Cloudflare kurulumunda köprü aynı adreste: otomatik bul */
-fetch('api/ping',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(t.trim()=='mia-kopru'){autoProxy=new URL('api',location.href).href}}).catch(()=>{});
+(/\.github\.io$/.test(location.hostname)?Promise.reject():fetch('api/ping',{cache:'no-store'})).then(r=>r.ok?r.text():'').then(t=>{if(t.trim()=='mia-kopru'){autoProxy=new URL('api',location.href).href}}).catch(()=>{});
 setTimeout(autoScan,4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')setTimeout(autoScan,1500)});
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

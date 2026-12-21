@@ -7,6 +7,14 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.9: genel tarama ve rötuşlar
+- Bütün özellikler Android ve iPhone görünümünde tek tek test edildi (sohbet, yedek servise geçiş, 13 iş kartı, Excel, hafıza, fotoğraf, sesli sohbet, kilit, Siri bağlantısı, sohbet listesi, site taraması, rehberden arama).
+- Fiyat teklifi telefonda alt alta, etiketli görünüyor (sütunlar artık ekrandan taşmıyor); "+ Kalem ekle" ve kalem silme eklendi.
+- Arama ve uygulama açma sayfayı terk etmeden yapılıyor; sohbet kaybolmuyor.
+- Yapay zeka cevabının son parçası bazı servislerde kaybolabiliyordu, düzeltildi.
+- Panelde açılır bölümlere ok işareti; klavyede Esc ile panel, menü ve sesli sohbet kapanıyor.
+- GitHub Pages'te gereksiz köprü yoklaması kaldırıldı.
+
 ## Sürüm 3.8: web sitesi (urasyapı.com) ve telefon rehberi
 - urasyapı.com Mia'ya hazır ekli. "Sitemi aç" ya da "urasyapı'yı aç" deyince site anında açılır (anahtar gerekmez).
 - SEO taraması Google'ın kendi ölçümüyle (PageSpeed: SEO, mobil hız, erişilebilirlik) ve sayfa incelemesiyle yapılır: başlık, açıklama, H1/H2, görsel alt yazıları, canonical, Open Graph, yapısal veri, yerel işletme bilgisi, tıklanınca arayan telefon, sitemap, robots.txt, Search Console etiketi, güvensiz http kaynak.
