@@ -196,8 +196,15 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <p class="hint" id="proxyNote" style="margin-top:10px"></p>
     </div>
 
-    <div class="sec"><h3>2. Kişiler</h3><p class="hint">"Ahmet'e mail at", "Ayşe'yi ara" dediğinde Mia buradan bulur.</p>
+    <div class="sec"><h3>2. Kişiler</h3><p class="hint">"Ahmet'i ara", "Mehmet'e mesaj at" dediğinde Mia önce buraya, yoksa telefon rehberine bakar. Rehberden bir kez seçtiğin kişi buraya kaydedilir, bir dahakine doğrudan aranır.</p>
       <div id="Lkisi"></div>
+      <button class="btn alt" id="cRehber" style="margin:6px 0">Rehberden kişi ekle</button>
+      <details id="iosRehber"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">iPhone rehberi (bir kez kurulur)</summary>
+        <p class="hint">iPhone, web uygulamalarının rehberi okumasına izin vermiyor; Mia rehbere Kestirmeler üzerinden ulaşır. İki kestirme kur, 1-2 dakika:</p>
+        <p class="hint"><b>Mia Ara</b>: Kestirmeler → <b>+</b> → adını <b>Mia Ara</b> yap → <b>Eylem Ekle</b> → <b>Kişileri Bul</b> → <b>Filtre Ekle</b> → "Ad" <b>içerir</b> → değer olarak <b>Kestirme Girdisi</b>'ni seç → altına <b>Listeden Seç</b> → altına <b>Ara</b> (Telefon) ekle. Kestirme Girdisi'nde "Metin" kabul et.</p>
+        <p class="hint"><b>Mia Mesaj</b>: yeni kestirme, adı <b>Mia Mesaj</b> → <b>Metni Böl</b> (Kestirme Girdisi, Özel: <b>|</b>) → <b>Listeden Öğe Al</b> (İlk Öğe) → <b>Kişileri Bul</b> (Ad içerir: Listedeki Öğe) → <b>Listeden Seç</b> → <b>Mesaj Gönder</b>: alıcı Seçilen Öğe, mesaj için yine <b>Listeden Öğe Al</b> (Son Öğe, bölünmüş metinden).</p>
+        <p class="hint">Sonra "Ahmet'i ara" deyince Mia Kestirme'yi çalıştırır, rehberden Ahmet'i bulup arar. Sık aradıklarını numarasıyla yukarıya eklersen kestirmeye gerek kalmaz.</p>
+      </details>
       <div class="add"><input id="cAd" placeholder="Ad"><input id="cMail" placeholder="E-posta" inputmode="email"><input id="cTel" placeholder="Telefon" inputmode="tel"><button class="btn alt" id="cAdd">Ekle</button></div>
     </div>
     <div class="sec"><h3>3. Yerler</h3><p class="hint">"Beni eve götür" dediğinde yol tarifi açılır.</p>
@@ -219,13 +226,21 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <div id="Lnot"></div><div class="add"><input id="nIn" placeholder="Örn: Firmamın adı Uğraş İnşaat"><button class="btn alt" id="nAdd">Ekle</button></div>
     </div>
 
-    <div class="sec"><h3>7. Web sitem</h3><p class="hint">Mia sitenin SEO'sunu denetler, haftada bir kendisi kontrol edip haber verir. Site GitHub'daysa düzeltmeleri ve yeni sayfaları onayınla siteye uygular.</p>
-      <label class="fld"><span>Site adresi</span><input id="wUrl" inputmode="url" placeholder="https://urasyapi.com"></label>
+    <div class="sec"><h3>7. Web sitem</h3><p class="hint">Mia sitenin SEO'sunu Google'ın kendi ölçümüyle (PageSpeed) tarar, eksikleri sana bildirir ve düzeltmeleri hazırlar; <b>sen onaylamadan hiçbir şey değişmez</b>. "Sitemi aç" deyince site açılır.</p>
+      <label class="fld"><span>Site adresi</span><input id="wUrl" inputmode="url" placeholder="https://urasyapı.com"></label>
+      <div class="grid2"><label class="fld"><span>Otomatik tarama</span><select id="wFreq"><option value="1">Her gün</option><option value="7">Haftada bir</option><option value="0">Kapalı</option></select></label><label class="fld"><span>Site düzenleme paneli</span><input id="wEdit" inputmode="url" placeholder="https://vincen.space"></label></div>
+      <label class="tg"><span>Sorun bulunca bildirim gönder <small>telefon bildirimi + uygulama simgesinde sayı</small></span><input type="checkbox" id="wNotify"></label>
+      <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Google bağlantısı (Search Console, PageSpeed)</summary>
+        <p class="hint">Search Console: <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a> → Mülk ekle → <b>URL ön eki</b> → siteni yaz → <b>HTML etiketi</b> yöntemi. Çıkan etiketteki content="…" kodunu buraya yapıştır; Mia etiketi siteye eklemek için onayına sunar, sonra Search Console'da "Doğrula"ya basarsın.</p>
+        <label class="fld"><span>Search Console doğrulama kodu</span><input id="wGsc" autocomplete="off" placeholder="örn. AbC123…"></label>
+        <p class="hint">PageSpeed anahtarı isteğe bağlı: tarama "kota doldu" derse <a href="https://developers.google.com/speed/docs/insights/v5/get-started" target="_blank" rel="noopener">buradan</a> ücretsiz anahtar al.</p>
+        <label class="fld"><span>PageSpeed API anahtarı</span><input id="wPsi" type="password" autocomplete="off" placeholder="AIza… (boş bırakılabilir)"></label>
+      </details>
       <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Değişiklikleri Mia uygulasın (GitHub)</summary>
-        <p class="hint">Sitenin dosyaları GitHub'daysa doldur. Token: GitHub → Settings → Developer settings → Fine-grained token → sadece bu depo → <b>Contents: Read and write</b>.</p>
+        <p class="hint">Sitenin dosyaları GitHub'daysa doldur; onayladığın düzeltmeyi Mia siteye kendisi yazar. Site Vincen gibi bir site yapıcıdaysa boş bırak: Mia düzeltmeyi hazırlar, onaylayınca kopyalanır ve düzenleme paneli açılır. Token: GitHub → Settings → Developer settings → Fine-grained token → sadece bu depo → <b>Contents: Read and write</b>.</p>
         <div class="grid2"><label class="fld"><span>Depo</span><input id="wRepo" placeholder="kullanici/site"></label><label class="fld"><span>Dal</span><input id="wBranch" placeholder="main"></label><label class="fld"><span>Ana dosya</span><input id="wDosya" placeholder="index.html"></label><label class="fld"><span>Token</span><input id="wToken" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
       </details>
-      <button class="btn alt" id="wTest" style="margin-top:8px">Siteyi şimdi kontrol et</button> <span class="hint" id="wNote"></span>
+      <button class="btn alt" id="wTest" style="margin-top:8px">Siteyi şimdi tara</button> <button class="btn alt" id="wOpen" style="margin-top:8px">Siteyi aç</button> <span class="hint" id="wNote"></span>
     </div>
 
     <div class="sec"><h3>8. Kilit</h3><p class="hint">PIN koyarsan Alfa AI her açılışta ve 5 dakika arka planda kaldıktan sonra PIN sorar. Telefonunu başkası alsa bile Mia'ya giremez.</p>
@@ -254,7 +269,7 @@ details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-he
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.7</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 3.8</p>
     </details>
   </div></div>
 </div>
@@ -288,10 +303,10 @@ const PRESETS=[
  {id:'github',ad:'GitHub Models',kisa:'GitHub',not:'ücretsiz, sınırlı',url:'https://models.github.ai/inference/chat/completions',model:'openai/gpt-4.1-mini',vision:true,link:'https://github.com/settings/personal-access-tokens/new',ph:'github_pat_…',yardim:'İzinlerde "Models: Read" seç'},
  {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'},
  {id:'yedek',ad:'Ücretsiz yedek',kisa:'Yedek',not:'anahtar gerekmez, her zaman açık; diğerleri çalışmazsa devreye girer',url:'https://text.pollinations.ai/openai',model:'openai',vision:true,nokey:true}];
-const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{ad:'',tel:'',mail:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.'},site:{url:'',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:''},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
+const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{ad:'',tel:'',mail:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.'},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-function migrate(o){if(!o)return clone(DEF);const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};if(/^gemini-(1|2)(\.|-)/.test(s.models.gemini||''))s.models.gemini=DEF.models.gemini;s.firm={...DEF.firm,...(o.firm||{})};s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};
+function migrate(o){if(!o)return clone(DEF);const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};if(/^gemini-(1|2)(\.|-)/.test(s.models.gemini||''))s.models.gemini=DEF.models.gemini;s.firm={...DEF.firm,...(o.firm||{})};s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};if(!s.site.v2){if(!s.site.url)s.site.url=DEF.site.url;s.site.freq='1';s.site.v2=1}if(!Array.isArray(s.site.bad))s.site.bad=[];if(!Array.isArray(s.site.hist))s.site.hist=[];
  if(o.key&&!s.keys.gemini)s.keys.gemini=o.key;if(o.ghKey&&!s.keys.github)s.keys.github=o.ghKey;if(o.nvKey&&!s.keys.nvidia)s.keys.nvidia=o.nvKey;if(o.abKey&&!s.keys.abacus)s.keys.abacus=o.abKey;if(o.links&&!o.app)s.app=o.links;
  for(const k of['notes','kisi','yer','app','custom'])if(!Array.isArray(s[k]))s[k]=[];return s}
 let S=migrate(load('mia-s',null));
@@ -384,15 +399,15 @@ GÖREVLER: Kullanıcı bir iş yaptırmak isterse önce tek cümleyle ne hazırl
 Türler ve alanları:
 - mail: kime (kişi adı veya e-posta), konu, metin (hitap ve imza dahil, eksiksiz)
 - whatsapp: kime, metin
-- sms: kime, metin
-- ara: kime
+- sms: kime, metin ("X'e mesaj at" deyip mesajı söylemediyse ne yazacağını sor; söylediyse metni düzeltip bloğu üret. Kişiyi uygulama rehberden bulur.)
+- ara: kime (kişinin adı; Kayıtlı kişilerde olmasa da üret, uygulama telefon rehberinden buldurur). "X'i ara" için SADECE bu bloğu üret ve kısaca "arıyorum" de.
 - harita: yer (kayıtlı yer adı ya da açık adres)
 - uygulama: ad (açılacak uygulama: Excel, Word, mail, Gmail, WhatsApp, banka adı, e-Devlet vb.). Kullanıcı "X'i aç", "mailimi aç", "bankamı aç" derse SADECE bu bloğu üret ve kısaca "açıyorum" de; uygulama telefonda kendiliğinden açılır, şifreyi kullanıcı kendisi girer. "Mailimi aç" için ad="mail" yaz. "Bankamı aç" deyip hangi banka olduğunu söylemezse ve kayıtlı tek banka varsa onu yaz, yoksa hangi banka diye sor.
 - teklif: baslik, musteri, kalemler [{aciklama, birim (m², m³, adet, mt, kg, gün, götürü), miktar, birim_fiyat (KDV hariç, Türkiye piyasasına göre makul)}], notlar
 - not: metin (kullanıcı "bunu hatırla" derse)
 Kurallar: Kullanıcı ismi söylediyse aynen "kime" alanına yaz; listede olmasa da blok üret, uygulama soracak. Kendin gönderdiğini/aradığını söyleme; "hazırladım, onayla" de. Şifre, kart veya kimlik bilgisi isteme. Mail okuyamazsın; kullanıcı gelen maili yapıştırırsa cevabını mail bloğu olarak hazırla.
 Açık yetkiler: ${on.join(', ')||'yok'}.${off.length?` Kapalı yetkiler: ${off.join(', ')} — bunlar için blok üretme, kullanıcıya panelden açabileceğini söyle.`:''}
-${S.site.url&&S.perm.site?`WEB SİTESİ: Kullanıcının sitesi ${S.site.url}${S.site.repo?' (kaynak kodu GitHub: '+S.site.repo+', ana dosya '+S.site.dosya+')':''}. Sen bu sitenin SEO uzmanı ve web geliştiricisisin. Kullanıcı siteyi kontrol et, SEO, hata, Google sıralaması gibi bir şey isterse {"tur":"seo"} bloğu üret; uygulama denetim yapıp sonuçları sana gönderecek. Sonuçlar geldiğinde: önce 2-3 cümle genel durum, sonra öncelik sırasıyla sorunlar (Kritik / Önemli / İyileştirme) ve çözümleri. Kaynak kodu verildiyse küçük düzeltmeleri şu blokla hazırla: {"tur":"site_duzenle","dosya":"index.html","aciklama":"...","bul":"dosyada BİREBİR geçen kısa metin","degistir":"yerine gelecek metin"} — her düzeltme ayrı blok, bul benzersiz olsun, en fazla 6 blok. Yeni sayfa ya da baştan site istenirse önce firma, hizmetler, renk ve iletişim bilgilerini sor, sonra her dosya için {"tur":"site_dosya","dosya":"hakkimizda.html","aciklama":"...","icerik":"TAM HTML (SEO etiketleri, mobil uyum, Türkçe)"} üret.${S.site.ozet?' Son otomatik kontrol: '+S.site.ozet:''}\n`:''}REKLAM VE İŞ: Google Ads hesabına doğrudan bağlanamazsın. Kullanıcı reklam raporunu (CSV) ekler ya da rakamları yazarsa tıklama, tıklama oranı, tıklama başı maliyet, dönüşüm ve harcamayı analiz et; boşa giden anahtar kelimeleri, bütçe ve teklif önerilerini, yeni reklam metinlerini (başlık 30, açıklama 90 karakter sınırına uyarak) yaz. İş fikri istenirse kullanıcının sektörüne ve şehrine uygun, maliyet, kazanç tahmini ve ilk adımlarıyla somut fikirler üret.
+${S.site.url&&S.perm.site?siteSys():''}REKLAM VE İŞ: Google Ads hesabına doğrudan bağlanamazsın. Kullanıcı reklam raporunu (CSV) ekler ya da rakamları yazarsa tıklama, tıklama oranı, tıklama başı maliyet, dönüşüm ve harcamayı analiz et; boşa giden anahtar kelimeleri, bütçe ve teklif önerilerini, yeni reklam metinlerini (başlık 30, açıklama 90 karakter sınırına uyarak) yaz. İş fikri istenirse kullanıcının sektörüne ve şehrine uygun, maliyet, kazanç tahmini ve ilk adımlarıyla somut fikirler üret.
 Görsel/video istenirse dosyayı üretemezsin; konuyu ve tarzı sor, sonra ayrıntılı senaryo ve başka araçlarda kullanılacak hazır komut (prompt) yaz.
 Bugün: ${new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})}.`
 +(S.kisi.length?`\nKayıtlı kişiler: ${S.kisi.map(k=>k.ad).join(', ')}.`:'')
@@ -454,14 +469,36 @@ async function callOne(id,msgs,onText,signal,search){if(id=='gemini'){try{return
 /* ---------- işlem kartları (her işlem senin onayınla) ---------- */
 function actions(t){const out=[];for(const m of String(t).matchAll(/```(islem|teklif)\s*([\s\S]*?)```/g)){try{let j=JSON.parse(m[2].trim());if(m[1]=='teklif')j={tur:'teklif',...j};if(Array.isArray(j))out.push(...j);else out.push(j)}catch{}}return out}
 const strip=t=>String(t).replace(/```(islem|teklif)[\s\S]*?(```|$)/g,'').trim();
-const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası'};
+const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası',site_talimat:'Site düzeltmesi',site_ac:'Web sitem'};
+/* ---------- telefon rehberi: "Ahmet'i ara", "Mehmet'e mesaj at" ---------- */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const HAS_CP=!!(navigator.contacts&&navigator.contacts.select);
+const cleanName=n=>String(n||'').trim().replace(/^(hemen|şimdi|lütfen|bana)\s+/i,'').replace(/['’`][a-zçğıöşü]{1,4}$/i,'').trim();
+const telOnly=t=>String(t||'').replace(/[^\d+]/g,'');
+async function pickContact(hint){if(!HAS_CP)return null;try{const r=await navigator.contacts.select(['name','tel'],{multiple:false});if(!r||!r.length)return null;const c=r[0];const tels=c.tel||[];const tel=tels.find(x=>/^(\+?90)?0?5/.test(telOnly(x)))||tels[0]||'';return{ad:(c.name&&c.name[0])||hint||'',tel}}catch{return null}}
+function rememberContact(alias,c){if(!c||!c.tel)return;const ad=cleanName(alias)||c.ad;const k=find(S.kisi,ad);if(k){k.tel=c.tel;if(c.ad&&c.ad!=k.ad)k.tam=c.ad}else S.kisi.push({ad,tel:c.tel,mail:'',...(c.ad&&c.ad!=ad?{tam:c.ad}:{})});store()}
+const iosShortcut=(tur,kime,metin)=>'shortcuts://run-shortcut?name='+encodeURIComponent(tur=='ara'?'Mia Ara':'Mia Mesaj')+'&input=text&text='+encodeURIComponent(tur=='ara'?cleanName(kime):cleanName(kime)+'|'+(metin||''));
+function callIntent(text){const t=String(text).trim();if(/araştır/i.test(t))return null;const m=t.match(/^(.{2,40}?)\s+(ara|arar ?m[ıi]s[ıi]n|arayabilir misin|ara lütfen|arayın)[\s.!?]*$/i);if(!m)return null;
+ const raw=m[1].replace(/^(hemen|şimdi|lütfen|bana)\s+/i,'').trim(),name=cleanName(raw),low=name.toLocaleLowerCase('tr');
+ if(!name||name.split(/\s+/).length>3||/^(beni|onu|bunu|şunu|bunları|şunları|bir|biraz)$/.test(low)||/(google|internet|web|youtube|harita|site|fiyat|ilan|iş |kelime)/.test(low))return null;
+ const k=find(S.kisi,name);if(k&&k.tel)return{name:k.ad,k};if(/^[A-ZÇĞİÖŞÜ]/.test(raw))return{name,k:null};return null}
+function quickCall(text,ci){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
+ cur.msgs.push({r:'u',c:text});const tel=ci.k&&telOnly(ci.k.tel);
+ const m={r:'a',c:(tel?`${ci.k.ad} aranıyor.`:`${ci.name} kayıtlı değil, rehberinden seç; bir kez seçince kaydederim, bir dahakine doğrudan ararım.`)+'\n```islem\n'+JSON.stringify({tur:'ara',kime:ci.name})+'\n```'};
+ cur.msgs.push(m);cur.updated=Date.now();inp.value='';render();grow();saveChats();if(tel)location.href='tel:'+tel;return Promise.resolve(m)}
+/* kart için rehber düğmeleri */
+function rehberBtn(ft,bd,kime,tur,telEl,upd,metinEl,sub){if(telOnly(telEl.value))return;
+ if(HAS_CP){const b=document.createElement('button');b.className='btn alt';b.textContent='Rehberden seç';b.onclick=async()=>{const c=await pickContact(kime);if(!c)return;if(!c.tel)return toast('Bu kişide telefon yok');telEl.value=c.tel;upd();rememberContact(kime||c.ad,c);if(sub)sub.textContent=c.ad;b.remove();toast('Kaydedildi, bir dahakine doğrudan bulurum');if(tur=='ara')location.href='tel:'+telOnly(c.tel)};ft.prepend(b);return}
+ if(IOS&&kime&&tur!='whatsapp'){const b=document.createElement('a');b.className='btn alt';b.textContent=tur=='ara'?'Rehberden ara':'Rehberden gönder';b.onclick=()=>{b.href=iosShortcut(tur,kime,metinEl&&metinEl.value)};b.href=iosShortcut(tur,kime,metinEl&&metinEl.value);ft.prepend(b);
+  const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent=`iPhone rehberi Kestirmeler ile açılır (ilk sefer: Panel → Kişiler → "iPhone rehberi" kurulumu). İstersen numarayı yukarıya yaz, kaydederim.`;bd.append(p)}
+ else if(tur!='whatsapp'){const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent='Bu tarayıcı rehbere izin vermiyor (Android\'de Chrome izin verir). Numarayı yukarıya yaz, kaydederim.';bd.append(p)}}
 function telNorm(t){let d=String(t||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);else if(d.length==10&&d[0]=='5')d='90'+d;return d}
 function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.className='card';
  const k=a.kime!=null?find(S.kisi,a.kime):null;
  w.innerHTML=`<div class="hd"><b>${esc(TITLE[tur]||'İşlem')}</b><small></small></div><div class="bd"></div><div class="ft"></div>`;
  const sub=w.querySelector('small'),bd=w.querySelector('.bd'),ft=w.querySelector('.ft');
  if(!TITLE[tur]){bd.textContent='Bu işlemi tanımadım.';return w}
- if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
+ if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site',site_talimat:'site',site_ac:'site'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
  const field=(lab,val,area,type)=>{const l=document.createElement('label');l.textContent=lab;const e=document.createElement(area?'textarea':'input');if(type)e.type=type;e.value=val??'';l.append(e);bd.append(l);return e};
  const go=(lab,href,ext)=>{const b=document.createElement('a');b.className='btn';b.textContent=lab;b.href=href||'#';if(ext){b.target='_blank';b.rel='noopener'}ft.append(b);return b};
  const copyBtn=get=>{const b=document.createElement('button');b.className='btn alt';b.textContent='Kopyala';b.onclick=async()=>{try{await navigator.clipboard.writeText(get());toast('Kopyalandı')}catch{toast('Kopyalanamadı')}};ft.append(b)};
@@ -469,8 +506,8 @@ function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.class
  if(tur=='mail'){sub.textContent=k?k.ad:(a.kime?a.kime+' (listede yok)':'');const to=field('Kime',k?.mail||(/@/.test(a.kime||'')?a.kime:''),0,'email');to.placeholder='e-posta adresi';const su=field('Konu',a.konu);const tx=field('Metin',a.metin,1);
   const b=go('Onayla, mail uygulamasında aç');const upd=()=>{b.href=`mailto:${encodeURIComponent(to.value.trim())}?subject=${encodeURIComponent(su.value)}&body=${encodeURIComponent(tx.value)}`;b.setAttribute('aria-disabled',to.value.trim()?'false':'true')};[to,su,tx].forEach(e=>e.oninput=upd);upd();copyBtn(()=>`Konu: ${su.value}\n\n${tx.value}`)}
  else if(tur=='whatsapp'||tur=='sms'){sub.textContent=who()+(k?'':' (listede yok)');const tel=field('Telefon',k?.tel||'',0,'tel');tel.placeholder=tur=='whatsapp'?'Boş bırakırsan WhatsApp\'ta kişiyi sen seçersin':'telefon numarası';const tx=field('Mesaj',a.metin,1);
-  const b=go(tur=='whatsapp'?'Onayla, WhatsApp\'ta aç':'Onayla, SMS\'te aç','#',tur=='whatsapp');const upd=()=>{const n=telNorm(tel.value);if(tur=='whatsapp')b.href=`https://wa.me/${n}?text=${encodeURIComponent(tx.value)}`;else{b.href=`sms:${tel.value.replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(tx.value)}`;b.setAttribute('aria-disabled',n?'false':'true')}};[tel,tx].forEach(e=>e.oninput=upd);upd();copyBtn(()=>tx.value)}
- else if(tur=='ara'){sub.textContent=who();const tel=field('Telefon',k?.tel||'',0,'tel');const b=go('Onayla, ara');const upd=()=>{b.href='tel:'+tel.value.replace(/[^\d+]/g,'');b.setAttribute('aria-disabled',tel.value.trim()?'false':'true')};tel.oninput=upd;upd()}
+  const b=go(tur=='whatsapp'?'Onayla, WhatsApp\'ta aç':'Onayla, SMS\'te aç','#',tur=='whatsapp');const upd=()=>{const n=telNorm(tel.value);if(tur=='whatsapp')b.href=`https://wa.me/${n}?text=${encodeURIComponent(tx.value)}`;else{b.href=`sms:${tel.value.replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(tx.value)}`;b.setAttribute('aria-disabled',n?'false':'true')}};[tel,tx].forEach(e=>e.oninput=upd);upd();copyBtn(()=>tx.value);rehberBtn(ft,bd,a.kime,tur,tel,upd,tx,sub);tel.addEventListener('change',()=>{if(a.kime&&telOnly(tel.value))rememberContact(a.kime,{tel:tel.value.trim()})})}
+ else if(tur=='ara'){sub.textContent=who()+(k?'':' (rehberden seç)');const tel=field('Telefon',k?.tel||'',0,'tel');const b=go('Ara');const upd=()=>{b.href='tel:'+telOnly(tel.value);b.setAttribute('aria-disabled',telOnly(tel.value)?'false':'true')};tel.oninput=upd;upd();rehberBtn(ft,bd,a.kime,'ara',tel,upd,null,sub);tel.addEventListener('change',()=>{if(a.kime&&telOnly(tel.value))rememberContact(a.kime,{tel:tel.value.trim()})})}
  else if(tur=='harita'){const y=find(S.yer,a.yer);sub.textContent=y?y.ad:'';const ad=field('Adres',y?.adres||a.yer||'');const b=go('Onayla, yol tarifini aç','#',true);const upd=()=>b.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ad.value);ad.oninput=upd;upd()}
  else if(tur=='uygulama'){const r=resolveApp(a.ad);if(r){sub.textContent=r.ad;const b=go(r.ad+' aç',r.url,/^https?:/i.test(r.url));if(!/^https?:/i.test(r.url))b.onclick=e=>{e.preventDefault();openApp(r)};bd.innerHTML='';const p=document.createElement('p');p.className='st';p.style.margin='0';p.textContent=r.kisayol?`iPhone'da ${r.ad} uygulaması Kestirmeler ile açılır. İlk seferde Kestirmeler'de "${r.ad}" adında "Uygulamayı Aç" kestirmesi kur (Panel → Uygulamalarım'da anlatılıyor). Şifreni uygulamada sen girersin.`:'Açılmadıysa düğmeye dokun. Şifreni uygulamada sen girersin.';bd.append(p)}else{bd.innerHTML='';const p=document.createElement('p');p.className='st';p.style.margin='0';p.textContent=`"${a.ad||''}" bulunamadı. Panel → Uygulamalarım kısmına ekle.`;bd.append(p);ft.remove()}}
  else if(tur=='not'){const tx=field('Hatırlanacak bilgi',a.metin);const b=document.createElement('button');b.className='btn';b.textContent=a._ok?'Kaydedildi':'Onayla, kaydet';b.disabled=!!a._ok;b.onclick=()=>{const v=tx.value.trim();if(!v)return;S.notes.push(v);store();a._ok=1;saveChats();b.textContent='Kaydedildi';b.disabled=true;toast('Hafızaya eklendi')};ft.append(b)}
@@ -478,6 +515,8 @@ function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.class
  else if(tur=='seo')return seoCard(a,w,sub,bd,ft);
  else if(tur=='site_duzenle')return editCard(a,w,sub,bd,ft);
  else if(tur=='site_dosya')return fileCard(a,w,sub,bd,ft);
+ else if(tur=='site_talimat')return guideCard(a,w,sub,bd,ft);
+ else if(tur=='site_ac')return openCard(a,w,sub,bd,ft);
  return w}
 
 function quoteCard(d){d.kalemler=(d.kalemler||[]).map(k=>({aciklama:String(k.aciklama||''),birim:String(k.birim||''),miktar:Number(k.miktar)||0,birim_fiyat:Number(k.birim_fiyat)||0}));
@@ -512,50 +551,130 @@ async function excel(d){const EX=await loadXL();const wb=new EX.Workbook();const
  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
 /* ---------- web sitesi: SEO denetimi, düzeltme, yeni sayfa ---------- */
-async function getText(u){const pb=proxyBase();if(pb){const r=await fetch(pb+'/site?u='+encodeURIComponent(u));if(!r.ok){const e=new Error('Sayfa açılamadı ('+r.status+')');e.status=r.status;throw e}return{text:await r.text(),status:Number(r.headers.get('x-mia-status')||r.status),ms:Number(r.headers.get('x-mia-ms')||0)}}
- const t0=performance.now();const r=await fetch(u);return{text:await r.text(),status:r.status,ms:Math.round(performance.now()-t0)}}
+async function getText(u){const pb=proxyBase();let son='';
+ if(pb){try{const r=await fetch(pb+'/site?u='+encodeURIComponent(u));if(r.ok)return{text:await r.text(),status:Number(r.headers.get('x-mia-status')||r.status),ms:Number(r.headers.get('x-mia-ms')||0),via:'köprü'};son='Sayfa açılamadı ('+r.status+')'}catch(e){son=e.message}}
+ let yedek=null;try{const t0=performance.now();const r=await fetch(u,{cache:'no-store'});const x={text:await r.text(),status:r.status,ms:Math.round(performance.now()-t0),via:'doğrudan'};if(r.ok&&x.text)return x;yedek=x}catch(e){son=son||e.message}
+ /* site izin vermiyorsa (CORS) ücretsiz okuyucu üzerinden sayfanın HTML'ini al */
+ try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),30000);const r=await fetch('https://r.jina.ai/'+u,{headers:{'X-Return-Format':'html'},signal:c.signal});clearTimeout(tm);if(r.ok){const t=await r.text();if(/<(html|head|body|title)/i.test(t))return{text:t,status:200,ms:0,via:'okuyucu'}}son=son||'Okuyucu '+r.status}catch(e){son=son||e.message}
+ if(yedek)return yedek; const e=new Error('Sayfa açılamadı'+(son?' ('+son+')':''));throw e}
 function utf8b64(s){const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)}
 function b64utf8(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+S.site.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+(opt.method?'':'?ref='+encodeURIComponent(S.site.branch||'main')),{...opt,headers:{'Authorization':'Bearer '+S.site.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){let m='';try{m=(await r.json()).message}catch{}const e=new Error(r.status==404?'Dosya ya da depo bulunamadı':r.status==401||r.status==403?'GitHub token geçersiz ya da yazma izni yok':(m||'GitHub hatası '+r.status));e.status=r.status;throw e}return r.json()}
 async function repoFile(p){const j=await gh(p);return{text:b64utf8(j.content||''),sha:j.sha}}
 async function repoPut(path,text,msg,sha){return gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:utf8b64(text),branch:S.site.branch||'main',...(sha?{sha}:{})})})}
-async function audit(){const url=S.site.url;let page=null,err='';try{page=await getText(url)}catch(e){err=e.message}
+const gscCode=v=>{v=String(v||'').trim();const m=v.match(/content=["']([^"']+)["']/i);return(m?m[1]:v).replace(/[<>"'\s]/g,'')};
+const siteHref=()=>{try{return new URL(S.site.url).href}catch{return S.site.url}};
+const psiLink=()=>'https://pagespeed.web.dev/analysis?url='+encodeURIComponent(siteHref());
+const gscLink=()=>{try{return'https://search.google.com/search-console?resource_id='+encodeURIComponent(new URL(S.site.url).origin+'/')}catch{return'https://search.google.com/search-console'}};
+/* Google'ın kendi ölçümü: PageSpeed Insights (Lighthouse) — SEO, hız, erişilebilirlik, en iyi uygulamalar */
+async function psi(url){const base='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(url)+'&strategy=mobile&locale=tr&category=SEO&category=PERFORMANCE&category=ACCESSIBILITY&category=BEST_PRACTICES';
+ const keys=[...new Set([S.site.psi||'','',S.keys.gemini||''])];let son='';
+ for(const k of keys){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),90000);const r=await fetch(base+(k?'&key='+encodeURIComponent(k):''),{signal:c.signal});clearTimeout(tm);const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.lighthouseResult)return parsePsi(j.lighthouseResult);son=j.error?.message||('Hata '+r.status);if(r.status==400)break}catch(e){son=e.name=='AbortError'?'Google ölçümü zaman aşımına uğradı':e.message}}
+ son=son||'Google ölçümü yapılamadı'; throw new Error(/quota|429/i.test(son)?'Google ölçüm kotası doldu (Panel → Web sitem → PageSpeed anahtarı ekle)':/FAILED_DOCUMENT_REQUEST|DNS|ERRORED_DOCUMENT|NO_FCP/i.test(son)?'Google siteye ulaşamadı: '+son.slice(0,120):son.slice(0,160))}
+function parsePsi(lr){const A=lr.audits||{},C=lr.categories||{};const cats={};for(const [k,ad] of[['seo','SEO'],['performance','Hız (mobil)'],['accessibility','Erişilebilirlik'],['best-practices','En iyi uygulamalar']])if(C[k]&&C[k].score!=null)cats[k]={ad,puan:Math.round(C[k].score*100)};
+ const kotu=a=>a&&a.score!=null&&a.score<0.9&&['binary','numeric','metricSavings'].includes(a.scoreDisplayMode);
+ const fails=[];for(const k of['seo','accessibility','best-practices'])for(const r of(C[k]?.auditRefs||[])){const a=A[r.id];if(kotu(a)&&!fails.some(f=>f.id==r.id))fails.push({id:r.id,kat:cats[k]?.ad||k,baslik:a.title,deger:a.displayValue||''})}
+ const opps=Object.entries(A).filter(([,a])=>a.details?.type=='opportunity'&&a.score!=null&&a.score<0.9).map(([id,a])=>({id,baslik:a.title,deger:a.displayValue||''})).slice(0,8);
+ const metrics=[['largest-contentful-paint','En büyük içerik yüklenmesi (LCP)'],['first-contentful-paint','İlk içerik (FCP)'],['total-blocking-time','Takılma süresi (TBT)'],['cumulative-layout-shift','Kayma (CLS)'],['speed-index','Hız endeksi']].filter(([id])=>A[id]).map(([id,ad])=>({ad,deger:A[id].displayValue||'',iyi:(A[id].score??1)>=0.9}));
+ return{cats,fails:fails.slice(0,14),opps,metrics,son:lr.finalDisplayedUrl||lr.finalUrl||''}}
+async function audit(){const url=siteHref();let page=null,err='',google=null,gerr='';
+ const [pr,gr]=await Promise.allSettled([getText(url),psi(url)]);if(pr.status=='fulfilled')page=pr.value;else err=pr.reason.message;if(gr.status=='fulfilled')google=gr.value;else gerr=gr.reason.message;
  let html=page?.text||'';let src='';if(S.site.repo&&S.site.token){try{src=(await repoFile(S.site.dosya||'index.html')).text;if(!html)html=src}catch(e){err=err||e.message}}
- if(!html)throw new Error(err||'Siteye ulaşılamadı. Mia\'yı Cloudflare kurulumuyla aç ya da GitHub bilgilerini gir.');
- const doc=new DOMParser().parseFromString(html,'text/html');const q=s=>doc.querySelector(s),qa=s=>[...doc.querySelectorAll(s)];
- const title=(q('title')?.textContent||'').trim(),desc=(q('meta[name="description"]')?.getAttribute('content')||'').trim(),h1=qa('h1'),imgs=qa('img'),noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim());
- const words=(doc.body?.textContent||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;
- let robots='',sitemap='';const o=new URL(url).origin;try{const rb=await getText(o+'/robots.txt');if(rb.status<400&&!/<html/i.test(rb.text))robots=rb.text}catch{}try{const sm=await getText(o+'/sitemap.xml');if(/<urlset|<sitemapindex/i.test(sm.text))sitemap='var'}catch{}
- const blocked=/Disallow:\s*\/\s*$/m.test(robots);
- const C=[
-  [!!page&&page.status<400,'Site açılıyor',page?('Durum '+page.status+(page.ms?', '+page.ms+' ms':'')):err],
-  [url.startsWith('https://'),'HTTPS (güvenli bağlantı)',url.startsWith('https://')?'':'Adres https ile başlamıyor'],
-  [title.length>=20&&title.length<=65,'Sayfa başlığı (title)',title?`"${title}" (${title.length} karakter, ideal 30-60)`:'Yok'],
-  [desc.length>=70&&desc.length<=160,'Google açıklaması (meta description)',desc?`${desc.length} karakter (ideal 120-155)`:'Yok, Google aramada açıklama boş görünür'],
-  [h1.length==1,'Tek ana başlık (H1)',h1.length+' adet'+(h1[0]?': "'+h1[0].textContent.trim().slice(0,60)+'"':'')],
-  [!!q('meta[name="viewport"]'),'Mobil uyum (viewport)',''],
-  [!!(q('html')?.getAttribute('lang')),'Dil etiketi (lang)',q('html')?.getAttribute('lang')||'Yok'],
-  [noAlt.length==0,'Görsel açıklamaları (alt)',imgs.length?`${imgs.length} görselden ${noAlt.length} tanesinde yok`:'Görsel yok'],
-  [!!q('link[rel="canonical"]'),'Canonical adres',q('link[rel="canonical"]')?.getAttribute('href')||'Yok'],
-  [!!q('meta[property="og:title"]')&&!!q('meta[property="og:image"]'),'Paylaşım görünümü (Open Graph)','WhatsApp ve Facebook paylaşımında başlık ve resim'],
-  [qa('script[type="application/ld+json"]').length>0,'Yapısal veri (Schema.org)','Google\'da firma adı, adres, telefon görünümü için'],
-  [/sitemap/i.test(robots)||!!sitemap,'Site haritası (sitemap.xml)',sitemap?'Var':'Bulunamadı'],
-  [!!robots&&!blocked,'robots.txt',robots?(blocked?'Tüm site Google\'a kapalı!':'Var'):'Bulunamadı'],
-  [words>=300,'İçerik miktarı',words+' kelime (en az 300 önerilir)'],
-  [!!q('link[rel~="icon"]'),'Site simgesi (favicon)',''],
-  [html.length<500000,'Sayfa boyutu',Math.round(html.length/1024)+' KB']];
- const checks=C.map(([ok,label,detail])=>({ok:!!ok,label,detail:String(detail||'')}));const bad=checks.filter(c=>!c.ok);
- return{url,checks,bad,score:Math.round(100*(checks.length-bad.length)/checks.length),title,desc,h1:h1.map(h=>h.textContent.trim()).slice(0,5),src:src||html}}
+ if(!html&&!google)throw new Error((err||gerr||'Siteye ulaşılamadı')+'. İnternet bağlantını ve site adresini kontrol et.');
+ const checks=[];const add=(ok,label,detail)=>checks.push({ok:!!ok,label,detail:String(detail||'')});
+ add(!!page&&page.status<400||(!!google&&!page),'Site açılıyor',page?('Durum '+page.status+(page.ms?', '+page.ms+' ms':'')):(google?'Google açabildi':err));
+ add(url.startsWith('https://'),'HTTPS (güvenli bağlantı)',url.startsWith('https://')?'':'Adres https ile başlamıyor');
+ if(html){const doc=new DOMParser().parseFromString(html,'text/html');const q=s=>doc.querySelector(s),qa=s=>[...doc.querySelectorAll(s)];
+  const title=(q('title')?.textContent||'').trim(),desc=(q('meta[name="description"]')?.getAttribute('content')||'').trim(),h1=qa('h1'),imgs=qa('img'),noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim());
+  const words=(doc.body?.textContent||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;
+  let robots='',sitemap='';const o=new URL(url).origin;try{const rb=await getText(o+'/robots.txt');if(rb.status<400&&!/<html/i.test(rb.text))robots=rb.text}catch{}try{const sm=await getText(o+'/sitemap.xml');if(/<urlset|<sitemapindex/i.test(sm.text))sitemap='var'}catch{}
+  const blocked=/Disallow:\s*\/\s*$/m.test(robots);const ld=qa('script[type="application/ld+json"]').map(s=>s.textContent).join(' ');
+  const gv=(q('meta[name="google-site-verification"]')?.getAttribute('content')||'').trim(),gsc=S.site.gsc;
+  const mixed=qa('img[src^="http:"],script[src^="http:"],link[href^="http:"][rel="stylesheet"],iframe[src^="http:"]').length;
+  add(title.length>=20&&title.length<=65,'Sayfa başlığı (title)',title?`"${title}" (${title.length} karakter, ideal 30-60)`:'Yok');
+  add(desc.length>=70&&desc.length<=160,'Google açıklaması (meta description)',desc?`${desc.length} karakter (ideal 120-155)`:'Yok, Google aramada açıklama boş görünür');
+  add(h1.length==1,'Tek ana başlık (H1)',h1.length+' adet'+(h1[0]?': "'+h1[0].textContent.trim().slice(0,60)+'"':''));
+  add(qa('h2').length>=2,'Alt başlıklar (H2)',qa('h2').length+' adet');
+  add(!!q('meta[name="viewport"]'),'Mobil uyum (viewport)','');
+  add(!!(q('html')?.getAttribute('lang')),'Dil etiketi (lang)',q('html')?.getAttribute('lang')||'Yok');
+  add(noAlt.length==0,'Görsel açıklamaları (alt)',imgs.length?`${imgs.length} görselden ${noAlt.length} tanesinde yok`:'Görsel yok');
+  add(!!q('link[rel="canonical"]'),'Canonical adres',q('link[rel="canonical"]')?.getAttribute('href')||'Yok');
+  add(!!q('meta[property="og:title"]')&&!!q('meta[property="og:image"]'),'Paylaşım görünümü (Open Graph)','WhatsApp ve Facebook paylaşımında başlık ve resim');
+  add(!!ld,'Yapısal veri (Schema.org)','Google\'da firma adı, adres, telefon görünümü için');
+  add(/LocalBusiness|HomeAndConstructionBusiness|GeneralContractor|Organization/i.test(ld),'Yerel işletme bilgisi (LocalBusiness)','Haritalar ve "yakınımdaki" aramalar için');
+  add(!!q('a[href^="tel:"]'),'Tıklayınca arayan telefon','Mobilde "Ara" düğmesi müşteri getirir');
+  add(/sitemap/i.test(robots)||!!sitemap,'Site haritası (sitemap.xml)',sitemap?'Var':'Bulunamadı');
+  add(!!robots&&!blocked,'robots.txt',robots?(blocked?'Tüm site Google\'a kapalı!':'Var'):'Bulunamadı');
+  add(gsc?gv==gsc:!!gv,'Google Search Console bağlantısı',gsc?(gv==gsc?'Doğrulama etiketi sitede':'Doğrulama etiketi sitede yok, eklenmeli'):(gv?'Etiket var':'Panel → Web sitem → Google bağlantısı'));
+  add(mixed==0,'Karışık içerik (http kaynak)',mixed?mixed+' kaynak güvensiz http ile yükleniyor':'');
+  add(words>=300,'İçerik miktarı',words+' kelime (en az 300 önerilir)');
+  add(!!q('link[rel~="icon"]'),'Site simgesi (favicon)','');
+  add(html.length<500000,'Sayfa boyutu',Math.round(html.length/1024)+' KB');
+  var meta={title,desc,h1:h1.map(h=>h.textContent.trim()).slice(0,5)}}
+ else add(false,'Sayfa içeriği okunamadı',(err||'Sayfa boş döndü')+'. Google ölçümü yine de yapıldı');
+ if(google){const c=google.cats;if(c.seo)add(c.seo.puan>=90,'Google SEO puanı',c.seo.puan+'/100');if(c.performance)add(c.performance.puan>=70,'Google mobil hız puanı',c.performance.puan+'/100');if(c.accessibility)add(c.accessibility.puan>=85,'Erişilebilirlik puanı',c.accessibility.puan+'/100');if(c['best-practices'])add(c['best-practices'].puan>=85,'En iyi uygulamalar puanı',c['best-practices'].puan+'/100')}
+ else add(false,'Google ölçümü (PageSpeed)',gerr);
+ const bad=checks.filter(c=>!c.ok);
+ return{url,checks,bad,score:Math.round(100*(checks.length-bad.length)/checks.length),...(meta||{title:'',desc:'',h1:[]}),src:src||html,google,via:page?.via||''}}
 const can=()=>!!(S.site.repo&&S.site.token);
 const done=(ft,t)=>{ft.innerHTML='';const s=document.createElement('span');s.className='st';s.style.color='var(--link)';s.textContent=t;ft.append(s)};
+function saveScan(r){const eski=S.site.bad||[];S.site.last=Date.now();S.site.ozet=`puan ${r.score}/100, ${r.bad.length} sorun`;S.site.bad=r.bad.map(c=>c.label);S.site.hist=[...(S.site.hist||[]),{t:Date.now(),p:r.score}].slice(-30);store();
+ try{r.bad.length?navigator.setAppBadge?.(r.bad.length):navigator.clearAppBadge?.()}catch{}return r.bad.filter(c=>!eski.includes(c.label))}
+function reportText(r){return`Site tarama sonuçları (${r.url}):\nPuan: ${r.score}/100\n`+r.checks.map(c=>(c.ok?'[TAMAM] ':'[SORUN] ')+c.label+(c.detail?': '+c.detail:'')).join('\n')
+ +(r.google?`\n\nGoogle ölçümü (mobil): `+Object.values(r.google.cats).map(c=>c.ad+' '+c.puan).join(', ')+(r.google.fails.length?'\nGoogle\'ın bulduğu sorunlar:\n'+r.google.fails.map(f=>'- ['+f.kat+'] '+f.baslik+(f.deger?' ('+f.deger+')':'')).join('\n'):'')+(r.google.opps.length?'\nHız fırsatları:\n'+r.google.opps.map(f=>'- '+f.baslik+(f.deger?' ('+f.deger+')':'')).join('\n'):'')+(r.google.metrics.length?'\nÖlçümler: '+r.google.metrics.map(m=>m.ad+' '+m.deger).join(', '):''):'')
+ +`\nBaşlık: ${r.title}\nAçıklama: ${r.desc}\nH1: ${(r.h1||[]).join(' | ')}`+(S.site.gsc?`\nSearch Console doğrulama etiketi: <meta name="google-site-verification" content="${S.site.gsc}">`:'')}
 function seoCard(a,w,sub,bd,ft){sub.textContent=S.site.url||'Site adresi yok';
  if(!S.site.url){bd.innerHTML='<p class="st" style="margin:0">Panel → Web sitem kısmına site adresini yaz.</p>';ft.remove();return w}
- const show=r=>{bd.innerHTML='';const h=document.createElement('p');h.style.cssText='margin:0 0 8px;font:700 22px "Inter Tight",sans-serif;color:var(--link)';h.textContent=`SEO puanı ${r.score}/100`;bd.append(h);for(const c of r.checks){const p=document.createElement('p');p.style.cssText='margin:6px 0;font-size:15px';p.textContent=(c.ok?'✓ ':'✗ ')+c.label+(c.detail?' — '+c.detail:'');if(!c.ok)p.style.color='var(--coral)';bd.append(p)}};
- const run=async()=>{ft.innerHTML='<span class="st">Kontrol ediliyor…</span>';try{const r=await audit();a._r={score:r.score,checks:r.checks};S.site.last=Date.now();S.site.ozet=`puan ${r.score}/100, ${r.bad.length} sorun`;store();saveChats();show(r);ft.innerHTML='';
-   const b=document.createElement('button');b.className='btn';b.textContent=can()?'Mia düzeltmeleri hazırlasın':'Mia rapor ve çözüm yazsın';b.onclick=()=>{b.disabled=true;const info=`Site kontrol sonuçları (${r.url}):\nPuan: ${r.score}/100\n`+r.checks.map(c=>(c.ok?'[TAMAM] ':'[SORUN] ')+c.label+(c.detail?': '+c.detail:'')).join('\n')+`\nBaşlık: ${r.title}\nAçıklama: ${r.desc}\nH1: ${r.h1.join(' | ')}\n`+(can()?`\nKaynak dosya (${S.site.dosya}), ilk 18000 karakter:\n\`\`\`html\n${r.src.slice(0,18000)}\n\`\`\`\nDüzeltmeleri site_duzenle blokları olarak hazırla.`:'\nKaynak koduna erişimim yok; düzeltilmiş kod parçalarını yaz.');send(info)};ft.append(b)}
+ const line=(t,col,size)=>{const p=document.createElement('p');p.style.cssText='margin:6px 0;font-size:'+(size||15)+'px'+(col?';color:'+col:'');p.textContent=t;bd.append(p);return p};
+ const show=r=>{bd.innerHTML='';const h=document.createElement('p');h.style.cssText='margin:0 0 8px;font:700 22px "Inter Tight",sans-serif;color:var(--link)';h.textContent=`SEO puanı ${r.score}/100`;bd.append(h);
+  const g=r.google;if(g&&Object.keys(g.cats).length)line('Google: '+Object.values(g.cats).map(c=>c.ad+' '+c.puan).join(' · '),'var(--mute)',14);
+  for(const c of r.checks)line((c.ok?'✓ ':'✗ ')+c.label+(c.detail?' — '+c.detail:''),c.ok?'':'var(--coral)');
+  if(g&&(g.fails.length||g.opps.length)){const d=document.createElement('details');d.innerHTML='<summary style="min-height:40px;display:flex;align-items:center;font-weight:600">Google\'ın bulduğu ayrıntılar ('+(g.fails.length+g.opps.length)+')</summary>';for(const f of[...g.fails,...g.opps]){const p=document.createElement('p');p.style.cssText='margin:5px 0;font-size:14px';p.textContent='• '+f.baslik+(f.deger?' — '+f.deger:'');d.append(p)}bd.append(d)}
+  if(g&&g.metrics.length)line(g.metrics.map(m=>m.ad+': '+m.deger).join(' · '),'var(--mute)',13);
+  const lk=document.createElement('p');lk.style.cssText='margin:8px 0 0;font-size:14px';lk.innerHTML=`<a href="${esc(psiLink())}" target="_blank" rel="noopener">Google PageSpeed raporu</a> · <a href="${esc(gscLink())}" target="_blank" rel="noopener">Search Console</a> · <a href="${esc(siteHref())}" target="_blank" rel="noopener">Siteyi aç</a>`;bd.append(lk)};
+ const fixBtn=r=>{const b=document.createElement('button');b.className='btn';b.textContent='Mia eksikleri düzeltmeye hazırlasın';b.onclick=()=>{b.disabled=true;const src=r.src||'';
+   send(reportText(r)+(src?`\n\nSitenin HTML kodu${can()?' ('+S.site.dosya+')':''}, ilk 18000 karakter:\n\`\`\`html\n${src.slice(0,18000)}\n\`\`\``:'')+'\n\n'+(can()?'Sorunları öncelik sırasıyla açıkla, düzeltmeleri site_duzenle blokları olarak hazırla.':'Sorunları öncelik sırasıyla açıkla, her düzeltmeyi site_talimat bloğu olarak hazırla (site bir site yapıcıda, kodu ben yapıştıracağım).'))};ft.append(b)};
+ const run=async()=>{ft.innerHTML='<span class="st">Taranıyor… Google ölçümü 30-60 saniye sürebilir.</span>';try{const r=await audit();a._r={score:r.score,checks:r.checks,google:r.google,url:r.url,title:r.title,desc:r.desc,h1:r.h1};saveScan(r);saveChats();show(r);ft.innerHTML='';if(r.bad.length)fixBtn(r);else done(ft,'Sorun bulunmadı.');const t=document.createElement('button');t.className='btn alt';t.textContent='Yeniden tara';t.onclick=run;ft.append(t)}
   catch(e){ft.innerHTML='';const p=document.createElement('span');p.className='err';p.textContent=e.message;ft.append(p);const t=document.createElement('button');t.className='btn alt';t.textContent='Tekrar dene';t.onclick=run;ft.append(t)}};
- if(a._r)show(a._r);const b=document.createElement('button');b.className='btn';b.textContent=a._r?'Yeniden kontrol et':'Kontrolü başlat';b.onclick=run;ft.append(b);if(!a._r&&a._auto){a._auto=0;setTimeout(run,50)}
+ if(a._r){show(a._r);if(a._r.checks.some(c=>!c.ok))fixBtn({...a._r,src:''});}const b=document.createElement('button');b.className=a._r?'btn alt':'btn';b.textContent=a._r?'Yeniden tara':'Taramayı başlat';b.onclick=run;ft.append(b);if(!a._r&&a._auto){a._auto=0;setTimeout(run,50)}
  return w}
+/* site yapıcıdaki (Vincen vb.) site için: onaylayınca kopyalanır ve düzenleme paneli açılır */
+function guideCard(a,w,sub,bd,ft){sub.textContent=S.site.url||'';
+ const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent=a.aciklama||'';bd.append(p);if(a.metin)pre(bd,'Yapılacak',a.metin,'var(--link)');if(a.kod)pre(bd,'Eklenecek kod',a.kod,'#2f9e5b');
+ const all=()=>[a.metin,a.kod].filter(Boolean).join('\n\n');
+ if(a._ok){done(ft,'Onaylandı. Düzenleyicide yapıştırıp yayınladıktan sonra "siteyi tekrar tara" de.');const t=document.createElement('button');t.className='btn alt';t.textContent='Yapıldı, tekrar tara';t.onclick=()=>addAction({tur:'seo'},'Siteni yeniden tarıyorum.');ft.append(t);return w}
+ const b=document.createElement('button');b.className='btn';b.textContent='Onayla, kopyala ve düzenleyiciyi aç';b.onclick=()=>{const u=S.site.duzenleyici||'https://vincen.space';navigator.clipboard?.writeText(all()).then(()=>toast('Kopyalandı, düzenleyicide yapıştır')).catch(()=>toast('Kopyalanamadı, metni elle seç'));try{window.open(u,'_blank','noopener')}catch{}a._ok=1;saveChats();w.replaceWith(cardEl(a))};ft.append(b);
+ const c=document.createElement('button');c.className='btn alt';c.textContent='Sadece kopyala';c.onclick=async()=>{try{await navigator.clipboard.writeText(all());toast('Kopyalandı')}catch{}};ft.append(c);
+ return w}
+function openCard(a,w,sub,bd,ft){const u=siteHref();sub.textContent=String(S.site.url).replace(/^https?:\/\//,'').replace(/\/$/,'');
+ const p=document.createElement('p');p.className='st';p.style.margin='0';p.textContent='Açılmadıysa düğmeye dokun.';bd.append(p);
+ const b=document.createElement('a');b.className='btn';b.textContent='Siteyi aç';b.href=u;b.target='_blank';b.rel='noopener';ft.append(b);
+ const t=document.createElement('button');t.className='btn alt';t.textContent='SEO taraması yap';t.onclick=()=>addAction({tur:'seo'},'Web siteni tarıyorum. Google ölçümü 30-60 saniye sürebilir.');ft.append(t);
+ const g=document.createElement('a');g.className='btn alt';g.textContent='Search Console';g.href=gscLink();g.target='_blank';g.rel='noopener';ft.append(g);
+ return w}
+function openSite(u){u=u||siteHref();try{window.open(u,'_blank','noopener')}catch{}}
+function siteOpenIntent(t){t=String(t).toLocaleLowerCase('tr').trim();if(t.length>70||/(kontrol|seo|tara|denetle|düzelt|analiz|hata|eksik|rapor|incele|geliştir|ekle|değiştir|yaz)/.test(t))return false;
+ return/(web ?site|sitem|siteyi|siteni|sitemiz|internet sitem|urasyap|uras yap|uraş yap)/.test(t)&&/(^|\s)a[çc](ar m[ıi]s[ıi]n|abilir misin|sana|)\s*[.!?]*$/.test(t)}
+function quickOpen(text){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
+ cur.msgs.push({r:'u',c:text});const m={r:'a',c:'Siteni açıyorum.\n```islem\n{"tur":"site_ac"}\n```'};cur.msgs.push(m);cur.updated=Date.now();inp.value='';render();grow();saveChats();openSite();return Promise.resolve(m)}
+function siteSys(){const g=can(),u=siteHref();
+ return`WEB SİTESİ: Kullanıcının sitesi ${u}${g?' (kaynak kodu GitHub: '+S.site.repo+', ana dosya '+S.site.dosya+')':' (bir site yapıcıda barındırılıyor, düzenleme paneli '+(S.site.duzenleyici||'vincen.space')+'; kodu kullanıcı yapıştırır)'}. Sen bu sitenin SEO uzmanı ve web geliştiricisisin.
+- Kullanıcı "sitemi aç", "urasyapı'yı aç" derse SADECE {"tur":"site_ac"} bloğu üret ve "açıyorum" de.
+- Siteyi kontrol et, tara, SEO, hata, eksik, Google sıralaması gibi bir şey isterse {"tur":"seo"} bloğu üret; uygulama Google ölçümüyle tarayıp sonuçları sana gönderecek.
+- Sonuçlar geldiğinde: önce 2-3 cümle genel durum, sonra öncelik sırasıyla sorunlar (Kritik / Önemli / İyileştirme) ve her birinin çözümü. Sonra düzeltmeleri hazırla (en fazla 6 blok, her düzeltme ayrı blok).
+${g?'- Düzeltme bloğu: {"tur":"site_duzenle","dosya":"index.html","aciklama":"...","bul":"dosyada BİREBİR geçen kısa metin","degistir":"yerine gelecek metin"} — bul benzersiz olsun. Uygulama, kullanıcı onaylayınca GitHub\'a yazar.':'- Düzeltme bloğu: {"tur":"site_talimat","aciklama":"kısa başlık","metin":"site düzenleyicisinde yapılacak işin adım adım tarifi ya da düzenleyicinin yapay zekasına yapıştırılacak tam talimat","kod":"eklenecek HTML/meta/JSON-LD kodu (varsa, eksiksiz)"}. Kullanıcı onaylayınca kopyalanır ve düzenleme paneli açılır.'}
+- Yeni sayfa ya da baştan site istenirse önce firma, hizmetler, renk ve iletişim bilgilerini sor, sonra {"tur":"site_dosya","dosya":"hakkimizda.html","aciklama":"...","icerik":"TAM HTML (SEO etiketleri, mobil uyum, Türkçe)"} üret.
+- Hiçbir değişikliği "yaptım" ya da "uyguladım" diye anlatma; "hazırladım, onaylarsan uygulanır" de.${S.site.gsc?'\n- Google Search Console doğrulama kodu: '+S.site.gsc+'. Sitede <meta name="google-site-verification" content="'+S.site.gsc+'"> yoksa ilk düzeltme olarak bunu <head> içine eklet; sonra kullanıcıya Search Console\'da "Doğrula"ya basmasını ve site haritasını (sitemap.xml) göndermesini söyle.':'\n- Search Console bağlı değil: uygun yerde kullanıcıya Panel → Web sitem → Google bağlantısı adımını öner.'}${S.site.ozet?'\n- Son otomatik tarama: '+S.site.ozet+(S.site.bad.length?' (sorunlar: '+S.site.bad.join(', ')+')':''):''}\n`}
+/* otomatik tarama: zamanı gelince tarar, yeni sorun varsa rapor sohbeti açar ve bildirir */
+async function autoScan(){if(!S.site.url||!S.perm.site||autoScan.on)return;const gun=Number(S.site.freq??1);if(!gun||Date.now()-(S.site.last||0)<gun*864e5-36e5)return;autoScan.on=1;
+ try{const ilk=!S.site.last;const r=await audit();const yeni=saveScan(r);if(!r.bad.length)return;if(!ilk&&!yeni.length)return;
+  const c=newChat();c.title='Site raporu · '+new Date().toLocaleDateString('tr-TR');const act={tur:'seo',_r:{score:r.score,checks:r.checks,google:r.google,url:r.url,title:r.title,desc:r.desc,h1:r.h1}};
+  const msg=`Siteni taradım: puan ${r.score}/100, ${r.bad.length} eksik${yeni.length&&!ilk?' ('+yeni.length+' yeni: '+yeni.map(x=>x.label).join(', ')+')':''}. Düzeltmeleri hazırlamamı istersen aşağıdaki düğmeye dokun; sen onaylamadan hiçbir şey değişmez.`;
+  c.msgs.push({r:'a',c:msg+'\n```islem\n{"tur":"seo"}\n```',acts:[act]});chats.unshift(c);saveChats();
+  if(!cur.msgs.length&&!busy){cur=c;render()}else toast(`Web sitende ${r.bad.length} eksik var. Sohbetlerde "Site raporu"na bak.`);
+  if(S.site.bildir!==false&&'Notification' in window&&Notification.permission=='granted'){try{const reg=await navigator.serviceWorker?.getRegistration();const o={body:msg.split('. ')[0]+'.',icon:'icon-192.png',badge:'icon-192.png',tag:'mia-site',data:{url:location.href}};reg?reg.showNotification('Mia · Web siten',o):new Notification('Mia · Web siten',o)}catch{}}}
+ catch{}finally{autoScan.on=0}}
 function pre(bd,lab,t,col){const l=document.createElement('div');l.style.cssText='font-size:13px;font-weight:600;color:var(--mute);margin-top:6px';l.textContent=lab;const p=document.createElement('pre');p.style.cssText='margin:4px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid '+col+';border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto';p.textContent=t||'';bd.append(l,p)}
 function editCard(a,w,sub,bd,ft){sub.textContent=a.dosya||S.site.dosya||'index.html';
  const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent=a.aciklama||'';bd.append(p);pre(bd,'Şu an',a.bul,'var(--coral)');pre(bd,'Yeni hali',a.degistir,'#2f9e5b');
@@ -588,7 +707,7 @@ inp.oninput=grow;
 inp.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();send()}};
 sendBtn.onclick=()=>busy?ctrl?.abort():(inp.value.trim()||img)?send():openVoice();
 
-async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
+async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;if(!img&&S.site.url&&S.perm.site&&siteOpenIntent(text))return quickOpen(text);let ci;if(!img&&S.perm.ara&&(ci=callIntent(text)))return quickCall(text,ci);if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
  const m={r:'u',c:text||'Bu fotoğrafa bak.'};if(img){m.img=URL.createObjectURL(img);m.b64=await toB64(img);clearImg()}
  if(!cur.msgs.length){cur.title=(text||'Fotoğraf').slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
  cur.msgs.push(m);inp.value='';render();return ask()}
@@ -610,7 +729,7 @@ async function ask(){busy=true;grow();
   catch(e){if(ctrl.signal.aborted)break;const st=timedOut?0:e.status;COOL[p]=Date.now()+(st==429?60e3:st==401||st==403||st==404||st==402?600e3:timedOut?120e3:30e3);errs.push(nameOf(p)+': '+(timedOut?(first?'cevap yarıda kaldı, sıradakine geçildi':'cevap gecikti, sıradakine geçildi'):nice(e)+([401,403].includes(e.status)?keyHint(p):'')))}
   finally{clearTimeout(tm);ctrl.signal.removeEventListener('abort',stop)}}
  let m=null;const txt=res&&res.text?res.text:text;if(!res&&text&&errs.length)errs.length=0;
- if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}}
+ if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}if(S.perm.site&&(m.acts||[]).some(x=>x.tur=='site_ac'))setTimeout(()=>openSite(),VOICE_MODE?900:300);if(S.perm.ara){const aa=(m.acts||[]).find(x=>x.tur=='ara');const kk=aa&&find(S.kisi,cleanName(aa.kime));if(kk&&telOnly(kk.tel))setTimeout(()=>location.href='tel:'+telOnly(kk.tel),VOICE_MODE?900:300)}}
  else if(!ctrl.signal.aborted&&errs.length){b.innerHTML='';for(const t of errs){const p=document.createElement('p');p.className='err';p.textContent=t;b.append(p)}}
  else d.remove();
  stateEl.textContent='';busy=false;grow();cur.updated=Date.now();saveChats();toEnd();return m}
@@ -693,21 +812,22 @@ function drawKeys(){const L=$('keysL');L.innerHTML='';
   w.append(b,st,help,right,i);L.append(w)}}
 function drawModels(){const M=$('modelsL');M.innerHTML='';for(const p of PRESETS){const l=document.createElement('label');l.className='fld';const s=document.createElement('span');s.textContent=p.ad;const i=document.createElement('input');i.dataset.m=p.id;i.value=D.models[p.id]||'';i.placeholder=p.model;l.append(s,i);M.append(l)}
  const sel=$('sProv');sel.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;sel.append(e)};o('auto','Otomatik: önce Nemotron, olmazsa sıradaki');for(const p of [...PRESETS,...D.custom])o(p.id,'Sadece '+(p.kisa||p.ad));sel.value=D.prov||'auto'}
-const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'],['wToken','token']];
+const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'],['wToken','token'],['wFreq','freq'],['wEdit','duzenleyici'],['wGsc','gsc'],['wPsi','psi']];
 const F=[['sName','name'],['sExtra','extra'],['sProv','prov'],['sProxy','proxy'],['sRate','rate'],['sKdv','kdv'],['sCur','cur']],FF=[['fAd','ad'],['fTel','tel'],['fMail','mail'],['fVergi','vergi'],['fAdres','adres'],['fNot','not']];
-function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son kontrol: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('sAuto').checked=!!D.autoSpeak;$('sSearch').checked=!!D.search;
+function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son tarama: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('wNotify').checked=D.site.bildir!==false;$('sAuto').checked=!!D.autoSpeak;$('sSearch').checked=!!D.search;
  $('kurLink').href=KURULUM_URL;$('proxyNote').textContent=autoProxy?'Köprü hazır: bütün servisler çalışır.':(D.proxy?'Köprü adresi girilmiş. Emin olmak için "Köprüyü test et"e bas.':'Köprü yok: Nemotron ve Cerebras atlanır, diğerleri çalışır.');
  drawPL();$('panel').classList.add('show')}
 function li(main,sub,del){const d=document.createElement('div');d.className='li';const s=document.createElement('span');s.textContent=main;if(sub){const sm=document.createElement('small');sm.textContent=sub;s.append(sm)}const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil: '+main);x.onclick=del;d.append(s,x);return d}
 function drawPL(){const L=(id,arr,f)=>{const e=$(id);e.innerHTML='';if(!arr.length)e.innerHTML='<p class="empty">Henüz yok.</p>';arr.forEach((x,i)=>e.append(li(...f(x),()=>{arr.splice(i,1);drawPL()})))};
  L('Lkisi',D.kisi,x=>[x.ad,[x.mail,x.tel].filter(Boolean).join(' · ')]);L('Lyer',D.yer,x=>[x.ad,x.adres]);L('Lapp',D.app,x=>[x.ad,x.url||'Kestirme ile açılır']);$('sMailApp').value=D.mailApp||'Apple Mail';L('Lnot',D.notes,x=>[x,'']);
  const P=$('perms');P.innerHTML='';for(const [k,t,s] of PERMS){const l=document.createElement('label');l.className='tg';l.innerHTML=`<span>${esc(t)}<small>${esc(s)}</small></span>`;const c=document.createElement('input');c.type='checkbox';c.checked=!!D.perm[k];c.onchange=()=>D.perm[k]=c.checked;l.append(c);P.append(l)}}
+$('cRehber').onclick=async()=>{if(!HAS_CP){toast(IOS?'iPhone\'da: aşağıdaki "iPhone rehberi" adımlarını izle ya da numarayı elle ekle':'Bu tarayıcı rehbere izin vermiyor; Android\'de Chrome kullan');return}try{const r=await navigator.contacts.select(['name','tel'],{multiple:true});let n=0;for(const c of r||[]){const tel=(c.tel||[])[0];const ad=(c.name||[])[0];if(!tel||!ad)continue;const k=find(D.kisi,ad);if(k)k.tel=tel;else D.kisi.push({ad,tel,mail:''});n++}drawPL();if(n)toast(n+' kişi eklendi, Kaydet\'e bas')}catch{}};
 $('cAdd').onclick=()=>{const ad=$('cAd').value.trim();if(!ad)return toast('Ad yaz');D.kisi.push({ad,mail:$('cMail').value.trim(),tel:$('cTel').value.trim()});['cAd','cMail','cTel'].forEach(i=>$(i).value='');drawPL()};
 $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.trim();if(!ad||!adres)return toast('Ad ve adres yaz');D.yer.push({ad,adres});$('yAd').value=$('yAdres').value='';drawPL()};
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad)return toast('Uygulamanın adını yaz');if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url;if(url&&!SAFE_URL(url))return toast('Bu adres kullanılamaz');D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
 const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
 $('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};
@@ -731,7 +851,8 @@ function lock(){if(!S.pin)return;lockEl.style.display='flex';$('lockIn').value='
 async function tryUnlock(){if(await sha($('lockIn').value.trim())===S.pin){lockEl.style.display='none';if(pendingVoice){pendingVoice=false;openVoice()}}else{$('lockErr').textContent='PIN yanlış';$('lockIn').value=''}}
 $('lockGo').onclick=tryUnlock;$('lockIn').onkeydown=e=>{if(e.key=='Enter')tryUnlock()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S.pin&&hiddenAt&&Date.now()-hiddenAt>300000)lock()});
-$('wTest').onclick=()=>{collect();if(!S.site.url)return toast('Önce site adresini yaz');if(!S.perm.site)return toast('Yetkiler → Web sitemi yönetme açık olmalı');$('panel').classList.remove('show');addAction({tur:'seo'},'Web siteni kontrol ediyorum.')};
+$('wTest').onclick=()=>{collect();if(!S.site.url)return toast('Önce site adresini yaz');if(!S.perm.site)return toast('Yetkiler → Web sitemi yönetme açık olmalı');$('panel').classList.remove('show');addAction({tur:'seo'},'Web siteni tarıyorum. Google ölçümü 30-60 saniye sürebilir.')};
+$('wOpen').onclick=()=>{const u=$('wUrl').value.trim();if(!u)return toast('Önce site adresini yaz');openSite(/^https?:/i.test(u)?u:'https://'+u)};
 function apply(){$('nameEl').textContent=S.name;inp.placeholder=S.name+"'ya yaz…";document.title='Alfa AI';if(!cur.msgs.length)render()}
 
 /* ---------- Hey Siri ile açılış ---------- */
@@ -745,11 +866,12 @@ let wantVoice=false,pendingVoice=false;
   if(!confirm('Bu bağlantı Alfa AI ayarlarını (anahtarlar dahil) bu tarayıcıya yükleyecek. Bağlantıyı kendi panelinden sen kopyaladıysan Tamam\'a bas.'))return;
   const tok=S.site&&S.site.token;S=migrate(JSON.parse(raw));if(tok)S.site.token=tok;store();localStorage.setItem('mia-imp',h)}catch{}})();
 
-cur=newChat();apply();render();grow();lock();
+cur=newChat();apply();render();grow();lock();if(!IOS)$('iosRehber').style.display='none';
 if(wantVoice){if(S.pin&&lockEl.style.display=='flex')pendingVoice=true;else setTimeout(openVoice,500)}
 /* Cloudflare kurulumunda köprü aynı adreste: otomatik bul */
 fetch('api/ping',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(t.trim()=='mia-kopru'){autoProxy=new URL('api',location.href).href}}).catch(()=>{});
-setTimeout(async()=>{if(!S.site.url||!S.perm.site||Date.now()-(S.site.last||0)<7*864e5)return;try{const r=await audit();S.site.last=Date.now();S.site.ozet=`puan ${r.score}/100, ${r.bad.length} sorun`;store();if(r.bad.length)toast(`Web siten kontrol edildi: ${r.bad.length} sorun var. "Siteni kontrol et" de.`)}catch{}},4000);
+setTimeout(autoScan,4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')setTimeout(autoScan,1500)});
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

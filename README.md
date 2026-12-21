@@ -7,6 +7,16 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 3.8: web sitesi (urasyapı.com) ve telefon rehberi
+- urasyapı.com Mia'ya hazır ekli. "Sitemi aç" ya da "urasyapı'yı aç" deyince site anında açılır (anahtar gerekmez).
+- SEO taraması Google'ın kendi ölçümüyle (PageSpeed: SEO, mobil hız, erişilebilirlik) ve sayfa incelemesiyle yapılır: başlık, açıklama, H1/H2, görsel alt yazıları, canonical, Open Graph, yapısal veri, yerel işletme bilgisi, tıklanınca arayan telefon, sitemap, robots.txt, Search Console etiketi, güvensiz http kaynak.
+- Otomatik tarama her gün (panelden haftalık ya da kapalı yapılabilir). Yeni eksik çıkınca "Site raporu" sohbeti açılır, telefona bildirim gelir, simgede sorun sayısı görünür.
+- "Mia eksikleri düzeltmeye hazırlasın" → Mia her düzeltmeyi ayrı kart olarak hazırlar. Sen onaylamadan hiçbir şey değişmez. Site GitHub'daysa onaylayınca Mia kendisi yazar; Vincen gibi bir site yapıcıdaysa onaylayınca düzeltme kopyalanır ve düzenleme paneli açılır.
+- Google Search Console bağlantısı: Panel → Web sitem → Google bağlantısı.
+- "Ahmet'i ara", "Hasan'ı ara": kayıtlı kişiyse hemen arar. Değilse Android'de rehberden seçersin (bir kez seçilen kaydedilir, sonra doğrudan arar), iPhone'da "Mia Ara" kestirmesiyle rehberden bulur.
+- "Mehmet'e mesaj at …": mesaj hazırlanır, kişi rehberden bulunur, SMS ya da WhatsApp açılır.
+- Panel → Kişiler → "Rehberden kişi ekle" (Android).
+
 ## Sürüm 3.7: "Hey Siri, Mia"
 - Panel → "Hey Siri, Mia" ile aç: bağlantı kopyalanır, Kestirmeler'de "URL'leri Aç" ile "Mia" adlı kestirme kurulur. "Hey Siri, Mia" deyince Mia açılır ve dinlemeye başlar.
 - Bağlantıyla açılınca ayarlar ilk seferde onayla yüklenir; GitHub anahtarı bağlantıya konmaz.
