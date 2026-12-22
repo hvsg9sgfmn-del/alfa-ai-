@@ -124,6 +124,9 @@ footer{flex:none;background:var(--bg);padding:10px calc(env(safe-area-inset-righ
 .fld{display:block;margin:10px 0}
 .fld span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px}
+/* tutar kutusu kısayolu */
+.qt .binler button{padding:0 9px;font-size:13px}
+.binler{display:flex!important;gap:6px;margin:6px 0 0!important}.binler button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:600;color:var(--link)}
 .fld textarea{min-height:90px;resize:vertical}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
 .tg:last-child{border-bottom:0}
@@ -303,7 +306,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.2</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.3</p>
     </details>
   </div></div>
 </div>
@@ -358,7 +361,22 @@ function md(t){let out='';String(t).split('```').forEach((p,i)=>{if(i%2){out+='<
 const plain=t=>String(t).replace(/```[\s\S]*?```/g,' ').replace(/[#*`>_|]/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
 const money=(n,c)=>(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(c||S.cur);
 /* 1.250,50 · 1250,5 · 1.250 (bin) · 12.5 */
-const num=v=>{v=String(v??'').replace(/[^\d.,-]/g,'');if(v.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)?n:0};
+const num=v=>{v=String(v??'');const b=v.toLocaleLowerCase('tr').match(/^\s*([\d.,]+)?\s*(buçuk|bucuk)?\s*(bin|milyon)(?![a-zçğıöşü])\s*([\d.,]+)?/);if(b)return Math.round(((b[1]?num(b[1]):1)+(b[2]?.5:0))*(b[3]=='bin'?1e3:1e6)*100+(b[4]?num(b[4])*100:0))/100;v=v.replace(/[^\d.,-]/g,'');if(v.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)?n:0};
+/* para: "15,000" ve "15,000.50" da on beş bin okunur (miktarda 15,125 ondalıktır, o yüzden ayrı) */
+const paraNum=v=>{const t=String(v??'').replace(/[^\d.,-]/g,'');return/^-?\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(t)&&!/bin|milyon/i.test(v)?parseFloat(t.replace(/,/g,'')):num(v)};
+const paraYaz=n=>n===''||n==null?'':(Number(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:2});
+/* tutar kutuları (data-para): yazarken 15000 → 15.000; "10 bin" → 10.000 */
+document.addEventListener('input',e=>{const x=e.target;if(!x.dataset||x.dataset.para==null)return;const v=x.value;if(/[^\d.,\s₺]/.test(v))return;
+ if(e.inputType=='insertText'&&e.data=='.'&&/^\d+\.$/.test(v.trim())){x._nokta=1;return}
+ if(x._nokta&&/^\d+\.\d{0,2}$/.test(v.trim())&&!/^delete/.test(e.inputType||''))return;x._nokta=0;
+ let t;if(e.inputType=='insertFromPaste'||e.inputType=='insertReplacementText'){t=paraYaz(paraNum(v));x.value=t;return}
+ const son=(x.selectionStart==null?v.length:x.selectionStart),sag=v.slice(son).replace(/[^\d,]/g,'').length;const k=v.replace(/[^\d,]/g,''),c=k.indexOf(',');let tam=(c<0?k:k.slice(0,c)).replace(/^0+(?=\d)/,'');const ond=c<0?'':','+k.slice(c+1).replace(/,/g,'').slice(0,2);if(!tam&&ond)tam='0';
+ t=tam.replace(/\B(?=(\d{3})+$)/g,'.')+ond;if(t==v)return;x.value=t;let p=t.length,n=0;while(p>0&&n<sag){p--;if(/[\d,]/.test(t[p]))n++}try{x.setSelectionRange(p,p)}catch{}},true);
+const paraBit=x=>{x._nokta=0;if(!/\d|bin|milyon/i.test(x.value))return;const t=paraYaz(paraNum(x.value));if(t!=x.value){x.value=t;x.dispatchEvent(new Event('input',{bubbles:true}))}};
+document.addEventListener('change',e=>{if(e.target.dataset?.para!=null)paraBit(e.target)},true);
+/* rakam klavyesinde harf yok: kutuya girince "bin" ve "milyon" düğmesi çıkar */
+document.addEventListener('focusin',e=>{const x=e.target;if(x.dataset?.para==null)return;document.querySelectorAll('.binler').forEach(b=>b.remove());const w=document.createElement('span');w.className='binler';for(const[a,k]of[['bin',1e3],['milyon',1e6]]){const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-label',a+' ile çarp');b.onpointerdown=z=>z.preventDefault();b.onclick=z=>{z.preventDefault();const n=paraNum(x.value);if(!n)return toast('Önce rakamı yaz');if(n*k>=1e12)return;x._nokta=0;x.value=paraYaz(n*k);x.dispatchEvent(new Event('input',{bubbles:true}));x.focus()};w.append(b)}x.after(w)});
+document.addEventListener('focusout',e=>{const x=e.target;if(x.dataset?.para!=null){paraBit(x);setTimeout(()=>{if(document.activeElement!==x&&x.nextElementSibling?.className=='binler')x.nextElementSibling.remove()},400)}});
 const low=s=>String(s||'').toLocaleLowerCase('tr').trim();
 function find(list,name){const q=low(name);if(!q)return null;return list.find(x=>low(x.ad)==q)||list.find(x=>low(x.ad).includes(q)||q.includes(low(x.ad)))||list.find(x=>low(x.ad).split(' ')[0]==q.split(' ')[0])||null}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
@@ -430,7 +448,7 @@ function goUrl(u){try{const a=document.createElement('a');a.href=u;a.rel='noopen
 function openApp(r){if(!r)return false;try{if(/^https?:/i.test(r.url))window.open(r.url,'_blank','noopener');else goUrl(r.url);return true}catch{return false}}
 
 /* ---------- araç sekmeleri (araclar.js) ---------- */
-const AR=window.AlfaAraclar({S:()=>S,store,esc,low,toast,load,num,saveChats,getText:u=>getText(u),shrink:f=>shrink(f),toB64:b=>toB64(b),loadXL:()=>loadXL(),quoteCard:(d,k,t)=>quoteCard(d,k,t),sesAc:()=>openVoice(),gonder:t=>{if(busy)return toast('Önceki cevap bitsin, sonra tekrar dene');send(t)},sor:(q,on)=>sor(q,on),arastir:(q,d,on)=>arastir(q,d,on)});
+const AR=window.AlfaAraclar({S:()=>S,store,esc,low,toast,load,num,paraNum,paraYaz,saveChats,getText:u=>getText(u),shrink:f=>shrink(f),toB64:b=>toB64(b),loadXL:()=>loadXL(),quoteCard:(d,k,t)=>quoteCard(d,k,t),sesAc:()=>openVoice(),gonder:t=>{if(busy)return toast('Önceki cevap bitsin, sonra tekrar dene');send(t)},sor:(q,on)=>sor(q,on),arastir:(q,d,on)=>arastir(q,d,on)});
 
 /* ---------- Mia'nın beyni: talimat ---------- */
 function sys(){const n=S.name||'Mia',on=PERMS.filter(p=>S.perm[p[0]]).map(p=>p[0]),off=PERMS.filter(p=>!S.perm[p[0]]).map(p=>p[1]);
@@ -578,7 +596,7 @@ function quoteCard(d,kay=saveChats,sekmede){AR.tekTemiz(d);
  w.innerHTML=`<div class="hd"><b>${esc(sekmede?'İş kalemleri':d.baslik||'Fiyat teklifi')}</b><small>${esc(!sekmede&&d.musteri?d.musteri+' · ':'')}Fiyatları kontrol et, sonra onayla</small></div><div class="bd"><div class="scroll"><table class="qt"><thead><tr><th style="width:42%">İş kalemi</th><th style="width:12%">Birim</th><th class="n" style="width:14%">Miktar</th><th class="n" style="width:16%">Birim fiyat</th><th class="n">Tutar</th><th class="del"></th></tr></thead><tbody></tbody></table></div><div class="sum"></div></div><div class="ft"></div>`;
  const tb=w.querySelector('tbody'),sum=w.querySelector('.sum'),ft=w.querySelector('.ft');
  const tot=()=>{const c=AR.curOf(d),kd=AR.kdvOf(d),{ara:a,kdv:k,genel:g}=AR.tutarlar(d);sum.innerHTML=`<span>Ara toplam</span><span>${esc(money(a,c))}</span><span>KDV %${esc(kd)}</span><span>${esc(money(k,c))}</span><span>Genel toplam</span><b>${esc(money(g,c))}</b>`;tb.querySelectorAll('td.t').forEach((td,i)=>td.textContent=money(d.kalemler[i].miktar*d.kalemler[i].birim_fiyat,c))};
- const rows=()=>{tb.innerHTML='';d.kalemler.forEach((k,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td data-l="İş kalemi"><input data-f="aciklama"></td><td data-l="Birim"><input data-f="birim"></td><td data-l="Miktar"><input class="n" inputmode="decimal" data-f="miktar"></td><td data-l="Birim fiyat"><input class="n" inputmode="decimal" data-f="birim_fiyat"></td><td class="t" data-l="Tutar"></td><td class="del"><button aria-label="Kalemi sil">×</button></td>';const L={aciklama:'İş kalemi',birim:'Birim',miktar:'Miktar',birim_fiyat:'Birim fiyat'};tr.querySelectorAll('input').forEach(e=>{const f=e.dataset.f;e.setAttribute('aria-label',L[f]+' '+(i+1));e.value=typeof k[f]=='number'?String(k[f]).replace('.',','):k[f];e.oninput=()=>{k[f]=(f=='miktar'||f=='birim_fiyat')?num(e.value):e.value;tot();kay()};if(f=='birim')e.onchange=()=>{e.value=k.birim=AR.birimDuz(e.value);kay()}});tr.querySelector('.del button').onclick=()=>{d.kalemler.splice(i,1);rows();kay()};tb.append(tr)});tot()};rows();
+ const rows=()=>{tb.innerHTML='';d.kalemler.forEach((k,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td data-l="İş kalemi"><input data-f="aciklama"></td><td data-l="Birim"><input data-f="birim"></td><td data-l="Miktar"><input class="n" inputmode="decimal" data-f="miktar"></td><td data-l="Birim fiyat"><input class="n" inputmode="decimal" data-para data-f="birim_fiyat"></td><td class="t" data-l="Tutar"></td><td class="del"><button aria-label="Kalemi sil">×</button></td>';const L={aciklama:'İş kalemi',birim:'Birim',miktar:'Miktar',birim_fiyat:'Birim fiyat'};tr.querySelectorAll('input').forEach(e=>{const f=e.dataset.f;e.setAttribute('aria-label',L[f]+' '+(i+1));e.value=f=='birim_fiyat'?paraYaz(k[f]):typeof k[f]=='number'?String(k[f]).replace('.',','):k[f];e.oninput=()=>{k[f]=f=='birim_fiyat'?paraNum(e.value):f=='miktar'?num(e.value):e.value;tot();kay()};if(f=='birim')e.onchange=()=>{e.value=k.birim=AR.birimDuz(e.value);kay()}});tr.querySelector('.del button').onclick=()=>{d.kalemler.splice(i,1);rows();kay()};tb.append(tr)});tot()};rows();
  const ek=document.createElement('button');ek.className='btn alt';ek.style.marginTop='8px';ek.textContent='+ Kalem ekle';ek.onclick=()=>{d.kalemler.push({aciklama:'',birim:'adet',miktar:1,birim_fiyat:0});rows();kay();const i=tb.querySelectorAll('input[data-f="aciklama"]');i[i.length-1]?.focus()};w.querySelector('.bd').insertBefore(ek,sum);
  const go=document.createElement('button');go.className='btn alt';go.textContent='Excel indir';go.onclick=async()=>{if(!d.kalemler.length)return toast('Önce iş kalemi ekle');if(!AR.firmaTamam())return;go.disabled=true;try{await excel(d);toast('Excel hazır')}catch(e){toast(e.message||'Excel oluşturulamadı')}go.disabled=false};
  const cp=document.createElement('button');cp.className='btn alt';cp.textContent='Metni kopyala';cp.onclick=async()=>{try{await navigator.clipboard.writeText(quoteText(d));toast('Kopyalandı')}catch{toast('Kopyalanamadı')}};

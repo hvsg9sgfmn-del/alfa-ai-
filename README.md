@@ -7,6 +7,11 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.3: tutarlar
+- Tutar kutularında nokta kendiliğinden konur: 15000 yazınca 15.000 olur. Virgül kuruş içindir.
+- "10 bin" 10.000, "3 bin" 3.000 okunur; sohbette, seste ve kutularda. Rakam klavyesi için kutuda "bin" ve "milyon" düğmesi var.
+- "15,000", "onbeş bin", "15k TL" de doğru okunur. "15.0000" gibi noktası karışık tutar tahmin edilmez, sorulur.
+
 ## Sürüm 4.2: söyleyince muhasebeye yazar
 - "Ahmet'e 1000 TL borç verdim, pazara 500 TL harcadım, bunları muhasebeye kaydet" deyince kayıtlar doğrudan yazılır; yazıyla da sesle de çalışır. Önce anlatıp sonra "bunları muhasebeye kaydet" demek de olur.
 - Açık cümleler telefonda, anında ve internetsiz çözülür. Karışık cümlede yapay zeka devreye girer. Verildiği mi alındığı mı söylenmemişse sadece o tutar için tek dokunuşla sorulur.
