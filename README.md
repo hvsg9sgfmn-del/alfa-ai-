@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.4: müşteriler, seçip silme, düzenlenebilir sade çıktı
+- **Müşteri**: Muhasebe'de "+ Yeni müşteri" ya da sohbette "yeni müşteri ekle Ahmet Yılmaz". Sonra yazılan tutarlar "kaydet" demeden o müşteriye işlenir; "müşteriyi kapat" ile biter. Kayıtta, listede ve çıktılarda müşteri sütunu var.
+- Açıklamalar düzgün muhasebe diliyle yazılır: "20 torba çimento" → "Çimento alımı (20 torba)".
+- **Seç**: tek tek ya da "Hepsini seç"; seçilenler silinir veya çıktıya gider. Silinen "Geri al" ile döner. Kayda basılı tutunca Düzenle, Seç, Sil çıkar.
+- **Çıktıyı düzenle**: PDF, Excel ve yazdırmadan önce başlık, sütun, satır ve not değiştirilir; asıl kayıtlar değişmez. Belgelere kaydedip sonra da düzenlenebilir.
+- PDF, Excel ve yazıcı çıktısı sade: beyaz zemin, siyah yazı, ince çizgi.
+
 ## Sürüm 4.3: tutarlar
 - Tutar kutularında nokta kendiliğinden konur: 15000 yazınca 15.000 olur. Virgül kuruş içindir.
 - "10 bin" 10.000, "3 bin" 3.000 okunur; sohbette, seste ve kutularda. Rakam klavyesi için kutuda "bin" ve "milyon" düğmesi var.
