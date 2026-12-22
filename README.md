@@ -7,6 +7,12 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.1: teklif düzeltmeleri
+- Firma iletişim bilgileri teklifin en altına alındı (PDF, yazdırma, Excel).
+- Müşteri söylenmediyse alan boş kalır, şablon yazısı basılmaz.
+- m2, m3, mt, adet, takım gibi birimler tanınır; miktar × birim fiyat ve toplamlar otomatik hesaplanır. Birim yerine "TL" yazılmaz, "götürü" olur.
+- Yazım hataları anlaşılır, teklife doğrusu yazılır.
+
 ## Sürüm 4.0: sekmeler, araştırma, muhasebe, belge ve teklif
 - **Sekmeler**: Sohbet, Sesli, Araştır, Muhasebe, Teklif, Belgeler. Panel → Sekmeler'den açılır, kapanır, sıralanır, adı değişir. "Şantiye defteri sekmesi ekle" deyince Mia yeni sekmeyi hazırlar, onaylayınca eklenir; sonradan elle ya da komutla düzenlenir.
 - **Araştır**: canlı web araması, özet, doğrudan bağlantılar, sayfayı açma ve burada özetleme. Gemini anahtarı varsa Google araması kullanılır; yoksa ya da kota doluysa arama sonuçları okunup diğer yapay zekaya özetletilir.
