@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.6: iş yeri başlıkları ve götürü işler
+- "Merter daire çalışan Ahmet Mehmet Oko" deyince başlık açılır, ustalar altına yazılır. Aynı gün istediğin kadar başlık olur; hepsi tek mesajda da yazılabilir.
+- "Göktürk ofis kırım götürü Ali'ye verildi 20 bin": götürü iş, başlığın altına tutarı ve ustasıyla yazılır. Aynı iş yeniden söylenirse tutarı güncellenir. Tutar ustanın bakiyesine eklenir.
+- Puantaj artık **Günlük** görünümle açılır: her başlığın kendi toplamı, en altta günlük çalışan, götürü ve günün toplamı. Bakiyeler "Ustalar ve bakiye"de.
+- Ustaya, işe ya da başlığa dokununca düzenlenir. Günlük PDF, Excel ve yazdırma var.
+- "Bugün kimler çalıştı?" ve "Göktürk ofis toplam ne kadar?" sorularına kayıtlardan cevap verir.
+
 ## Sürüm 4.5: puantaj ve onaysız muhasebe
 - **Puantaj** sekmesi: "Ahmet Kesik bugün tam gün çalıştı, dün yarım gün, yevmiyesi 4000, toplam 5 yevmiyesi var, 10.000 avansı var" deyince tabloyu Mia doldurur. Yazıyla, sesle ya da sekmedeki kutudan. Usta, yevmiye, mesai, avans ve kalan otomatik hesaplanır.
 - Bir günü iki kez söylemek iki yevmiye yazmaz, o günü günceller. Ücret değişince eski günler eski ücretiyle kalır.
