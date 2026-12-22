@@ -7,6 +7,16 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.0: sekmeler, araştırma, muhasebe, belge ve teklif
+- **Sekmeler**: Sohbet, Sesli, Araştır, Muhasebe, Teklif, Belgeler. Panel → Sekmeler'den açılır, kapanır, sıralanır, adı değişir. "Şantiye defteri sekmesi ekle" deyince Mia yeni sekmeyi hazırlar, onaylayınca eklenir; sonradan elle ya da komutla düzenlenir.
+- **Araştır**: canlı web araması, özet, doğrudan bağlantılar, sayfayı açma ve burada özetleme. Gemini anahtarı varsa Google araması kullanılır; yoksa ya da kota doluysa arama sonuçları okunup diğer yapay zekaya özetletilir.
+- **Muhasebe**: proje bazında gelir, malzeme, işçilik, diğer gider; kısmi ödeme ve tahsilat, alacak, borç, kâr/zarar; Excel ve PDF.
+- **Teklif**: URAS YAPI başlığı, otomatik toplamlar, kayıtlı ve düzenlenebilir teklifler, PDF, yazdırma, Excel, muhasebeye aktarma.
+- **Belgeler**: belge hazırlama ve düzenleme; PDF, Word (.docx), CSV, HTML ve metin dosyasını düzenlenebilir belgeye çevirme; fotoğraflardan PDF; yazdırma.
+- **Yedek**: Panel → Yedek. Kayıtlar sadece cihazda durur; yedeğe anahtar ve PIN yazılmaz.
+- Güncel sorularda artık önce arama yapabilen servis kullanılır. "12.5" gibi noktalı ondalık yazımı 125 olarak okunuyordu, düzeltildi.
+- Kullanılan açık kaynak kütüphaneler (`lib/`): pdfmake (MIT), PDF.js (Apache 2.0), Mammoth (BSD 2-Clause).
+
 ## Sürüm 3.9: genel tarama ve rötuşlar
 - Bütün özellikler Android ve iPhone görünümünde tek tek test edildi (sohbet, yedek servise geçiş, 13 iş kartı, Excel, hafıza, fotoğraf, sesli sohbet, kilit, Siri bağlantısı, sohbet listesi, site taraması, rehberden arama).
 - Fiyat teklifi telefonda alt alta, etiketli görünüyor (sütunlar artık ekrandan taşmıyor); "+ Kalem ekle" ve kalem silme eklendi.
