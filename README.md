@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.2: söyleyince muhasebeye yazar
+- "Ahmet'e 1000 TL borç verdim, pazara 500 TL harcadım, bunları muhasebeye kaydet" deyince kayıtlar doğrudan yazılır; yazıyla da sesle de çalışır. Önce anlatıp sonra "bunları muhasebeye kaydet" demek de olur.
+- Açık cümleler telefonda, anında ve internetsiz çözülür. Karışık cümlede yapay zeka devreye girer. Verildiği mi alındığı mı söylenmemişse sadece o tutar için tek dokunuşla sorulur.
+- Yazılan kayıtlar listelenir; dokununca düzenlenir, "Geri al" ile silinir.
+- Yeni türler: Verilen borç ve Alınan borç. Kâra girmez; kasa, alacak ve borcu değiştirir. PDF ve Excel'e de eklendi.
+- Sohbette tablolar artık çizgi ve işaret yığını yerine düzgün tablo görünür.
+
 ## Sürüm 4.1: teklif düzeltmeleri
 - Firma iletişim bilgileri teklifin en altına alındı (PDF, yazdırma, Excel).
 - Müşteri söylenmediyse alan boş kalır, şablon yazısı basılmaz.

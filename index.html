@@ -303,7 +303,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.1</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.2</p>
     </details>
   </div></div>
 </div>
@@ -354,7 +354,7 @@ function saveChats(){try{localStorage.setItem('mia-c',JSON.stringify(chats.filte
 const newChat=()=>({id:'c'+Date.now().toString(36),title:'Yeni sohbet',updated:Date.now(),msgs:[]});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inl=s=>s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-function md(t){let out='';String(t).split('```').forEach((p,i)=>{if(i%2){out+='<pre><code>'+esc(p.replace(/^[^\n]*\n/,''))+'</code></pre>';return}let L=null;const close=()=>{if(L){out+='</'+L+'>';L=null}};for(const raw of p.split('\n')){const l=esc(raw);let m;if(m=l.match(/^#{1,4}\s+(.*)/)){close();out+='<h4>'+inl(m[1])+'</h4>'}else if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(L!='ul'){close();out+='<ul>';L='ul'}out+='<li>'+inl(m[1])+'</li>'}else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(L!='ol'){close();out+='<ol>';L='ol'}out+='<li>'+inl(m[1])+'</li>'}else if(!l.trim())close();else{close();out+='<p>'+inl(l)+'</p>'}}close()});return out}
+function md(t){let out='';String(t).split('```').forEach((p,i)=>{if(i%2){out+='<pre><code>'+esc(p.replace(/^[^\n]*\n/,''))+'</code></pre>';return}let L=null,T=null;const close=()=>{if(L){out+='</'+L+'>';L=null}if(T){out+='<div class="scroll"><table class="tbl">'+T.map((r,i)=>'<tr>'+r.map(c=>(i?'<td>':'<th>')+inl(c)+(i?'</td>':'</th>')).join('')+'</tr>').join('')+'</table></div>';T=null}};for(const raw of p.split('\n')){const l=esc(raw);let m;if(/^\s*\|.*\|\s*$/.test(l)){if(!T){close();T=[]}const c=l.trim().slice(1,-1).split('|').map(x=>x.trim());if(!c.every(x=>/^:?-+:?$/.test(x)))T.push(c);continue}if(T)close();if(m=l.match(/^#{1,4}\s+(.*)/)){close();out+='<h4>'+inl(m[1])+'</h4>'}else if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(L!='ul'){close();out+='<ul>';L='ul'}out+='<li>'+inl(m[1])+'</li>'}else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(L!='ol'){close();out+='<ol>';L='ol'}out+='<li>'+inl(m[1])+'</li>'}else if(!l.trim())close();else{close();out+='<p>'+inl(l)+'</p>'}}close()});return out}
 const plain=t=>String(t).replace(/```[\s\S]*?```/g,' ').replace(/[#*`>_|]/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
 const money=(n,c)=>(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(c||S.cur);
 /* 1.250,50 · 1250,5 · 1.250 (bin) · 12.5 */
@@ -522,7 +522,7 @@ async function callOne(id,msgs,onText,signal,search){if(id=='gemini'){try{return
 /* ---------- işlem kartları (her işlem senin onayınla) ---------- */
 function actions(t){const out=[];const T=String(t);for(const m of T.matchAll(/```(islem|teklif)\s*([\s\S]*?)```/g)){try{let j;try{j=JSON.parse(m[2].trim())}catch{j=JSON.parse(m[2].trim().replace(/"(?:[^"\\]|\\[\s\S])*"/g,x=>x.replace(/\n/g,'\\n').replace(/\t/g,'\\t')))}if(m[1]=='teklif')j={tur:'teklif',...j};for(const a of Array.isArray(j)?j:[j]){if(a&&a.tur=='sekme'&&a.tip=='uygulama'&&!a.html){const h=T.slice(m.index+m[0].length).match(/```html\s*([\s\S]*?)```/)||T.match(/```html\s*([\s\S]*?)```/);if(h)a.html=h[1]}if(a&&typeof a=='object')out.push(a)}}catch{}}return out}
 const strip=t=>{t=String(t);if(/"tur"\s*:\s*"sekme"/.test(t))t=t.replace(/```html[\s\S]*?(```|$)/g,'');return t.replace(/```(islem|teklif)[\s\S]*?(```|$)/g,'').trim()};
-const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası',site_talimat:'Site düzeltmesi',site_ac:'Web sitem',muhasebe:'Muhasebe kaydı',odeme:'Ödeme / tahsilat',belge:'Belge',sekme:'Sekme'};
+const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası',site_talimat:'Site düzeltmesi',site_ac:'Web sitem',muhasebe:'Muhasebe kaydı',odeme:'Ödeme / tahsilat',muhkayit:'Muhasebe',belge:'Belge',sekme:'Sekme'};
 /* ---------- telefon rehberi: "Ahmet'i ara", "Mehmet'e mesaj at" ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 const HAS_CP=!!(navigator.contacts&&navigator.contacts.select);
@@ -551,7 +551,7 @@ function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.class
  w.innerHTML=`<div class="hd"><b>${esc(TITLE[tur]||'İşlem')}</b><small></small></div><div class="bd"></div><div class="ft"></div>`;
  const sub=w.querySelector('small'),bd=w.querySelector('.bd'),ft=w.querySelector('.ft');
  if(!TITLE[tur]){bd.textContent='Bu işlemi tanımadım.';return w}
- if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site',site_talimat:'site',site_ac:'site',odeme:'muhasebe'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
+ if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site',site_talimat:'site',site_ac:'site',odeme:'muhasebe',muhkayit:'muhasebe'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
  const field=(lab,val,area,type)=>{const l=document.createElement('label');l.textContent=lab;const e=document.createElement(area?'textarea':'input');if(type)e.type=type;e.value=val??'';l.append(e);bd.append(l);return e};
  const go=(lab,href,ext)=>{const b=document.createElement('a');b.className='btn';b.textContent=lab;b.href=href||'#';if(ext){b.target='_blank';b.rel='noopener'}ft.append(b);return b};
  const copyBtn=get=>{const b=document.createElement('button');b.className='btn alt';b.textContent='Kopyala';b.onclick=async()=>{try{await navigator.clipboard.writeText(get());toast('Kopyalandı')}catch{toast('Kopyalanamadı')}};ft.append(b)};
@@ -761,10 +761,16 @@ inp.oninput=grow;
 inp.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();send()}};
 sendBtn.onclick=()=>busy?ctrl?.abort():(inp.value.trim()||img)?send():openVoice();
 
-async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;let st;if(!img&&!VOICE_MODE&&(st=AR.sekmeNiyet(text))){inp.value='';grow();AR.ac(st.id);return null}if(!img&&S.site.url&&S.perm.site&&siteOpenIntent(text))return quickOpen(text);let ci;if(!img&&S.perm.ara&&(ci=callIntent(text)))return quickCall(text,ci);if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
+async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;let st;if(!img&&!VOICE_MODE&&(st=AR.sekmeNiyet(text))){inp.value='';grow();AR.ac(st.id);return null}if(!img&&S.site.url&&S.perm.site&&siteOpenIntent(text))return quickOpen(text);let ci;if(!img&&S.perm.ara&&(ci=callIntent(text)))return quickCall(text,ci);let mn;if(!img&&(mn=AR.muhNiyet(text,cur.msgs)))return muhGonder(text,mn);if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
  const m={r:'u',c:text||'Bu fotoğrafa bak.'};if(img){m.img=URL.createObjectURL(img);m.b64=await toB64(img);clearImg()}
  if(!cur.msgs.length){cur.title=(text||'Fotoğraf').slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
  cur.msgs.push(m);inp.value='';render();return ask()}
+/* "muhasebeye kaydet": doğrudan yazar, yapay zeka sadece karışık cümlede devreye girer */
+async function muhGonder(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
+ const c=cur,u={r:'u',c:text};c.msgs.push(u);inp.value='';busy=true;render();grow();const k=ctrl=new AbortController();stateEl.textContent='Muhasebeye yazıyor';p.iptal=()=>k.signal.aborted;
+ let r=null;try{r=await Promise.race([AR.muhKomut(p),new Promise(z=>k.signal.addEventListener('abort',()=>z(null)))])}catch(e){r={c:'Kaydedemedim: '+(e.message||'bir sorun oldu')+'. Tekrar dener misin?',acts:[]}}
+ let m=null;if(r){if(r.acts.length)u._muh=r.acts[0].anahtar;m={r:'a',c:r.c,src:[],via:'Muhasebe',acts:r.acts};c.msgs.push(m)}
+ stateEl.textContent='';busy=false;c.updated=Date.now();saveChats();if(cur===c)render();grow();return m}
 async function ask(){busy=true;grow();
  const d=document.createElement('div');d.className='msg ai';const b=document.createElement('div');b.className='bub';b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';d.append(b);log.append(d);toEnd();
  const last=cur.msgs[cur.msgs.length-1].c,search=S.search&&aramali(last);EK=AR.baglam(last);let web;
@@ -845,7 +851,7 @@ async function answer(q){const g=++vGen;vPhase='think';vSet('think','Düşünüy
  VOICE_HOOK=t=>{if(g===vGen)feed(t,false,g)};
  const m=await send(q);VOICE_HOOK=null;if(g!==vGen||!vOn)return;
  if(!m){vPhase='idle';vSet('','Bağlantıda sorun oldu. Tekrar denemek için dokun.');return}
- const acts=m.acts&&m.acts.length;
+ const acts=(m.acts||[]).some(a=>a.tur!='muhkayit'||a.items.some(x=>!x.id));
  afterTalk=()=>{if(g!==vGen||!vOn)return;if(acts){closeVoice();toast('Onayın için ekranda hazır');return}setTimeout(()=>{if(g===vGen&&vOn)listen()},350)};
  streamDone=true;feed(m.c,true,g);if(!ttsBusy&&!ttsQ.length){const f=afterTalk;afterTalk=null;f()}}
 function openVoice(){if(!SR){toast('Bu tarayıcıda sesli giriş yok. iPhone\'da Safari, Android\'de Chrome kullan.');return}if(!anyKey()){openPanel();return}
