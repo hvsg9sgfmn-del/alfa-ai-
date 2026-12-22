@@ -129,6 +129,10 @@ footer{flex:none;background:var(--bg);padding:10px calc(env(safe-area-inset-righ
 button.kay{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.kay[aria-pressed=true]{background:var(--card)}.kay input{width:22px;height:22px;flex:none;pointer-events:none;accent-color:var(--g)}.kay .mus{color:var(--link);font-weight:600}
 .menu{padding:0 4px 8px}.secbar{align-items:center;position:sticky;top:0;background:var(--bg);padding:8px 0;margin:4px 0;z-index:2}.secbar small{color:var(--mute);font-size:13px}.geri{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--card);border-radius:12px;margin:10px 0}.bag{color:var(--link);font-weight:600;min-height:36px;text-align:left}
 .cktbl{border-collapse:collapse;font-size:14px;margin-top:8px}.cktbl th{text-align:left;padding:6px;font-size:13px;color:var(--mute)}.cktbl .n{text-align:right}.cktbl td{padding:2px 3px;white-space:nowrap;vertical-align:top}.cktbl input{width:130px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px;font-size:16px}.cktbl .g-tarih{width:112px}.cktbl .g-aciklama{width:210px}.cktbl .n input{width:120px;text-align:right}.cktbl td.n>span:not(.binler){display:block;padding:10px 4px}.ckoz{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:12px 0}.ckoz b{text-align:right}
+/* puantaj ve komut kutusu */
+.kutu{display:flex;gap:8px;align-items:flex-end;margin:8px 0 12px}.kutu textarea{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;resize:vertical;min-height:68px}.kutuson{background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 14px}.kutuson .dug{margin:8px 0 0}
+.ptbl th,.ptbl td{padding:9px 4px}.ptbl tr{cursor:pointer}.ptbl td{font-variant-numeric:tabular-nums;vertical-align:top}.ptbl td .bag{padding:0;min-height:0;overflow-wrap:anywhere}.ptbl small{display:block;color:var(--mute);font-size:12px}.ptbl .uyar,.ptbl .eksi{color:light-dark(#a3271a,#ff9d8d)}.ptbl .top td{font-weight:700;border-bottom:0;cursor:default}
+.pgun{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.pgun .cip{margin:0;flex-wrap:nowrap}.pgun .cip button{min-height:44px}
 /* tutar kutusu kısayolu */
 .qt .binler button{padding:0 9px;font-size:13px}
 .binler{display:flex!important;gap:6px;margin:6px 0 0!important}.binler button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:600;color:var(--link)}
@@ -258,7 +262,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <div id="Lapp"></div>
       <div class="add"><input id="aAd" placeholder="Ad"><input id="aUrl" placeholder="adres (boş bırakabilirsin)" inputmode="url"><button class="btn alt" id="aAdd">Ekle</button></div>
     </div>
-    <div class="sec"><h3>5. Yetkiler</h3><p class="hint">Mia sadece açık olanları yapar. Her işlemde yine son onay senin.</p><div id="perms"></div></div>
+    <div class="sec"><h3>5. Yetkiler</h3><p class="hint">Mia sadece açık olanları yapar. Muhasebe ve puantaj kayıtları onay sormadan yazılır, sonradan düzenlenir ya da geri alınır; diğer işlemlerde son onay senin.</p><div id="perms"></div></div>
     <div class="sec"><h3>6. Hafıza</h3><p class="hint">Mia'nın her sohbette bileceği bilgiler.</p>
       <div id="Lnot"></div><div class="add"><input id="nIn" placeholder="Örn: Firmamın adı Uğraş İnşaat"><button class="btn alt" id="nAdd">Ekle</button></div>
     </div>
@@ -312,7 +316,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.4</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.5</p>
     </details>
   </div></div>
 </div>
@@ -333,7 +337,7 @@ const log=$('log'),main=$('main'),inp=$('inp'),sendBtn=$('sendBtn'),file=$('file
 const I={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',wave:'<svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>'};
 
 /* ---------- ayarlar ---------- */
-const PERMS=[['mail','Mail hazırlama','Mail uygulamanı doldurup açar'],['whatsapp','WhatsApp mesajı','Mesajı yazıp WhatsApp\'ı açar'],['sms','SMS','Mesajı yazıp SMS uygulamasını açar'],['ara','Telefonla arama','Aranacak kişiyi gösterir'],['harita','Yol tarifi','Haritada yol tarifini açar'],['uygulama','Uygulama açma','Excel, mail, banka gibi uygulamalarını açar (şifreyi sen girersin)'],['teklif','Fiyat teklifi / Excel','Tablo hazırlar, Excel indirir'],['not','Hafızaya kaydetme','Onaylarsan bir bilgiyi hatırlar'],['site','Web sitemi yönetme','SEO denetimi, düzeltme ve yeni sayfa; onayınla uygular'],['muhasebe','Muhasebe','Gelir, gider, alacak ve borç kaydı; sorunca kayıtların cevap için yapay zekaya gönderilir'],['belge','Belge ve PDF','Belge hazırlar, PDF\'e çevirir'],['sekme','Sekme ekleme','Söylediğinde yeni sekme hazırlar, onayınla ekler']];
+const PERMS=[['mail','Mail hazırlama','Mail uygulamanı doldurup açar'],['whatsapp','WhatsApp mesajı','Mesajı yazıp WhatsApp\'ı açar'],['sms','SMS','Mesajı yazıp SMS uygulamasını açar'],['ara','Telefonla arama','Aranacak kişiyi gösterir'],['harita','Yol tarifi','Haritada yol tarifini açar'],['uygulama','Uygulama açma','Excel, mail, banka gibi uygulamalarını açar (şifreyi sen girersin)'],['teklif','Fiyat teklifi / Excel','Tablo hazırlar, Excel indirir'],['not','Hafızaya kaydetme','Onaylarsan bir bilgiyi hatırlar'],['site','Web sitemi yönetme','SEO denetimi, düzeltme ve yeni sayfa; onayınla uygular'],['muhasebe','Muhasebe','Gelir, gider, alacak ve borcu söyleyince onay sormadan yazar; sorunca kayıtların cevap için yapay zekaya gönderilir'],['puantaj','Puantaj','Ustaların günü, yevmiyesi, mesaisi, avansı ve kalanı'],['belge','Belge ve PDF','Belge hazırlar, PDF\'e çevirir'],['sekme','Sekme ekleme','Söylediğinde yeni sekme hazırlar, onayınla ekler']];
 const PRESETS=[
  {id:'nvidia',ad:'NVIDIA Nemotron',kisa:'Nemotron',not:'ana motor',url:'https://integrate.api.nvidia.com/v1/chat/completions',model:'nvidia/nemotron-3.5-super-vl-120b-a12b',vision:true,kopru:true,link:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…'},
  {id:'gemini',ad:'Google Gemini',kisa:'Gemini',not:'ücretsiz, Google araması yapar',gemini:true,vision:true,model:'gemini-3.5-flash',link:'https://aistudio.google.com/apikey',ph:'AIza…'},
@@ -509,7 +513,7 @@ const KURULUM_URL='https://github.com/hvsg9sgfmn-del/alfa-ai-/blob/main/KURULUM.
 const anyKey=()=>provs().some(p=>keyOf(p.id));
 const proxyBase=()=>(S.proxy||autoProxy||'').trim().replace(/\/+$/,'');
 const SEARCH_RE=/(bugün|güncel|son dakika|haber|fiyat|piyasa|kur|dolar|euro|altın|borsa|hava durumu|maç|skor|araştır|nerede|en yakın|şu an|şimdi|kaç para|ne kadar)/i;
-const IC_RE=/teklif|muhasebe|alaca[kğ]|bor[cç]|tahsil|sekme|gelir|gider|kaydet|\bek(le|ler misin)\b|sözleşme|tutanak|dilekçe/i,WEB_RE=/araştır|internet|web'?de|google|kaynak(lar)? (göster|ver)|haber/i;
+const IC_RE=/teklif|muhasebe|puantaj|yevmiye|mesai|avans|alaca[kğ]|bor[cç]|tahsil|sekme|gelir|gider|kaydet|\bek(le|ler misin)\b|sözleşme|tutanak|dilekçe/i,WEB_RE=/araştır|internet|web'?de|google|kaynak(lar)? (göster|ver)|haber/i;
 const aramali=t=>WEB_RE.test(t)||(SEARCH_RE.test(t)&&!IC_RE.test(t));
 const clean=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/^\s+/,'');
 
@@ -546,7 +550,7 @@ async function callOne(id,msgs,onText,signal,search){if(id=='gemini'){try{return
 /* ---------- işlem kartları (her işlem senin onayınla) ---------- */
 function actions(t){const out=[];const T=String(t);for(const m of T.matchAll(/```(islem|teklif)\s*([\s\S]*?)```/g)){try{let j;try{j=JSON.parse(m[2].trim())}catch{j=JSON.parse(m[2].trim().replace(/"(?:[^"\\]|\\[\s\S])*"/g,x=>x.replace(/\n/g,'\\n').replace(/\t/g,'\\t')))}if(m[1]=='teklif')j={tur:'teklif',...j};for(const a of Array.isArray(j)?j:[j]){if(a&&a.tur=='sekme'&&a.tip=='uygulama'&&!a.html){const h=T.slice(m.index+m[0].length).match(/```html\s*([\s\S]*?)```/)||T.match(/```html\s*([\s\S]*?)```/);if(h)a.html=h[1]}if(a&&typeof a=='object')out.push(a)}}catch{}}return out}
 const strip=t=>{t=String(t);if(/"tur"\s*:\s*"sekme"/.test(t))t=t.replace(/```html[\s\S]*?(```|$)/g,'');return t.replace(/```(islem|teklif)[\s\S]*?(```|$)/g,'').trim()};
-const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası',site_talimat:'Site düzeltmesi',site_ac:'Web sitem',muhasebe:'Muhasebe kaydı',odeme:'Ödeme / tahsilat',muhkayit:'Muhasebe',belge:'Belge',sekme:'Sekme'};
+const TITLE={mail:'Mail',whatsapp:'WhatsApp mesajı',sms:'SMS',ara:'Arama',harita:'Yol tarifi',uygulama:'Uygulama',teklif:'Fiyat teklifi',not:'Hafızaya kaydet',seo:'Web sitesi kontrolü',site_duzenle:'Site düzeltmesi',site_dosya:'Site sayfası',site_talimat:'Site düzeltmesi',site_ac:'Web sitem',muhasebe:'Muhasebe kaydı',odeme:'Ödeme / tahsilat',muhkayit:'Muhasebe',puankayit:'Puantaj',puantaj:'Puantaj',belge:'Belge',sekme:'Sekme'};
 /* ---------- telefon rehberi: "Ahmet'i ara", "Mehmet'e mesaj at" ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 const HAS_CP=!!(navigator.contacts&&navigator.contacts.select);
@@ -575,7 +579,7 @@ function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.class
  w.innerHTML=`<div class="hd"><b>${esc(TITLE[tur]||'İşlem')}</b><small></small></div><div class="bd"></div><div class="ft"></div>`;
  const sub=w.querySelector('small'),bd=w.querySelector('.bd'),ft=w.querySelector('.ft');
  if(!TITLE[tur]){bd.textContent='Bu işlemi tanımadım.';return w}
- if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site',site_talimat:'site',site_ac:'site',odeme:'muhasebe',muhkayit:'muhasebe'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
+ if(!S.perm[{seo:'site',site_duzenle:'site',site_dosya:'site',site_talimat:'site',site_ac:'site',odeme:'muhasebe',muhkayit:'muhasebe',puankayit:'puantaj'}[tur]||tur]){sub.textContent='Yetki kapalı';bd.innerHTML='<p class="st" style="margin:0">Bu yetki kapalı. Panel → Yetkiler kısmından açabilirsin.</p>';ft.remove();return w}
  const field=(lab,val,area,type)=>{const l=document.createElement('label');l.textContent=lab;const e=document.createElement(area?'textarea':'input');if(type)e.type=type;e.value=val??'';l.append(e);bd.append(l);return e};
  const go=(lab,href,ext)=>{const b=document.createElement('a');b.className='btn';b.textContent=lab;b.href=href||'#';if(ext){b.target='_blank';b.rel='noopener'}ft.append(b);return b};
  const copyBtn=get=>{const b=document.createElement('button');b.className='btn alt';b.textContent='Kopyala';b.onclick=async()=>{try{await navigator.clipboard.writeText(get());toast('Kopyalandı')}catch{toast('Kopyalanamadı')}};ft.append(b)};
@@ -774,7 +778,7 @@ function addAction(act,text){if(!cur.msgs.length){cur.title='Web sitesi kontrol�
 function hero(){const n=esc(S.name||'Mia');log.innerHTML=`<div class="hero"><img src="icon.svg" alt="" width="96" height="96"><h2>${anyKey()?'Merhaba, ben '+n+'.':'Hoş geldin.'}</h2><p>${anyKey()?'Ne yapmamı istersin? Yaz ya da sağ alttaki düğmeyle konuş.':'Başlamak için panele bir anahtar ekle.'}</p>${anyKey()?'':'<p style="margin-top:18px"><button class="btn" id="goKey">Paneli aç</button></p>'}</div>`;const g=$('goKey');if(g)g.onclick=openPanel}
 function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.r=='u'?'me':'ai');
  if(m.r=='u'){if(m.img){const im=document.createElement('img');im.src=m.img;im.alt='Fotoğraf';d.append(im)}const b=document.createElement('div');b.className='bub';b.textContent=m.c;d.append(b);return d}
- const shown=strip(m.c);const b=document.createElement('div');b.className='bub';b.innerHTML=md(shown||'Hazırladım, aşağıdan onayla.');d.append(b);
+ const shown=strip(m.c);const b=document.createElement('div');b.className='bub';b.innerHTML=md(shown||((m.acts||[]).some(a=>/kayit$/.test(a.tur))?'Kaydettim.':'Hazırladım, aşağıdan onayla.'));d.append(b);
  if(m.src&&m.src.length){const w=document.createElement('div');w.className='src';for(const s of m.src.slice(0,8)){if(!/^https?:\/\//.test(s.url))continue;const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||'Kaynak';w.append(a)}d.append(w)}
  if(!m.acts)m.acts=actions(m.c);for(const a of m.acts)d.append(cardEl(a));
  const t=document.createElement('div');t.className='tools';const cp=document.createElement('button');cp.className='ib';cp.innerHTML=I.copy;cp.setAttribute('aria-label','Kopyala');cp.onclick=async()=>{try{await navigator.clipboard.writeText(plain(shown).trim());toast('Kopyalandı')}catch{}};const sp=document.createElement('button');sp.className='ib';sp.innerHTML=I.spk;sp.setAttribute('aria-label','Sesli oku');sp.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():speak(shown);t.append(cp,sp);if(m.via){const v=document.createElement('small');v.textContent=m.via;t.append(v)}d.append(t);return d}
@@ -792,9 +796,9 @@ async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))r
  cur.msgs.push(m);inp.value='';render();return ask()}
 /* "muhasebeye kaydet": doğrudan yazar, yapay zeka sadece karışık cümlede devreye girer */
 async function muhGonder(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
- const c=cur,u={r:'u',c:text};c.msgs.push(u);inp.value='';busy=true;render();grow();const k=ctrl=new AbortController();stateEl.textContent='Muhasebeye yazıyor';p.iptal=()=>k.signal.aborted;
+ const c=cur,u={r:'u',c:text};c.msgs.push(u);inp.value='';busy=true;render();grow();const k=ctrl=new AbortController();const pt=!!p.puan;if(pt)u._pu=1;stateEl.textContent=pt?'Puantaja bakıyor':'Muhasebeye yazıyor';p.iptal=()=>k.signal.aborted;
  let r=null;try{r=await Promise.race([AR.muhKomut(p),new Promise(z=>k.signal.addEventListener('abort',()=>z(null)))])}catch(e){r={c:'Kaydedemedim: '+(e.message||'bir sorun oldu')+'. Tekrar dener misin?',acts:[]}}
- let m=null;if(r){if(r.acts.length)u._muh=r.acts[0].anahtar;m={r:'a',c:r.c,src:[],via:'Muhasebe',acts:r.acts};c.msgs.push(m)}
+ let m=null;if(r){if(r.acts.length)u._muh=r.acts[0].anahtar;m={r:'a',c:r.c,src:[],via:pt?'Puantaj':'Muhasebe',acts:r.acts};c.msgs.push(m)}
  stateEl.textContent='';busy=false;c.updated=Date.now();saveChats();if(cur===c)render();grow();return m}
 async function ask(){busy=true;grow();
  const d=document.createElement('div');d.className='msg ai';const b=document.createElement('div');b.className='bub';b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';d.append(b);log.append(d);toEnd();
@@ -817,7 +821,7 @@ async function ask(){busy=true;grow();
   catch(e){if(ctrl.signal.aborted)break;const st=timedOut?0:e.status;COOL[p]=Date.now()+(st==429?60e3:st==401||st==403||st==404||st==402?600e3:timedOut?120e3:30e3);errs.push(nameOf(p)+': '+(timedOut?(first?'cevap yarıda kaldı, sıradakine geçildi':'cevap gecikti, sıradakine geçildi'):nice(e)+([401,403].includes(e.status)?keyHint(p):'')))}
   finally{clearTimeout(tm);ctrl.signal.removeEventListener('abort',stop)}}
  EK='';let m=null;const txt=res&&res.text?res.text:text;if(!res&&text&&errs.length)errs.length=0;
- if(txt){m={r:'a',c:txt,src:res?res.src:[],via};cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}if(S.perm.site&&(m.acts||[]).some(x=>x.tur=='site_ac'))setTimeout(()=>openSite(),VOICE_MODE?900:300);if(S.perm.ara){const aa=(m.acts||[]).find(x=>x.tur=='ara');const kk=aa&&find(S.kisi,cleanName(aa.kime));if(kk&&telOnly(kk.tel))setTimeout(()=>goUrl('tel:'+telOnly(kk.tel)),VOICE_MODE?900:300)}}
+ if(txt){m={r:'a',c:txt,src:res?res.src:[],via};if(res||!ctrl.signal.aborted)m.acts=AR.otoKaydet(actions(txt),cur.msgs);cur.msgs.push(m);d.replaceWith(msgEl(m));if(S.perm.uygulama){const ua=(m.acts||[]).find(x=>x.tur=='uygulama');if(ua){const r=resolveApp(ua.ad);if(r)setTimeout(()=>openApp(r),VOICE_MODE?900:300)}}if(S.perm.site&&(m.acts||[]).some(x=>x.tur=='site_ac'))setTimeout(()=>openSite(),VOICE_MODE?900:300);if(S.perm.ara){const aa=(m.acts||[]).find(x=>x.tur=='ara');const kk=aa&&find(S.kisi,cleanName(aa.kime));if(kk&&telOnly(kk.tel))setTimeout(()=>goUrl('tel:'+telOnly(kk.tel)),VOICE_MODE?900:300)}}
  else if(!ctrl.signal.aborted&&errs.length){b.innerHTML='';for(const t of errs){const p=document.createElement('p');p.className='err';p.textContent=t;b.append(p)}}
  else d.remove();
  stateEl.textContent='';busy=false;grow();cur.updated=Date.now();saveChats();toEnd();return m}
@@ -876,7 +880,7 @@ async function answer(q){const g=++vGen;vPhase='think';vSet('think','Düşünüy
  VOICE_HOOK=t=>{if(g===vGen)feed(t,false,g)};
  const m=await send(q);VOICE_HOOK=null;if(g!==vGen||!vOn)return;
  if(!m){vPhase='idle';vSet('','Bağlantıda sorun oldu. Tekrar denemek için dokun.');return}
- const acts=(m.acts||[]).some(a=>a.tur!='muhkayit'||a.items.some(x=>!x.id));
+ const acts=(m.acts||[]).some(a=>a.tur!='puankayit'&&(a.tur!='muhkayit'||a.items.some(x=>!x.id)));
  afterTalk=()=>{if(g!==vGen||!vOn)return;if(acts){closeVoice();toast('Onayın için ekranda hazır');return}setTimeout(()=>{if(g===vGen&&vOn)listen()},350)};
  streamDone=true;feed(m.c,true,g);if(!ttsBusy&&!ttsQ.length){const f=afterTalk;afterTalk=null;f()}}
 function openVoice(){if(!SR){toast('Bu tarayıcıda sesli giriş yok. iPhone\'da Safari, Android\'de Chrome kullan.');return}if(!anyKey()){openPanel();return}
