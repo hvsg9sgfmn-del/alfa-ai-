@@ -7,6 +7,12 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.8: dosya içinde tablo, ekleme ve silme
+- Dosya listesinde her işin yanında **Sil** var; dosyanın içinde de "Dosyayı sil". İki dokunuş ister, "Geri al" ile döner.
+- Dosyaya dokununca tablo açılır: tarih, açıklama, gelir, gider, altta toplam ve kâr. Satıra dokununca düzenlenir, × siler, "+ Satır ekle" ekler.
+- Düz yazılan söz muhasebe diline çevrilir. Yazarken basit olanlar hemen, diğerleri yapay zekayla arkada düzelir; tutara dokunulmaz. "Açıklamaları düzelt" eski kayıtları da düzeltir.
+- Dosya açıkken "çimentoyu sil", "son kaydı sil", "çimento 5000 değil 6000", "seramiği 7000 yap" denebilir.
+
 ## Sürüm 4.7: her iş ayrı dosya
 - Muhasebe artık iş dosyalarıyla açılır. Her işin kaydı, kârı, alacağı, PDF ve Excel'i kendi dosyasındadır; işler birbirine karışmaz.
 - "Yeni iş ekle Merter banyo tadilatı" (yazıyla, sesle ya da Muhasebe → "+ Yeni iş ekle") boş bir dosya açar. Sonra yazılan tutarlar sadece oraya gider; "işi kapat" ile biter, "Merter dosyasını aç" ile dönülür.
