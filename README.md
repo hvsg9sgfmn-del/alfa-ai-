@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.9: anlaşma bedeli ve gider başlığı
+- Her iş dosyasının **anlaşma bedeli** var: "150 bine anlaştık" de ya da dosyanın üstündeki kutuya yaz. Giderler sırayla bundan düşer.
+- Tablo başlıklara ayrıldı: Giderler, Alınan paralar, borçlar. En altta anlaşma, toplam gider ve kalan kâr ya da zarar; müşteriden alınan ve kalan. PDF, Excel ve yazdırmada da aynı.
+- Müşteriden alınan para anlaşmaya sayılır, üstüne eklenmez.
+- "Ali ustayla 20 bine anlaştım" gidere yazılır; "Ali ustaya 5000 ödedim" yeni gider açmaz, ustanın kalanından düşer.
+- Onaylanan teklif, dosyasına anlaşma bedeli olarak yazılır.
+
 ## Sürüm 4.8: dosya içinde tablo, ekleme ve silme
 - Dosya listesinde her işin yanında **Sil** var; dosyanın içinde de "Dosyayı sil". İki dokunuş ister, "Geri al" ile döner.
 - Dosyaya dokununca tablo açılır: tarih, açıklama, gelir, gider, altta toplam ve kâr. Satıra dokununca düzenlenir, × siler, "+ Satır ekle" ekler.
