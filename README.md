@@ -7,6 +7,14 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 4.7: her iş ayrı dosya
+- Muhasebe artık iş dosyalarıyla açılır. Her işin kaydı, kârı, alacağı, PDF ve Excel'i kendi dosyasındadır; işler birbirine karışmaz.
+- "Yeni iş ekle Merter banyo tadilatı" (yazıyla, sesle ya da Muhasebe → "+ Yeni iş ekle") boş bir dosya açar. Sonra yazılan tutarlar sadece oraya gider; "işi kapat" ile biter, "Merter dosyasını aç" ile dönülür.
+- Aynı adla yeni iş eklenirse eskisinin üstüne yazılmaz, "Merter 2" açılır.
+- Silinen dosyaya ya da kayda yeni kayıt eklenmez; silinen müşteri geri gelmez. Yanlış silinen "Geri al" ile döner.
+- Yanlış dosyaya yazılan kayıt sohbetteki karttan başka dosyaya taşınır.
+- Eski kayıtlar bir kez dosyalara ayrılır: projesi olan projesinin, sadece müşterisi olan müşterisinin dosyasına; ikisi de yoksa "Genel"de kalır.
+
 ## Sürüm 4.6: iş yeri başlıkları ve götürü işler
 - "Merter daire çalışan Ahmet Mehmet Oko" deyince başlık açılır, ustalar altına yazılır. Aynı gün istediğin kadar başlık olur; hepsi tek mesajda da yazılabilir.
 - "Göktürk ofis kırım götürü Ali'ye verildi 20 bin": götürü iş, başlığın altına tutarı ve ustasıyla yazılır. Aynı iş yeniden söylenirse tutarı güncellenir. Tutar ustanın bakiyesine eklenir.
