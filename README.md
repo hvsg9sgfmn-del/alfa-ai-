@@ -7,6 +7,10 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.3: NVIDIA hep en üstte, Gemini beklemiyor
+- NVIDIA kutusu anahtarı hatalı ya da boş olsa da listenin başında kalır.
+- Gemini'nin bir modeli cevap vermezse beklemeden sıradaki Gemini modeline geçilir.
+
 ## Sürüm 5.2: Claude, daha güçlü modeller ve ajanlar
 - **Claude Opus 5.6** eklendi (Anthropic API, köprü gerekmez). GPT-5.6 Sol ve DeepSeek V4 Pro da eklendi. Üçü de kullandıkça ödenir.
 - Ücretsizler güçlendi: zor işlerde NVIDIA ve OpenRouter Nemotron 3 Ultra'ya geçer, Gemini 3.8 Flash oldu. Güçlü model cevap vermezse normal modele döner.
