@@ -20,7 +20,6 @@ const IZINLI_SERVISLER = [
   'api.sambanova.ai',
   'api.cohere.ai',
   'api.cohere.com',
-  'models.github.ai',
   'routellm.abacus.ai',
   'generativelanguage.googleapis.com',
   'api.openai.com',

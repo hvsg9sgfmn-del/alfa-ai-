@@ -7,6 +7,11 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.0: GitHub kimliği
+- Panel'de yeni **GitHub kimliği** bölümü: "GitHub'dan anahtar al" düğmesi ad, süre ve izni hazır doldurur; "Bağlan ve test et" hesabı dener, depolarını listeler.
+- Kapanan GitHub Models servisi listeden kaldırıldı. Eski GitHub anahtarı varsa yeni bölüme taşınır.
+- GitHub API sürümü 2026-03-10'a güncellendi.
+
 ## Sürüm 4.9: anlaşma bedeli ve gider başlığı
 - Her iş dosyasının **anlaşma bedeli** var: "150 bine anlaştık" de ya da dosyanın üstündeki kutuya yaz. Giderler sırayla bundan düşer.
 - Tablo başlıklara ayrıldı: Giderler, Alınan paralar, borçlar. En altta anlaşma, toplam gider ve kalan kâr ya da zarar; müşteriden alınan ve kalan. PDF, Excel ve yazdırmada da aynı.
@@ -130,7 +135,7 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - Köprü bölümü panelde görünür hale geldi: köprü kodunu kopyalama, köprüyü test etme.
 - Cloudflare köprüsü (`worker.js`) ve adım adım kurulum (`KURULUM.md`) eklendi.
 - Köprü kurulmamışsa Nemotron ve Cerebras atlanır, gereksiz hata gösterilmez.
-- Fotoğraflar sadece görsel okuyabilen servislere gönderilir (Gemini, Nemotron, Mistral, OpenRouter, GitHub, Abacus).
+- Fotoğraflar sadece görsel okuyabilen servislere gönderilir (Gemini, Nemotron, Mistral, OpenRouter, Abacus).
 - Hata mesajları daha açık: anahtar hatası, izin hatası ve model hatası ayrı gösterilir, servisin kendi açıklaması da eklenir.
 - Anahtar yapıştırırken araya giren boşluk, tırnak ve "Bearer" yazısı otomatik temizlenir.
 - Boş (tek renk) bir fotoğraf seçilince uyarı verilir.

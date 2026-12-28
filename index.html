@@ -232,6 +232,15 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <button class="btn" id="pTest" style="width:100%;margin-top:12px">Kaydet ve test et</button>
     </div>
 
+    <div class="sec" id="ghSec"><h3>GitHub kimliği</h3><p class="hint">Mia'nın GitHub'daki site dosyalarını okuyup, <b>sen onaylayınca</b> düzeltmesi içindir. Yapay zeka cevabı vermez; onun için yukarıdaki anahtarlar kullanılır (GitHub Models 30 Temmuz 2026'da kapandı).</p>
+      <a class="btn" id="ghLink" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">GitHub'dan anahtar al</a>
+      <ol class="hint" style="padding-left:18px;margin:10px 0"><li>Düğmeye bas, GitHub'a giriş yap. Ad, süre ve izin hazır gelir.</li><li><b>Repository access</b> → <b>Only select repositories</b> → sitenin deposunu seç.</li><li><b>Permissions</b>'ta <b>Contents: Read and write</b> yazdığına bak.</li><li>En altta <b>Generate token</b>'a bas, <b>github_pat_</b> ile başlayan anahtarı kopyala. GitHub onu bir kez gösterir.</li><li>Aşağıya yapıştır, <b>Bağlan ve test et</b>'e bas.</li></ol>
+      <label class="fld"><span>GitHub anahtarı</span><input id="wToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <button class="btn alt" id="ghTest" style="width:100%;margin-top:8px">Bağlan ve test et</button>
+      <p class="hint" id="ghNote" role="status" style="margin-top:10px"></p>
+      <label class="fld" id="ghRepoL" style="display:none"><span>Sitenin deposu</span><select id="ghRepo"></select></label>
+    </div>
+
     <div class="sec"><h3>"Hey Siri, Mia" ile aç</h3>
       <p class="hint">iPhone uygulamaların kendi uyandırma sözcüğünü dinlemesine izin vermiyor, "Hey Mia" sadece Siri üzerinden çalışabiliyor. Bir kez kurarsın, sonra <b>"Hey Siri, Mia"</b> dediğinde Mia açılır ve seni hemen dinlemeye başlar. Ekran kilitliyken de çalışır, telefon önce kilidi açmanı ister.</p>
       <button class="btn" id="siriCopy" style="width:100%;margin:8px 0">Siri bağlantısını kopyala</button>
@@ -287,8 +296,8 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
         <label class="fld"><span>PageSpeed API anahtarı</span><input id="wPsi" type="password" autocomplete="off" placeholder="AIza… (boş bırakılabilir)"></label>
       </details>
       <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">Değişiklikleri Mia uygulasın (GitHub)</summary>
-        <p class="hint">Sitenin dosyaları GitHub'daysa doldur; onayladığın düzeltmeyi Mia siteye kendisi yazar. Site Vincen gibi bir site yapıcıdaysa boş bırak: Mia düzeltmeyi hazırlar, onaylayınca kopyalanır ve düzenleme paneli açılır. Token: GitHub → Settings → Developer settings → Fine-grained token → sadece bu depo → <b>Contents: Read and write</b>.</p>
-        <div class="grid2"><label class="fld"><span>Depo</span><input id="wRepo" placeholder="kullanici/site"></label><label class="fld"><span>Dal</span><input id="wBranch" placeholder="main"></label><label class="fld"><span>Ana dosya</span><input id="wDosya" placeholder="index.html"></label><label class="fld"><span>Token</span><input id="wToken" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
+        <p class="hint">Sitenin dosyaları GitHub'daysa doldur; onayladığın düzeltmeyi Mia siteye kendisi yazar. Site Vincen gibi bir site yapıcıdaysa boş bırak: Mia düzeltmeyi hazırlar, onaylayınca kopyalanır ve düzenleme paneli açılır. Önce yukarıdaki <b>GitHub kimliği</b> bölümünden bağlan; depoyu oradan seçince burası kendiliğinden dolar.</p>
+        <div class="grid2"><label class="fld"><span>Depo</span><input id="wRepo" placeholder="kullanici/site"></label><label class="fld"><span>Dal</span><input id="wBranch" placeholder="main"></label><label class="fld"><span>Ana dosya</span><input id="wDosya" placeholder="index.html"></label></div>
       </details>
       <button class="btn alt" id="wTest" style="margin-top:8px">Siteyi şimdi tara</button> <button class="btn alt" id="wOpen" style="margin-top:8px">Siteyi aç</button> <span class="hint" id="wNote"></span>
     </div>
@@ -325,7 +334,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 4.9</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.0</p>
     </details>
   </div></div>
 </div>
@@ -357,7 +366,6 @@ const PRESETS=[
  {id:'huggingface',ad:'Hugging Face',kisa:'Hugging Face',not:'aylık ücretsiz kredi',url:'https://router.huggingface.co/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://huggingface.co/settings/tokens',ph:'hf_…'},
  {id:'sambanova',ad:'SambaNova',kisa:'SambaNova',not:'ücretsiz katman',url:'https://api.sambanova.ai/v1/chat/completions',model:'Meta-Llama-3.3-70B-Instruct',link:'https://cloud.sambanova.ai/apis',ph:''},
  {id:'cohere',ad:'Cohere',kisa:'Cohere',not:'ücretsiz deneme anahtarı',url:'https://api.cohere.ai/compatibility/v1/chat/completions',model:'command-a-03-2025',link:'https://dashboard.cohere.com/api-keys',ph:''},
- {id:'github',ad:'GitHub Models',kisa:'GitHub',not:'ücretsiz, sınırlı',url:'https://models.github.ai/inference/chat/completions',model:'openai/gpt-4.1-mini',vision:true,link:'https://github.com/settings/personal-access-tokens/new',ph:'github_pat_…',yardim:'İzinlerde "Models: Read" seç'},
  {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'},
  {id:'yedek',ad:'Ücretsiz yedek',kisa:'Yedek',not:'anahtar gerekmez, her zaman açık; diğerleri çalışmazsa devreye girer',url:'https://text.pollinations.ai/openai',model:'openai',vision:true,nokey:true}];
 const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{baslik:'URAS YAPI',ad:'',tel:'',mail:'',web:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.',onay:false},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
@@ -367,7 +375,9 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const FIRMA_SITE={ad:'Uras Yapı',tel:'0 530 221 23 68',mail:'info@urasyapı.com',web:'urasyapı.com',adres:'Abdurrahman Nafiz Gürman Mahallesi, Gündoğdu Sokak No: 20B, Merter, Güngören / İstanbul'};
 function firmaDoldur(f){if(f.v4)return;for(const k in FIRMA_SITE)if(!f[k])f[k]=FIRMA_SITE[k];f.v4=1}
 function migrate(o){if(!o){const s=clone(DEF);firmaDoldur(s.firm);return s}const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};if(/^gemini-(1|2)(\.|-)/.test(s.models.gemini||''))s.models.gemini=DEF.models.gemini;s.firm={...DEF.firm,...(o.firm||{})};firmaDoldur(s.firm);s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};if(!s.site.v2){if(!s.site.url)s.site.url=DEF.site.url;s.site.freq='1';s.site.v2=1}if(!Array.isArray(s.site.bad))s.site.bad=[];if(!Array.isArray(s.site.hist))s.site.hist=[];
- if(o.key&&!s.keys.gemini)s.keys.gemini=o.key;if(o.ghKey&&!s.keys.github)s.keys.github=o.ghKey;if(o.nvKey&&!s.keys.nvidia)s.keys.nvidia=o.nvKey;if(o.abKey&&!s.keys.abacus)s.keys.abacus=o.abKey;if(o.links&&!o.app)s.app=o.links;
+ if(o.key&&!s.keys.gemini)s.keys.gemini=o.key;if(o.nvKey&&!s.keys.nvidia)s.keys.nvidia=o.nvKey;if(o.abKey&&!s.keys.abacus)s.keys.abacus=o.abKey;if(o.links&&!o.app)s.app=o.links;
+ /* GitHub Models 30.07.2026'da kapandı: eski anahtar GitHub kimliğine taşınır */
+ const eg=s.keys.github||o.ghKey;if(eg&&!s.site.token)s.site.token=eg;delete s.keys.github;delete s.models.github;delete s.ghKey;if(s.prov=='github')s.prov='auto';
  for(const k of['notes','kisi','yer','app','custom'])if(!Array.isArray(s[k]))s[k]=[];return s}
 let S=migrate(load('mia-s',null));
 let chats=load('mia-c',[]),cur=null,busy=false,ctrl=null,img=null,autoProxy='';
@@ -515,7 +525,7 @@ const pget=id=>provs().find(p=>p.id==id);
 const keyOf=id=>{const p=pget(id);return p?(p.custom?p.key:S.keys[id])||(p.nokey?'free':''):''};
 const modelOf=id=>{const p=pget(id);return p?(p.custom?p.model:(S.models[id]||p.model)):''};
 const urlOf=p=>p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
-const nameOf=id=>pget(id)?.kisa||id;
+const nameOf=id=>pget(id)?.kisa||(id=='github'?'GitHub':id);
 const canSee=p=>!!p&&(p.custom||!!p.vision);
 const needsBridge=p=>!!p&&!!p.kopru&&!proxyBase();
 const KURULUM_URL='https://github.com/hvsg9sgfmn-del/alfa-ai-/blob/main/KURULUM.md';
@@ -650,7 +660,8 @@ async function getText(u){const pb=proxyBase();let son='';
  if(yedek)return yedek; const e=new Error('Sayfa açılamadı'+(son?' ('+son+')':''));throw e}
 function utf8b64(s){const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)}
 function b64utf8(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
-async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+S.site.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+(opt.method?'':'?ref='+encodeURIComponent(S.site.branch||'main')),{...opt,headers:{'Authorization':'Bearer '+S.site.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){let m='';try{m=(await r.json()).message}catch{}const e=new Error(r.status==404?'Dosya ya da depo bulunamadı':r.status==401||r.status==403?'GitHub token geçersiz ya da yazma izni yok':(m||'GitHub hatası '+r.status));e.status=r.status;throw e}return r.json()}
+const GH_API='2026-03-10';
+async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+S.site.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+(opt.method?'':'?ref='+encodeURIComponent(S.site.branch||'main')),{...opt,headers:{'Authorization':'Bearer '+S.site.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':GH_API,...(opt.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){let m='';try{m=(await r.json()).message}catch{}const e=new Error(r.status==404?'Dosya ya da depo bulunamadı':r.status==401?'GitHub anahtarı geçersiz ya da süresi dolmuş: Panel → GitHub kimliği bölümünden yenile':r.status==403?'GitHub anahtarının izni yetmiyor: bu depo için Contents: Read and write gerekli':(m||'GitHub hatası '+r.status));e.status=r.status;throw e}return r.json()}
 async function repoFile(p){const j=await gh(p);return{text:b64utf8(j.content||''),sha:j.sha}}
 async function repoPut(path,text,msg,sha){return gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:utf8b64(text),branch:S.site.branch||'main',...(sha?{sha}:{})})})}
 const gscCode=v=>{v=String(v||'').trim();const m=v.match(/content=["']([^"']+)["']/i);return(m?m[1]:v).replace(/[<>"'\s]/g,'')};
@@ -772,7 +783,7 @@ function editCard(a,w,sub,bd,ft){sub.textContent=a.dosya||S.site.dosya||'index.h
  const OK='Sitede uygulandı. Yayına çıkması 1-2 dakika sürebilir.';if(a._ok){done(ft,OK);return w}
  if(can()){const b=document.createElement('button');b.className='btn';b.textContent='Onayla, sitede uygula';b.onclick=async()=>{b.disabled=true;b.textContent='Uygulanıyor…';try{const path=a.dosya||S.site.dosya||'index.html';const f=await repoFile(path);if(!a.bul||!f.text.includes(a.bul))throw new Error('Değiştirilecek metin dosyada bulunamadı; Mia\'dan yeniden hazırlamasını iste.');await repoPut(path,f.text.replace(a.bul,a.degistir??''),'Mia düzeltmesi: '+(a.aciklama||'').slice(0,60),f.sha);a._ok=1;saveChats();done(ft,OK);toast('Düzeltme uygulandı')}catch(e){b.disabled=false;b.textContent='Onayla, sitede uygula';toast(e.message)}};ft.append(b)}
  const c=document.createElement('button');c.className='btn alt';c.textContent='Yeni kodu kopyala';c.onclick=async()=>{try{await navigator.clipboard.writeText(a.degistir||'');toast('Kopyalandı')}catch{}};ft.append(c);
- if(!can()){const s=document.createElement('span');s.className='st';s.textContent='Siteye kendim uygulamam için Panel → Web sitem → GitHub bilgilerini gir.';ft.append(s)}
+ if(!can()){const s=document.createElement('span');s.className='st';s.textContent='Siteye kendim uygulamam için Panel → GitHub kimliği bölümünden bağlan ve sitenin deposunu seç.';ft.append(s)}
  return w}
 function fileCard(a,w,sub,bd,ft){const path=String(a.dosya||'yeni-sayfa.html').replace(/^\/+/,'');sub.textContent=path;
  const p=document.createElement('p');p.style.margin='0 0 8px';p.textContent=a.aciklama||'';bd.append(p);
@@ -930,7 +941,7 @@ const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'
 const F=[['sName','name'],['sExtra','extra'],['sProv','prov'],['sProxy','proxy'],['sRate','rate'],['sKdv','kdv'],['sCur','cur']],FF=[['fBaslik','baslik'],['fAd','ad'],['fWeb','web'],['fTel','tel'],['fMail','mail'],['fVergi','vergi'],['fAdres','adres'],['fNot','not']];
 function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son tarama: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('wNotify').checked=D.site.bildir!==false;$('sAuto').checked=!!D.autoSpeak;$('sSearch').checked=!!D.search;
  $('kurLink').href=KURULUM_URL;$('proxyNote').textContent=autoProxy?'Köprü hazır: bütün servisler çalışır.':(D.proxy?'Köprü adresi girilmiş. Emin olmak için "Köprüyü test et"e bas.':'Köprü yok: Nemotron ve Cerebras atlanır, diğerleri çalışır.');
- drawPL();AR.panelCiz();$('panel').classList.add('show')}
+ ghSifirla();drawPL();AR.panelCiz();$('panel').classList.add('show')}
 function li(main,sub,del){const d=document.createElement('div');d.className='li';const s=document.createElement('span');s.textContent=main;if(sub){const sm=document.createElement('small');sm.textContent=sub;s.append(sm)}const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil: '+main);x.onclick=del;d.append(s,x);return d}
 function drawPL(){const L=(id,arr,f)=>{const e=$(id);e.innerHTML='';if(!arr.length)e.innerHTML='<p class="empty">Henüz yok.</p>';arr.forEach((x,i)=>e.append(li(...f(x),()=>{arr.splice(i,1);drawPL()})))};
  L('Lkisi',D.kisi,x=>[x.ad,[x.mail,x.tel].filter(Boolean).join(' · ')]);L('Lyer',D.yer,x=>[x.ad,x.adres]);L('Lapp',D.app,x=>[x.ad,x.url||'Kestirme ile açılır']);$('sMailApp').value=D.mailApp||'Apple Mail';L('Lnot',D.notes,x=>[x,'']);
@@ -941,12 +952,33 @@ $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.tr
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad)return toast('Uygulamanın adını yaz');if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url;if(url&&!SAFE_URL(url))return toast('Bu adres kullanılamaz');D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
 const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
 $('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};
 $('kTest').onclick=async()=>{const u=normProxy($('sProxy').value);$('sProxy').value=u;const n=$('proxyNote');if(!u){n.textContent='Önce köprü adresini yapıştır.';return}n.textContent='Köprü deneniyor…';n.textContent=await pingProxy(u)?'Köprü çalışıyor ✓ Şimdi "Kaydet ve test et"e bas.':'Köprüye ulaşılamadı. Adresi ve KURULUM adımlarını kontrol et.'};
 $('kCopy').onclick=async()=>{try{const r=await fetch('worker.js',{cache:'no-store'});if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());toast('Köprü kodu kopyalandı, Cloudflare\'a yapıştır')}catch{window.open('worker.js','_blank')}};
+/* GitHub kimliği: ince ayarlı kişisel erişim anahtarı (fine-grained token) */
+const GH_YENI='https://github.com/settings/personal-access-tokens/new?name=Alfa+AI+Mia&description=Mia+onaylanan+site+duzeltmelerini+yazar&expires_in=180&contents=write';
+async function ghApi(yol,tok){const r=await fetch('https://api.github.com'+yol,{cache:'no-store',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':GH_API}});if(!r.ok){const e=new Error('GitHub hatası '+r.status);e.status=r.status;throw e}return r.json()}
+const ghNot=t=>{$('ghNote').textContent=t};
+function ghSifirla(){$('ghLink').href=GH_YENI;$('ghRepoL').style.display='none';ghNot(S.site.token?(S.site.repo?'Kayıtlı. Seçili depo: '+S.site.repo:'Anahtar kayıtlı. Depoyu seçmek için "Bağlan ve test et"e bas.'):'Henüz bağlı değil.')}
+const ghDepoNot=()=>/\/alfa-ai-?$/i.test($('wRepo').value)?' Dikkat: bu Mia\'nın kendi deposu, sitenin deposu değil.':'';
+$('ghTest').onclick=async()=>{const b=$('ghTest'),tok=cleanKey($('wToken').value);$('wToken').value=tok;$('ghRepoL').style.display='none';
+ if(!tok)return ghNot('Önce GitHub anahtarını yapıştır.');
+ if(!/^(github_pat_|ghp_)/.test(tok))return ghNot('Bu bir GitHub anahtarı değil. github_pat_ ile başlamalı.');
+ b.disabled=true;ghNot('Bağlanıyor…');
+ try{const u=await ghApi('/user',tok);collect();
+  let l=[];try{l=await ghApi('/user/repos?per_page=100&sort=pushed&affiliation=owner',tok)}catch{}
+  const sel=$('ghRepo');sel.innerHTML='';const o=(v,t,d)=>{const e=document.createElement('option');e.value=v;e.textContent=t;e.dataset.dal=d||'';sel.append(e)};o('','Depo seç (sitem GitHub\'da değilse boş bırak)');
+  for(const x of l)o(x.full_name,x.full_name+(x.private?' (gizli)':''),x.default_branch);
+  sel.value=l.some(x=>x.full_name==S.site.repo)?S.site.repo:'';$('ghRepoL').style.display=l.length?'':'none';
+  ghNot('Bağlandı ✓ Hesap: '+u.login+'. '+(l.length?'Sitenin dosyaları GitHub\'daysa aşağıdan deposunu seç.':'Depo listesi alınamadı; adını Web sitem bölümüne elle yaz.')+ghDepoNot())}
+ catch(e){ghNot(e.status==401?'Anahtar geçersiz ya da süresi dolmuş. Yeni anahtar al.':e.status==403?'GitHub bu isteği reddetti. Biraz sonra dene; sürerse yeni anahtar al.':e.status?e.message:'GitHub\'a ulaşılamadı. İnternetini kontrol et.')}
+ finally{b.disabled=false}};
+$('ghRepo').onchange=async()=>{const s=$('ghRepo'),v=s.value;$('wRepo').value=v;if(v)$('wBranch').value=s.selectedOptions[0].dataset.dal||'main';collect();if(!v)return ghNot('Depo seçilmedi. Mia düzeltmeleri kopyalaman için hazırlar.');
+ ghNot('Depo deneniyor…');try{await repoFile(S.site.dosya||'index.html');if($('ghRepo').value==v)ghNot('Hazır ✓ '+v+' okunuyor. Yazma izni ilk onayladığın düzeltmede kullanılır.'+ghDepoNot())}
+ catch(e){if($('ghRepo').value==v)ghNot((e.status==404?(S.site.dosya||'index.html')+' bu depoda bulunamadı ya da anahtarın bu depoya izni yok. Anahtarda depoyu seçtiğinden emin ol; ana dosya farklıysa Web sitem bölümünden yaz.':e.message)+ghDepoNot())}};
 $('pSave').onclick=()=>{collect();$('panel').classList.remove('show');toast('Kaydedildi');AR.ciz()};
 $('pClose').onclick=()=>$('panel').classList.remove('show');
 $('pTest').onclick=async()=>{collect();const btn=$('pTest');btn.disabled=true;btn.textContent='Test ediliyor…';
