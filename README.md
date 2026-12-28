@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.2: Claude, daha güçlü modeller ve ajanlar
+- **Claude Opus 5.6** eklendi (Anthropic API, köprü gerekmez). GPT-5.6 Sol ve DeepSeek V4 Pro da eklendi. Üçü de kullandıkça ödenir.
+- Ücretsizler güçlendi: zor işlerde NVIDIA ve OpenRouter Nemotron 3 Ultra'ya geçer, Gemini 3.8 Flash oldu. Güçlü model cevap vermezse normal modele döner.
+- **Ajanlar**: görsel, yazılım, sözleşme, keşif ve teklif, inşaat, iş ve reklam, analiz. Mia işin türüne göre uzmanlığı ve yapay zekayı seçer. Panelden kapatılabilir.
+- **Ekip**: "ekiple düşün" deyince üç yapay zekaya kadar aynı anda çalışır, tek cevapta birleşir.
+- Günlük sohbette ücretsizler önce gelir.
+
 ## Sürüm 5.1: çalışmayan servisler çıkarılır
 - "Kaydet ve test et" anahtarı hatalı, izni ya da kredisi olmayan servisleri kullanımdan çıkarır; çalışanlara dokunmaz. Kota ve internet gibi geçici sorunlarda servis çıkarılmaz.
 - Çıkarılan servisin anahtarı silinmez; yeni anahtarla test edilince geri döner. Güncellemeden sonra ilk açılışta bu kontrol bir kez kendiliğinden yapılır.
