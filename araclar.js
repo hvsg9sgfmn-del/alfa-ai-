@@ -83,8 +83,8 @@ const sekKaydet = () => { kaydet('alfa-sek', sek); cubukCiz(); };
 let acikSekme = 'sohbet';
 const V = document.getElementById('view'), N = document.getElementById('tabs');
 function cubukCiz() {
-  N.innerHTML = ''; N.style.display = sek.cubuk ? '' : 'none';
-  for (const t of sek.l) if (t.acik || t.id == 'sohbet') { const b = h('button', { type: 'button', 'aria-current': t.id == acikSekme ? 'page' : null, onclick: () => ac(t.id) }, t.ad); N.append(b); if (t.id == acikSekme) setTimeout(() => { N.scrollLeft = b.offsetLeft - 60; }, 0); }
+  N.innerHTML = ''; const br = document.getElementById('brand'), ak = sek.l.find(x => x.id == acikSekme); if (br) br.textContent = acikSekme == 'sohbet' || !ak ? 'Alfa AI' : ak.ad;
+  for (const t of sek.l) if (t.acik || t.id == 'sohbet') { const b = h('button', { type: 'button', 'aria-current': t.id == acikSekme ? 'page' : null, onclick: () => ac(t.id) }, t.ad); N.append(b); }
 }
 function ac(id) {
   const t = sek.l.find(x => x.id == id); if (!t) return false;
@@ -149,8 +149,6 @@ function sekmeForm(t, bitti) {
 }
 function panelCiz(form) {
   const E = document.getElementById('Lsek'); E.innerHTML = '';
-  const c = h('input', { type: 'checkbox' }); c.checked = !!sek.cubuk; c.onchange = () => { sek.cubuk = c.checked; if (!sek.cubuk && acikSekme != 'sohbet') ac('sohbet'); sekKaydet(); };
-  E.append(h('label', { cls: 'tg' }, h('span', {}, 'Sekme çubuğunu göster', h('small', {}, 'Kapatırsan sadece sohbet görünür; "muhasebeyi aç" diyerek yine açarsın')), c));
   sek.l.forEach((t, i) => {
     const tasi = d => { const j = i + d; if (j < 1 || j >= sek.l.length) return; [sek.l[i], sek.l[j]] = [sek.l[j], sek.l[i]]; sekKaydet(); panelCiz(); };
     const g = h('input', { type: 'checkbox', 'aria-label': t.ad + ' görünsün' }); g.checked = t.acik || t.id == 'sohbet'; g.disabled = t.id == 'sohbet'; g.onchange = () => { t.acik = g.checked; if (!t.acik && acikSekme == t.id) ac('sohbet'); sekKaydet(); };

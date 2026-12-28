@@ -7,6 +7,12 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.4: tertemiz ana sayfa
+- Bölümler (Sohbet, Sesli, Araştır, Muhasebe, Puantaj, Teklif, Belgeler) ve Yönetici paneli üstteki **+** menüsünün içinde.
+- **+** artık yeni sohbet açmaz. Yeni sohbet için ekranı aşağı çek (sohbetin en üstünden ya da üst bardan) ya da Sohbetler → "+ Yeni sohbet".
+- Cevap hazırlanırken altta "Mia düşünüyor…", hangi ajan ve yapay zekanın çalıştığı ve geçen süre yazar.
+- Panelde sadece NVIDIA açık durur; diğerleri "Diğer yapay zekalar" başlığının içindedir.
+
 ## Sürüm 5.3: NVIDIA hep en üstte, Gemini beklemiyor
 - NVIDIA kutusu anahtarı hatalı ya da boş olsa da listenin başında kalır.
 - Gemini'nin bir modeli cevap vermezse beklemeden sıradaki Gemini modeline geçilir.

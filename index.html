@@ -159,8 +159,14 @@ details.adv{padding:20px 0}
 details.adv summary{font:700 20px "Inter Tight",sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
-.tabs{flex:none;display:flex;gap:4px;overflow-x:auto;background:var(--g);padding:0 10px 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}.tabs button[aria-current]{background:var(--lime);color:var(--g)}
+.arti{position:fixed;top:calc(env(safe-area-inset-top) + 62px);right:calc(env(safe-area-inset-right) + 10px);width:min(78vw,280px);max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(0,20,16,.35);padding:8px;z-index:7}
+.artiort{position:fixed;inset:0;background:rgba(0,20,16,.35);z-index:6}
+.arti button{display:block;width:100%;text-align:left;min-height:48px;padding:0 14px;border-radius:12px;font-weight:600;font-size:16px}.arti button[aria-current]{background:var(--lime);color:#00463c}
+#panelBtn{border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:6px;padding-top:4px}
+#artiBtn svg{transition:transform .2s}#artiBtn[aria-expanded=true] svg{transform:rotate(45deg)}
+.durum{max-width:760px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;color:var(--mute)}.durum:has(#state:empty){display:none}.durum .dots{padding:4px 0}.durum .dots i{background:var(--link)}.durum small{margin-left:auto;flex:none;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.cek{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translate(-50%,-20px);background:var(--g);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;z-index:4;white-space:nowrap}.cek.hazir{background:var(--lime);color:#00463c}
+@media(min-height:520px){.bos #main{overflow:hidden}}
 #view{display:none;flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
 .sekmede #view{display:block}.sekmede #main,.sekmede>footer{display:none}
 .bas{font:700 24px/1.2 "Inter Tight",sans-serif;margin:4px 0 8px}.bas3{font:700 18px/1.2 "Inter Tight",sans-serif;margin:22px 0 8px}
@@ -187,14 +193,19 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
 <body>
 <header>
   <button class="ib" id="menuBtn" aria-label="Sohbetler"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-  <h1><b id="nameEl">Mia</b><span id="brand" style="opacity:.75">Alfa AI</span><span id="state"></span></h1>
-  <button class="ib" id="panelBtn" aria-label="Yönetici paneli"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
-  <button class="ib" id="newBtn" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <h1><b id="nameEl">Mia</b><span id="brand" style="opacity:.75">Alfa AI</span></h1>
+  <button class="ib" id="artiBtn" aria-label="Menü" aria-expanded="false" aria-controls="arti"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sekmeler"></nav>
+<div class="artiort" id="artiOrt" hidden></div>
+<div class="arti" id="arti" hidden>
+  <nav id="tabs" aria-label="Bölümler"></nav>
+  <button type="button" id="panelBtn">Yönetici paneli</button>
+</div>
+<div class="cek" id="cek" aria-hidden="true"></div>
 <div id="view"></div>
 <main id="main"><div class="wrap" id="log"></div></main>
 <footer>
+  <div class="durum" id="durum"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="state" role="status"></span><small id="sure" aria-hidden="true"></small></div>
   <div id="musBar" class="musbar" style="display:none"></div>
   <div class="pv" id="pv"><img id="pvImg" alt="Eklenen fotoğraf"><span>Fotoğraf eklendi</span><button class="ib" id="pvX" aria-label="Fotoğrafı kaldır"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bar">
@@ -212,7 +223,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" aria-label="Sohbetler"><h3>Sohbetler</h3><div class="list" id="list"></div></aside>
+<aside class="drawer" aria-label="Sohbetler"><h3>Sohbetler</h3><button class="btn" id="newBtn" style="margin:0 4px 10px">+ Yeni sohbet</button><div class="list" id="list"></div></aside>
 
 <div class="panel" id="panel" role="dialog" aria-label="Yönetici paneli">
   <header>
@@ -222,9 +233,9 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
   </header>
   <div class="pbody"><div class="wrap">
 
-    <div class="sec"><h3>1. Yapay zeka anahtarları</h3><p class="hint">Hangisinin anahtarını bulduysan yapıştır, <b>Kaydet ve test et</b>'e bas. Mia çalışanları kullanır, çalışmayanları listeden çıkarır. Biri dolarsa sıradakine geçer. Anahtarlar sadece bu telefonda saklanır.</p>
+    <div class="sec"><h3>1. Yapay zeka anahtarları</h3><p class="hint">Ana motor NVIDIA; diğerleri aşağıdaki başlıkta. Anahtarı yapıştır, <b>Kaydet ve test et</b>'e bas. Mia çalışanları kullanır, çalışmayanları listeden çıkarır. Biri dolarsa sıradakine geçer. Anahtarlar sadece bu telefonda saklanır.</p>
       <div id="keysL"></div>
-      <details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">+ Listede olmayan bir servis ekle</summary>
+      <details id="cuBox"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">+ Listede olmayan bir servis ekle</summary>
         <p class="hint">OpenAI uyumlu her servis çalışır (Vincen, Together, DeepSeek, Ollama…). Servisin sitesinde "base URL" ya da "API adresi" yazan adresi kopyala.</p>
         <div class="grid2"><label class="fld"><span>Ad</span><input id="cuAd" placeholder="Örn: Vincen"></label><label class="fld"><span>API adresi</span><input id="cuUrl" inputmode="url" placeholder="https://…/v1"></label><label class="fld"><span>Anahtar</span><input id="cuKey" type="password" autocomplete="off"></label><label class="fld"><span>Model adı</span><input id="cuModel" placeholder="servisin model adı"></label></div>
         <button class="btn alt" id="cuAdd">Servisi ekle</button>
@@ -313,7 +324,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <p class="hint" id="pinNote" style="margin-top:8px"></p>
     </div>
 
-    <div class="sec"><h3>9. Sekmeler</h3><p class="hint">Sekmeleri aç, kapat, sırala, düzenle ya da yenisini ekle. Sohbette "şantiye defteri sekmesi ekle" demen de yeterli. Buradaki değişiklikler hemen kaydedilir.</p><div id="Lsek"></div></div>
+    <div class="sec"><h3>9. Sekmeler</h3><p class="hint">Sekmeler üstteki + menüsünde durur. Aç, kapat, sırala, düzenle ya da yenisini ekle. Sohbette "şantiye defteri sekmesi ekle" demen de yeterli. Buradaki değişiklikler hemen kaydedilir.</p><div id="Lsek"></div></div>
 
     <div class="sec"><h3>10. Yedek</h3><p class="hint">Muhasebe, teklif, belge ve sohbetlerin sadece bu telefonda durur; telefon bozulur ya da tarayıcı verisi silinirse gider. Ayda bir yedek al. Yedeğe anahtarların ve PIN'in yazılmaz.</p><div class="dug" id="Lyed"></div></div>
 
@@ -340,7 +351,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.3</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.4</p>
     </details>
   </div></div>
 </div>
@@ -357,7 +368,11 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
 <script>
 {
 const $=i=>document.getElementById(i);
-const log=$('log'),main=$('main'),inp=$('inp'),sendBtn=$('sendBtn'),file=$('file'),stateEl=$('state');
+const log=$('log'),main=$('main'),inp=$('inp'),sendBtn=$('sendBtn'),file=$('file'),stateEl={set textContent(v){durum(v)}};
+let dSaat=0,dBas=0,dAd='',dYaz=false;
+function durumCiz(){const sn=Math.floor((Date.now()-dBas)/1000);$('state').textContent=dAd===''?'':(S.name||'Mia')+(dYaz?' yazıyor…':dAd=='…'?' düşünüyor…':/^(Web|Puantaja|Muhasebeye)/.test(dAd)?': '+dAd.charAt(0).toLocaleLowerCase('tr')+dAd.slice(1)+'…':' düşünüyor… · '+dAd);$('sure').textContent=dAd!==''&&sn>=4?sn+' sn':''}
+function durum(v){if(v===''){clearInterval(dSaat);dSaat=0;dAd='';dYaz=false}else{if(!dSaat){dBas=Date.now();dSaat=setInterval(durumCiz,1000)}dAd=v;dYaz=false}durumCiz()}
+function durumYaz(){if(dAd!==''&&!dYaz){dYaz=true;durumCiz()}}
 const I={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',wave:'<svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>'};
 
 /* ---------- ayarlar ---------- */
@@ -847,7 +862,7 @@ function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.r=
  if(!m.acts)m.acts=actions(m.c);for(const a of m.acts)d.append(cardEl(a));
  const t=document.createElement('div');t.className='tools';const cp=document.createElement('button');cp.className='ib';cp.innerHTML=I.copy;cp.setAttribute('aria-label','Kopyala');cp.onclick=async()=>{try{await navigator.clipboard.writeText(plain(shown).trim());toast('Kopyalandı')}catch{}};const sp=document.createElement('button');sp.className='ib';sp.innerHTML=I.spk;sp.setAttribute('aria-label','Sesli oku');sp.onclick=()=>speechSynthesis.speaking?speechSynthesis.cancel():speak(shown);t.append(cp,sp);if(m.via){const v=document.createElement('small');v.textContent=m.via;t.append(v)}d.append(t);return d}
 function musBar(){const b=$('musBar'),ad=S.perm.muhasebe?AR.aktifIs(cur):'';b.innerHTML='';b.style.display=ad?'flex':'none';if(!ad)return;const s=document.createElement('span');s.textContent='İş dosyası: '+ad;const x=document.createElement('button');x.type='button';x.textContent='Kapat';x.setAttribute('aria-label','İş dosyasını kapat');x.onclick=()=>{cur.is='';saveChats();musBar();toast('Dosya kapandı')};b.append(s,x)}
-function render(){musBar();log.innerHTML='';if(!cur.msgs.length){hero();return}cur.msgs.forEach(m=>log.append(msgEl(m)));toEnd()}
+function render(){document.body.classList.toggle('bos',!cur.msgs.length);musBar();log.innerHTML='';if(!cur.msgs.length){hero();return}cur.msgs.forEach(m=>log.append(msgEl(m)));toEnd()}
 const toEnd=()=>requestAnimationFrame(()=>main.scrollTop=main.scrollHeight);
 function grow(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,160)+'px';const has=inp.value.trim()||img;sendBtn.innerHTML=busy?I.stop:has?I.send:I.wave;sendBtn.setAttribute('aria-label',busy?'Durdur':has?'Gönder':'Sesli sohbet')}
 inp.oninput=grow;
@@ -864,12 +879,12 @@ async function muhGonder(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48)
  let r=null;try{r=await Promise.race([AR.muhKomut(p),new Promise(z=>k.signal.addEventListener('abort',()=>z(null)))])}catch(e){r={c:'Kaydedemedim: '+(e.message||'bir sorun oldu')+'. Tekrar dener misin?',acts:[]}}
  let m=null;if(r){if(r.acts.length)u._muh=r.acts[0].anahtar;m={r:'a',c:r.c,src:[],via:pt?'Puantaj':'Muhasebe',acts:r.acts};c.msgs.push(m)}
  stateEl.textContent='';busy=false;c.updated=Date.now();saveChats();if(cur===c)render();grow();return m}
-async function ask(){busy=true;grow();
- const d=document.createElement('div');d.className='msg ai';const b=document.createElement('div');b.className='bub';b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';d.append(b);log.append(d);toEnd();
+async function ask(){busy=true;grow();stateEl.textContent='…';
+ const d=document.createElement('div');d.className='msg ai';const b=document.createElement('div');b.className='bub';d.append(b);log.append(d);toEnd();
  const last=cur.msgs[cur.msgs.length-1].c,search=S.search&&aramali(last);const ajan=ajanSec(last,!!cur.msgs[cur.msgs.length-1].b64),EKIP=S.ajan&&!VOICE_MODE&&EKIP_RE.test(last.toLocaleLowerCase('tr'));EK=AR.baglam(last,cur)+(ajan?'\n\nBU İŞTEKİ UZMANLIĞIN ('+ajan.ad+'): '+ajan.t:'');let web;
  const hist=cur.msgs.slice(-24).map(x=>({r:x.r,c:x.c,b64:x.b64}));while(hist.length&&hist[0].r!='u')hist.shift();
  ctrl=new AbortController();let text='',res=null,via='';const errs=[];
- const on=t=>{text=t;if(VOICE_HOOK)try{VOICE_HOOK(t)}catch{};b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
+ const on=t=>{text=t;if(t)durumYaz();if(VOICE_HOOK)try{VOICE_HOOK(t)}catch{};b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
  let list=S.prov=='auto'?order().filter(p=>keyOf(p)&&!kapali(p)):[S.prov].filter(p=>keyOf(p));
  if(!list.length)errs.push(S.prov=='auto'?'Hiç anahtar yok. Panelden ekle.':nameOf(S.prov)+' için anahtar yok.');
  const resimli=!!cur.msgs[cur.msgs.length-1].b64;
@@ -972,8 +987,20 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch{}
 /* sohbet listesi */
 const body=document.body;
 $('menuBtn').onclick=()=>{drawList();body.classList.add('open')};$('scrim').onclick=()=>body.classList.remove('open');
-document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if($('voice').classList.contains('show'))closeVoice();else if($('panel').classList.contains('show'))$('pClose').click();else body.classList.remove('open')});
-$('newBtn').onclick=()=>{if(busy)ctrl?.abort();cur=newChat();render();AR.ac('sohbet')};
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if($('voice').classList.contains('show'))closeVoice();else if($('panel').classList.contains('show'))$('pClose').click();else if(!$('arti').hidden){arti(false);$('artiBtn').focus()}else body.classList.remove('open')});
+function yeniSohbet(){if(busy)ctrl?.abort();cur=newChat();render();AR.ac('sohbet');body.classList.remove('open')}
+$('newBtn').onclick=yeniSohbet;
+/* + menüsü: bölümler ve panel */
+function arti(ac){$('arti').hidden=$('artiOrt').hidden=!ac;$('artiBtn').setAttribute('aria-expanded',!!ac)}
+$('artiBtn').onclick=()=>arti($('arti').hidden);$('artiOrt').onclick=()=>arti(false);$('arti').addEventListener('click',e=>{if(e.target.closest('button'))arti(false)});
+/* aşağı çekince yeni sohbet: sohbetin en üstünden ya da üst bardan */
+{let y0=null,x0=0,dy=0,yon=0;const cek=$('cek'),ESIK=90;
+ const gizle=()=>{cek.style.transition='opacity .2s,transform .2s';cek.style.opacity=0;cek.style.transform='translate(-50%,-20px)'};
+ const bas=e=>{y0=null;if(e.touches.length!=1||!cur.msgs.length||body.classList.contains('sekmede')||!$('arti').hidden)return;if(e.currentTarget===main&&(main.scrollTop>0||e.target.closest('input,textarea,select,.scroll,iframe,pre')))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;yon=0};
+ const git=e=>{if(y0===null)return;const t=e.touches[0];dy=t.clientY-y0;const dx=Math.abs(t.clientX-x0);if(!yon){if(Math.abs(dy)<8&&dx<8)return;yon=dy>dx?1:-1}if(yon<0||dy<=0){y0=null;gizle();return}
+  if(e.cancelable)e.preventDefault();const h=dy>=ESIK;cek.style.transition='none';cek.style.opacity=Math.min(1,dy/60);cek.style.transform='translate(-50%,'+Math.min(40,dy/3-20)+'px)';cek.classList.toggle('hazir',h);cek.textContent=h?'Bırak, yeni sohbet açılsın':'Yeni sohbet için aşağı çek'};
+ const bit=e=>{if(y0===null)return;const ac=dy>=ESIK&&e.type=='touchend';y0=null;gizle();if(ac){yeniSohbet();toast('Yeni sohbet açıldı, eskisi Sohbetler\'de')}};
+ for(const el of [main,document.querySelector('header')]){el.addEventListener('touchstart',bas,{passive:true});el.addEventListener('touchmove',git,{passive:false});el.addEventListener('touchend',bit);el.addEventListener('touchcancel',bit)}}
 function drawList(){const L=$('list');L.innerHTML='';const items=chats.filter(c=>c.msgs.length).sort((a,b)=>b.updated-a.updated);if(!items.length)L.innerHTML='<p class="empty">Henüz sohbet yok.</p>';
  for(const c of items){const r=document.createElement('div');r.className='row'+(c===cur?' cur':'');const t=document.createElement('button');t.className='t';t.textContent=c.title;t.onclick=()=>{if(busy)return;cur=c;render();AR.ac('sohbet');body.classList.remove('open')};const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil');x.onclick=()=>{chats=chats.filter(z=>z!==c);saveChats();if(cur===c){cur=newChat();render()}drawList()};r.append(t,x);L.append(r)}}
 
@@ -983,11 +1010,16 @@ const SON={}; /* son test sonucu: id → [sınıf, yazı] */
 function drawKeys(){const L=$('keysL');const acik=[...L.querySelectorAll('details')].filter(d=>d.open).map(d=>d.dataset.g);L.innerHTML='';D.off=D.off||{};
  const hepsi=[...PRESETS,...D.custom.map(c=>({...c,custom:true}))],anahtar=p=>p.custom?p.key:D.keys[p.id];
  const bozuk=hepsi.filter(p=>D.off[p.id]&&anahtar(p)&&p.id!='nvidia'),bos=hepsi.filter(p=>!p.nokey&&!anahtar(p)),iyi=hepsi.filter(p=>!bozuk.includes(p)&&!bos.includes(p));
- const one=bos.filter(p=>p.id=='nvidia'||(p.id=='gemini'&&!iyi.some(p=>!p.nokey)));const cl=bos.find(p=>p.id=='claude');if(cl)one.push(cl);
- for(const p of [...iyi.filter(p=>!p.nokey),...one,...iyi.filter(p=>p.nokey)].sort((a,b)=>(b.id=='nvidia')-(a.id=='nvidia')))L.append(keyEl(p));
- const grup=(g,ad,ipucu,l)=>{if(!l.length)return;const d=document.createElement('details');d.dataset.g=g;d.open=acik.includes(g);const m=document.createElement('summary');m.style.cssText='min-height:44px;display:flex;align-items:center;font-weight:600';m.textContent=ad+' ('+l.length+')';const h=document.createElement('p');h.className='hint';h.textContent=ipucu;d.append(m,h,...l.map(keyEl));L.append(d)};
+ const nv=hepsi.find(p=>p.id=='nvidia');L.append(keyEl(nv));
+ const K=document.createElement('details');K.dataset.g='diger';K.open=acik.includes('diger');const ks=document.createElement('summary');ks.style.cssText='min-height:52px;display:flex;align-items:center;font-weight:600;gap:8px;border-top:1px solid var(--line)';
+ const dg=iyi.filter(p=>p.id!='nvidia'),ok=dg.filter(p=>SON[p.id]?.[0]=='ok').length;const bilgi=document.createElement('small');bilgi.style.cssText='color:var(--mute);font-weight:400';bilgi.id='digerSay';bilgi.textContent=ok?ok+' çalışıyor':dg.length+' hazır';ks.append('Diğer yapay zekalar',bilgi);K.append(ks);L.append(K);
+ const claude=bos.find(p=>p.id=='claude'),on=dg.some(p=>!p.nokey)?[]:bos.filter(p=>p.id=='gemini');if(claude)on.push(claude);
+ K.append(...dg.filter(p=>!p.nokey).map(keyEl),...on.map(keyEl),...dg.filter(p=>p.nokey).map(keyEl));
+ const grup=(g,ad,ipucu,l)=>{if(!l.length)return;const d=document.createElement('details');d.dataset.g=g;d.open=acik.includes(g);const m=document.createElement('summary');m.style.cssText='min-height:44px;display:flex;align-items:center;font-weight:600';m.textContent=ad+' ('+l.length+')';const h=document.createElement('p');h.className='hint';h.textContent=ipucu;d.append(m,h,...l.map(keyEl));K.append(d)};
  grup('bozuk','Çalışmadığı için çıkarılanlar','Mia bunları kullanmaz. Yeni anahtar yapıştırıp test edersen, çalışınca listeye geri döner.',bozuk);
- grup('bos','Başka servis ekle','İstersen anahtar alıp yapıştır; boş kalanlar Mia\'yı etkilemez.',bos.filter(p=>!one.includes(p)))}
+ grup('bos','Başka servis ekle','İstersen anahtar alıp yapıştır; boş kalanlar Mia\'yı etkilemez.',bos.filter(p=>p.id!='nvidia'&&!on.includes(p)));
+ K.append(CUBOX)}
+const CUBOX=$('cuBox');
 function keyEl(p){const w=document.createElement('div');w.className='key';
   const b=document.createElement('b');b.textContent=p.ad+' ';const sm=document.createElement('small');sm.textContent=p.custom?'senin eklediğin':p.not;b.append(sm);
   const st=document.createElement('span');st.className='chipst';st.id='st-'+p.id;const v=p.custom?p.key:D.keys[p.id];st.textContent=v?'kayıtlı':'boş';
@@ -1062,7 +1094,7 @@ async function ilkAyikla(){if(S.ayik51||!navigator.onLine)return;if(!order().som
  const c=await ayikla();S.ayik51=1;if(D)D.ayik51=1;store();if($('panel').classList.contains('show')){collectKeys();drawKeys()}if(c.length)toast('Çalışmayanlar çıkarıldı: '+c.join(', '))}
 setTimeout(()=>{ilkAyikla().catch(()=>{})},2500);
 $('pTest').onclick=async()=>{collect();const btn=$('pTest');btn.disabled=true;btn.textContent='Test ediliyor…';
- const c=await ayikla();collectKeys();drawKeys();drawModels();if(c.length)toast(c.length+' çalışmayan servis çıkarıldı');
+ const c=await ayikla();collectKeys();drawKeys();drawModels();const iy=order().filter(id=>SON[id]?.[0]=='ok').length;toast(iy+' yapay zeka çalışıyor'+(c.length?', '+c.length+' çalışmayan çıkarıldı':''));
  btn.disabled=false;btn.textContent='Kaydet ve test et'};
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){chats=[];saveChats();cur=newChat();render();delete $('wipe').dataset.sure;$('wipe').textContent='Tüm sohbetleri sil';toast('Silindi')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Emin misin? Tekrar bas'}};
 $('panelBtn').onclick=openPanel;
