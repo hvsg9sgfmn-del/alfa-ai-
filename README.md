@@ -7,6 +7,12 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.1: çalışmayan servisler çıkarılır
+- "Kaydet ve test et" anahtarı hatalı, izni ya da kredisi olmayan servisleri kullanımdan çıkarır; çalışanlara dokunmaz. Kota ve internet gibi geçici sorunlarda servis çıkarılmaz.
+- Çıkarılan servisin anahtarı silinmez; yeni anahtarla test edilince geri döner. Güncellemeden sonra ilk açılışta bu kontrol bir kez kendiliğinden yapılır.
+- Panelde önce çalışanlar görünür, boş servisler "Başka servis ekle" altında toplanır.
+- SambaNova'nın kaldırılan modeli gpt-oss-120b ile değiştirildi.
+
 ## Sürüm 5.0: GitHub kimliği
 - Panel'de yeni **GitHub kimliği** bölümü: "GitHub'dan anahtar al" düğmesi ad, süre ve izni hazır doldurur; "Bağlan ve test et" hesabı dener, depolarını listeler.
 - Kapanan GitHub Models servisi listeden kaldırıldı. Eski GitHub anahtarı varsa yeni bölüme taşınır.

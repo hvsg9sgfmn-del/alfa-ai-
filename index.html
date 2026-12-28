@@ -222,7 +222,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
   </header>
   <div class="pbody"><div class="wrap">
 
-    <div class="sec"><h3>1. Yapay zeka anahtarları</h3><p class="hint">Hangisinin anahtarını bulduysan yapıştır, <b>Kaydet ve test et</b>'e bas. Biri dolar ya da hata verirse Mia otomatik olarak sıradakine geçer. Anahtarlar sadece bu telefonda saklanır.</p>
+    <div class="sec"><h3>1. Yapay zeka anahtarları</h3><p class="hint">Hangisinin anahtarını bulduysan yapıştır, <b>Kaydet ve test et</b>'e bas. Mia çalışanları kullanır, çalışmayanları listeden çıkarır. Biri dolarsa sıradakine geçer. Anahtarlar sadece bu telefonda saklanır.</p>
       <div id="keysL"></div>
       <details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">+ Listede olmayan bir servis ekle</summary>
         <p class="hint">OpenAI uyumlu her servis çalışır (Vincen, Together, DeepSeek, Ollama…). Servisin sitesinde "base URL" ya da "API adresi" yazan adresi kopyala.</p>
@@ -334,7 +334,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.0</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.1</p>
     </details>
   </div></div>
 </div>
@@ -361,14 +361,14 @@ const PRESETS=[
  {id:'gemini',ad:'Google Gemini',kisa:'Gemini',not:'ücretsiz, Google araması yapar',gemini:true,vision:true,model:'gemini-3.5-flash',link:'https://aistudio.google.com/apikey',ph:'AIza…'},
  {id:'openrouter',ad:'OpenRouter',kisa:'OpenRouter',not:'ücretsiz modeller',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free',vision:true,link:'https://openrouter.ai/keys',ph:'sk-or-…'},
  {id:'groq',ad:'Groq',kisa:'Groq',not:'ücretsiz, çok hızlı',url:'https://api.groq.com/openai/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://console.groq.com/keys',ph:'gsk_…'},
- {id:'cerebras',ad:'Cerebras',kisa:'Cerebras',not:'ücretsiz, çok hızlı',url:'https://api.cerebras.ai/v1/chat/completions',model:'gpt-oss-120b',kopru:true,link:'https://cloud.cerebras.ai',ph:'csk-…'},
+ {id:'cerebras',ad:'Cerebras',kisa:'Cerebras',not:'deneme kredisi, çok hızlı',url:'https://api.cerebras.ai/v1/chat/completions',model:'gpt-oss-120b',kopru:true,link:'https://cloud.cerebras.ai',ph:'csk-…'},
  {id:'mistral',ad:'Mistral',kisa:'Mistral',not:'ücretsiz deneme planı',url:'https://api.mistral.ai/v1/chat/completions',model:'mistral-small-latest',vision:true,link:'https://console.mistral.ai/api-keys',ph:''},
  {id:'huggingface',ad:'Hugging Face',kisa:'Hugging Face',not:'aylık ücretsiz kredi',url:'https://router.huggingface.co/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://huggingface.co/settings/tokens',ph:'hf_…'},
- {id:'sambanova',ad:'SambaNova',kisa:'SambaNova',not:'ücretsiz katman',url:'https://api.sambanova.ai/v1/chat/completions',model:'Meta-Llama-3.3-70B-Instruct',link:'https://cloud.sambanova.ai/apis',ph:''},
+ {id:'sambanova',ad:'SambaNova',kisa:'SambaNova',not:'ücretsiz katman',url:'https://api.sambanova.ai/v1/chat/completions',model:'gpt-oss-120b',link:'https://cloud.sambanova.ai/apis',ph:''},
  {id:'cohere',ad:'Cohere',kisa:'Cohere',not:'ücretsiz deneme anahtarı',url:'https://api.cohere.ai/compatibility/v1/chat/completions',model:'command-a-03-2025',link:'https://dashboard.cohere.com/api-keys',ph:''},
  {id:'abacus',ad:'Abacus AI',kisa:'Abacus',not:'senin aboneliğin',url:'https://routellm.abacus.ai/v1/chat/completions',model:'route-llm',vision:true,link:'https://abacus.ai',ph:'',yardim:'RouteLLM API anahtarı'},
  {id:'yedek',ad:'Ücretsiz yedek',kisa:'Yedek',not:'anahtar gerekmez, her zaman açık; diğerleri çalışmazsa devreye girer',url:'https://text.pollinations.ai/openai',model:'openai',vision:true,nokey:true}];
-const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{baslik:'URAS YAPI',ad:'',tel:'',mail:'',web:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.',onay:false},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
+const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],off:{},pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{baslik:'URAS YAPI',ad:'',tel:'',mail:'',web:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.',onay:false},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 /* sitedeki (urasyapı.com) iletişim bilgileri; boş alanlara bir kez yazılır, kullanıcı onaylamadan teklife basılmaz */
@@ -377,7 +377,7 @@ function firmaDoldur(f){if(f.v4)return;for(const k in FIRMA_SITE)if(!f[k])f[k]=F
 function migrate(o){if(!o){const s=clone(DEF);firmaDoldur(s.firm);return s}const s={...clone(DEF),...o};s.keys={...DEF.keys,...(o.keys||{})};s.models={...DEF.models,...(o.models||{})};if(/^gemini-(1|2)(\.|-)/.test(s.models.gemini||''))s.models.gemini=DEF.models.gemini;s.firm={...DEF.firm,...(o.firm||{})};firmaDoldur(s.firm);s.perm={...DEF.perm,...(o.perm||{})};s.site={...DEF.site,...(o.site||{})};if(!s.site.v2){if(!s.site.url)s.site.url=DEF.site.url;s.site.freq='1';s.site.v2=1}if(!Array.isArray(s.site.bad))s.site.bad=[];if(!Array.isArray(s.site.hist))s.site.hist=[];
  if(o.key&&!s.keys.gemini)s.keys.gemini=o.key;if(o.nvKey&&!s.keys.nvidia)s.keys.nvidia=o.nvKey;if(o.abKey&&!s.keys.abacus)s.keys.abacus=o.abKey;if(o.links&&!o.app)s.app=o.links;
  /* GitHub Models 30.07.2026'da kapandı: eski anahtar GitHub kimliğine taşınır */
- const eg=s.keys.github||o.ghKey;if(eg&&!s.site.token)s.site.token=eg;delete s.keys.github;delete s.models.github;delete s.ghKey;if(s.prov=='github')s.prov='auto';
+ const eg=s.keys.github||o.ghKey;if(eg&&!s.site.token)s.site.token=eg;delete s.keys.github;delete s.models.github;delete s.ghKey;if(s.models.sambanova=='Meta-Llama-3.3-70B-Instruct')s.models.sambanova=DEF.models.sambanova;s.off={...(o.off||{})};if(s.prov=='github')s.prov='auto';
  for(const k of['notes','kisi','yer','app','custom'])if(!Array.isArray(s[k]))s[k]=[];return s}
 let S=migrate(load('mia-s',null));
 let chats=load('mia-c',[]),cur=null,busy=false,ctrl=null,img=null,autoProxy='';
@@ -527,6 +527,7 @@ const modelOf=id=>{const p=pget(id);return p?(p.custom?p.model:(S.models[id]||p.
 const urlOf=p=>p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
 const nameOf=id=>pget(id)?.kisa||(id=='github'?'GitHub':id);
 const canSee=p=>!!p&&(p.custom||!!p.vision);
+const kapali=id=>!!(S.off&&S.off[id]);
 const needsBridge=p=>!!p&&!!p.kopru&&!proxyBase();
 const KURULUM_URL='https://github.com/hvsg9sgfmn-del/alfa-ai-/blob/main/KURULUM.md';
 const anyKey=()=>provs().some(p=>keyOf(p.id));
@@ -826,7 +827,7 @@ async function ask(){busy=true;grow();
  const hist=cur.msgs.slice(-24).map(x=>({r:x.r,c:x.c,b64:x.b64}));while(hist.length&&hist[0].r!='u')hist.shift();
  ctrl=new AbortController();let text='',res=null,via='';const errs=[];
  const on=t=>{text=t;if(VOICE_HOOK)try{VOICE_HOOK(t)}catch{};b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
- let list=S.prov=='auto'?order().filter(p=>keyOf(p)):[S.prov].filter(p=>keyOf(p));
+ let list=S.prov=='auto'?order().filter(p=>keyOf(p)&&!kapali(p)):[S.prov].filter(p=>keyOf(p));
  if(!list.length)errs.push(S.prov=='auto'?'Hiç anahtar yok. Panelden ekle.':nameOf(S.prov)+' için anahtar yok.');
  const resimli=!!cur.msgs[cur.msgs.length-1].b64;
  if(S.prov=='auto'){const atla=list.filter(id=>needsBridge(pget(id)));if(atla.length&&list.length>atla.length){list=list.filter(id=>!atla.includes(id));errs.push(atla.map(nameOf).join(', ')+': köprü kurulmadığı için atlandı (Panel → Köprü)')}}
@@ -848,7 +849,7 @@ async function ask(){busy=true;grow();
 
 /* araç sekmelerinden tek seferlik soru: sırayla servisleri dener */
 async function sor(soru,on=()=>{}){if(!anyKey())throw new Error('Önce panelden bir anahtar ekle');
- let list=S.prov=='auto'?order().filter(p=>keyOf(p)&&!needsBridge(pget(p))):[S.prov].filter(p=>keyOf(p));list=[...list.filter(p=>!(COOL[p]>Date.now())),...list.filter(p=>COOL[p]>Date.now())];let son='';
+ let list=S.prov=='auto'?order().filter(p=>keyOf(p)&&!kapali(p)&&!needsBridge(pget(p))):[S.prov].filter(p=>keyOf(p));list=[...list.filter(p=>!(COOL[p]>Date.now())),...list.filter(p=>COOL[p]>Date.now())];let son='';
  for(const p of list){const c=new AbortController();let tm;const arm=ms=>{clearTimeout(tm);tm=setTimeout(()=>c.abort(),ms)};arm(50000);
   try{const r=await callOne(p,[{r:'u',c:soru}],t=>{arm(30000);on(strip(t))},c.signal,false);if(r.text)return{text:strip(r.text).replace(/^```(?:markdown|md)?\n([\s\S]*?)\n?```$/,'$1').trim(),src:[]};son=nameOf(p)+': boş cevap'}
   catch(e){son=nameOf(p)+': '+(c.signal.aborted?'cevap gecikti':nice(e));COOL[p]=Date.now()+60e3}finally{clearTimeout(tm)}}
@@ -927,14 +928,23 @@ function drawList(){const L=$('list');L.innerHTML='';const items=chats.filter(c=
 
 /* ---------- yönetici paneli ---------- */
 let D=null;
-function drawKeys(){const L=$('keysL');L.innerHTML='';
- for(const p of [...PRESETS,...D.custom.map(c=>({...c,custom:true}))]){const w=document.createElement('div');w.className='key';
+const SON={}; /* son test sonucu: id → [sınıf, yazı] */
+function drawKeys(){const L=$('keysL');const acik=[...L.querySelectorAll('details')].filter(d=>d.open).map(d=>d.dataset.g);L.innerHTML='';D.off=D.off||{};
+ const hepsi=[...PRESETS,...D.custom.map(c=>({...c,custom:true}))],anahtar=p=>p.custom?p.key:D.keys[p.id];
+ const bozuk=hepsi.filter(p=>D.off[p.id]&&anahtar(p)),bos=hepsi.filter(p=>!p.nokey&&!anahtar(p)),iyi=hepsi.filter(p=>!bozuk.includes(p)&&!bos.includes(p));
+ const one=iyi.some(p=>!p.nokey)?[]:bos.filter(p=>['nvidia','gemini'].includes(p.id));
+ for(const p of [...iyi.filter(p=>!p.nokey),...one,...iyi.filter(p=>p.nokey)])L.append(keyEl(p));
+ const grup=(g,ad,ipucu,l)=>{if(!l.length)return;const d=document.createElement('details');d.dataset.g=g;d.open=acik.includes(g);const m=document.createElement('summary');m.style.cssText='min-height:44px;display:flex;align-items:center;font-weight:600';m.textContent=ad+' ('+l.length+')';const h=document.createElement('p');h.className='hint';h.textContent=ipucu;d.append(m,h,...l.map(keyEl));L.append(d)};
+ grup('bozuk','Çalışmadığı için çıkarılanlar','Mia bunları kullanmaz. Yeni anahtar yapıştırıp test edersen, çalışınca listeye geri döner.',bozuk);
+ grup('bos','Başka servis ekle','İstersen anahtar alıp yapıştır; boş kalanlar Mia\'yı etkilemez.',bos.filter(p=>!one.includes(p)))}
+function keyEl(p){const w=document.createElement('div');w.className='key';
   const b=document.createElement('b');b.textContent=p.ad+' ';const sm=document.createElement('small');sm.textContent=p.custom?'senin eklediğin':p.not;b.append(sm);
   const st=document.createElement('span');st.className='chipst';st.id='st-'+p.id;const v=p.custom?p.key:D.keys[p.id];st.textContent=v?'kayıtlı':'boş';
+  if(v||p.nokey){if(SON[p.id]){st.className='chipst '+SON[p.id][0];st.textContent=SON[p.id][1]}else if(v&&D.off[p.id]){st.className='chipst no';st.textContent=D.off[p.id]}else if(p.nokey)st.textContent='hazır'}
   const help=document.createElement('small');if(p.link){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.style.color='var(--link)';a.textContent='Anahtar al';help.append(a,document.createTextNode(p.yardim?' · '+p.yardim:''))}else help.textContent=p.url||'';
-  const right=document.createElement('span');if(p.custom){const x=document.createElement('button');x.className='btn alt';x.style.cssText='min-height:36px;padding:0 12px;font-size:14px';x.textContent='Sil';x.onclick=()=>{D.custom=D.custom.filter(c=>c.id!=p.id);drawKeys();drawModels()};right.append(x)}
-  if(p.nokey){st.textContent='hazır';w.append(b,st);L.append(w);continue}const i=document.createElement('input');i.type='password';i.autocomplete='off';i.placeholder=p.ph||'anahtarı yapıştır';i.dataset.k=p.id;i.value=v||'';i.setAttribute('aria-label',p.ad+' anahtarı');
-  w.append(b,st,help,right,i);L.append(w)}}
+  const right=document.createElement('span');if(p.custom){const x=document.createElement('button');x.className='btn alt';x.style.cssText='min-height:36px;padding:0 12px;font-size:14px';x.textContent='Sil';x.onclick=()=>{collectKeys();D.custom=D.custom.filter(c=>c.id!=p.id);delete D.off[p.id];drawKeys();drawModels()};right.append(x)}
+  if(p.nokey){w.append(b,st);return w}const i=document.createElement('input');i.type='password';i.autocomplete='off';i.placeholder=p.ph||'anahtarı yapıştır';i.dataset.k=p.id;i.value=v||'';i.setAttribute('aria-label',p.ad+' anahtarı');
+  w.append(b,st,help,right,i);return w}
 function drawModels(){const M=$('modelsL');M.innerHTML='';for(const p of PRESETS){const l=document.createElement('label');l.className='fld';const s=document.createElement('span');s.textContent=p.ad;const i=document.createElement('input');i.dataset.m=p.id;i.value=D.models[p.id]||'';i.placeholder=p.model;l.append(s,i);M.append(l)}
  const sel=$('sProv');sel.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;sel.append(e)};o('auto','Otomatik: önce Nemotron, olmazsa sıradaki');for(const p of [...PRESETS,...D.custom])o(p.id,'Sadece '+(p.kisa||p.ad));sel.value=D.prov||'auto'}
 const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'],['wToken','token'],['wFreq','freq'],['wEdit','duzenleyici'],['wGsc','gsc'],['wPsi','psi']];
@@ -952,7 +962,7 @@ $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.tr
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad)return toast('Uygulamanın adını yaz');if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url;if(url&&!SAFE_URL(url))return toast('Bu adres kullanılamaz');D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
 const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;D.off=D.off||{};for(const p of provs()){const c=D.custom.find(c=>c.id==p.id);if((c?c.key:D.keys[p.id])!==(p.custom?p.key:S.keys[p.id])||(!c&&D.models[p.id]!==S.models[p.id])){delete D.off[p.id];delete SON[p.id]}}S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
 $('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};
@@ -981,9 +991,27 @@ $('ghRepo').onchange=async()=>{const s=$('ghRepo'),v=s.value;$('wRepo').value=v;
  catch(e){if($('ghRepo').value==v)ghNot((e.status==404?(S.site.dosya||'index.html')+' bu depoda bulunamadı ya da anahtarın bu depoya izni yok. Anahtarda depoyu seçtiğinden emin ol; ana dosya farklıysa Web sitem bölümünden yaz.':e.message)+ghDepoNot())}};
 $('pSave').onclick=()=>{collect();$('panel').classList.remove('show');toast('Kaydedildi');AR.ciz()};
 $('pClose').onclick=()=>$('panel').classList.remove('show');
+/* çalışmayanı çıkarır, çalışanı korur: kesin hatada (anahtar, izin, kredi, model) çıkarır; geçici hatada (kota, yoğunluk, internet) dokunmaz */
+async function ayikla(){const cikan=[];const yaz=(id,sn,t)=>{SON[id]=[sn,t];const e=$('st-'+id);if(e){e.className='chipst '+sn;e.textContent=t}};
+ const isaret=(id,t)=>{for(const x of [S,D])if(x){x.off=x.off||{};if(t)x.off[id]=t;else delete x.off[id]}};
+ const dene=async id=>{const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);try{const r=await callOne(id,[{r:'u',c:'Sadece "tamam" yaz.'}],()=>{},c.signal,false);return{ok:!!r.text}}catch(x){return{x,sure:c.signal.aborted}}finally{clearTimeout(to)}};
+ await Promise.all(order().map(async id=>{const p=pget(id);if(!keyOf(id)){delete SON[id];return}if(needsBridge(p)){yaz(id,'no','köprü gerekli');return}
+  const k=keyOf(id);yaz(id,'','deneniyor…');let r=await dene(id);
+  if(r.x&&r.x.status==404&&!p.custom&&S.models[id]!=DEF.models[id]){const m=S.models[id];S.models[id]=DEF.models[id];r=await dene(id);if(!r.ok)S.models[id]=m;else if(D){D.models[id]=DEF.models[id];const i=document.querySelector('#modelsL input[data-m="'+id+'"]');if(i)i.value=DEF.models[id]}}
+  if(keyOf(id)!==k){delete SON[id];return} /* test sürerken anahtar değişti */
+  if(r.ok){yaz(id,'ok','çalışıyor');isaret(id,'');delete COOL[id];return}
+  if(!r.x){yaz(id,'no','boş cevap');return}
+  const st=r.x.status,t=r.sure?'zaman aşımı':[401,403].includes(st)&&keyHint(id)?'yanlış kutu / yanlış anahtar':({401:'anahtar hatalı',403:'izin yok',404:'model yok',429:'kota doldu',402:'kredi bitti',500:'servis yoğun',503:'servis yoğun',0:'bağlanamadı'})[st]||(id=='gemini'&&st==400&&/api key/i.test(r.x.message)?'anahtar hatalı':'hata');
+  yaz(id,'no',t);const e=$('st-'+id);if(e)e.title=nice(r.x);
+  if(!p.nokey&&!r.sure&&([401,402,403,404].includes(st)||t=='anahtar hatalı')){isaret(id,t);cikan.push(nameOf(id))}}));
+ if(S.prov!='auto'&&kapali(S.prov)){S.prov='auto';if(D)D.prov='auto'}
+ store();return cikan}
+/* sürüm 5.1'e geçince bir kez kendiliğinden ayıklar */
+async function ilkAyikla(){if(S.ayik51||!navigator.onLine)return;if(!order().some(id=>keyOf(id)&&!pget(id).nokey)){S.ayik51=1;store();return}
+ const c=await ayikla();S.ayik51=1;if(D)D.ayik51=1;store();if($('panel').classList.contains('show')){collectKeys();drawKeys()}if(c.length)toast('Çalışmayanlar çıkarıldı: '+c.join(', '))}
+setTimeout(()=>{ilkAyikla().catch(()=>{})},2500);
 $('pTest').onclick=async()=>{collect();const btn=$('pTest');btn.disabled=true;btn.textContent='Test ediliyor…';
- await Promise.all(order().map(async p=>{const e=$('st-'+p);if(!e)return;if(!keyOf(p)){e.className='chipst';e.textContent='boş';return}if(needsBridge(pget(p))){e.className='chipst no';e.textContent='köprü gerekli';return}e.className='chipst';e.textContent='deneniyor…';const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);
-  try{const r=await callOne(p,[{r:'u',c:'Sadece "tamam" yaz.'}],()=>{},c.signal,false);e.className='chipst '+(r.text?'ok':'no');e.textContent=r.text?'çalışıyor':'boş cevap';if(r.text)delete COOL[p]}catch(x){e.className='chipst no';e.title=nice(x);e.textContent=c.signal.aborted?'zaman aşımı':([401,403].includes(x.status)&&keyHint(p)?'yanlış kutu / yanlış anahtar':({401:'anahtar hatalı',403:'izin yok',404:'model yok',429:'kota doldu',402:'kredi bitti',500:'servis yoğun',503:'servis yoğun',0:'bağlanamadı'})[x.status]||'hata')}clearTimeout(to)}));
+ const c=await ayikla();collectKeys();drawKeys();drawModels();if(c.length)toast(c.length+' çalışmayan servis çıkarıldı');
  btn.disabled=false;btn.textContent='Kaydet ve test et'};
 $('wipe').onclick=()=>{if($('wipe').dataset.sure){chats=[];saveChats();cur=newChat();render();delete $('wipe').dataset.sure;$('wipe').textContent='Tüm sohbetleri sil';toast('Silindi')}else{$('wipe').dataset.sure=1;$('wipe').textContent='Emin misin? Tekrar bas'}};
 $('panelBtn').onclick=openPanel;
