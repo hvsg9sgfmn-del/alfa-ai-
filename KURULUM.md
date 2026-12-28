@@ -4,6 +4,19 @@ NVIDIA Nemotron ve Cerebras, telefondaki uygulamadan doğrudan bağlanmaya izin 
 
 Köprü anahtarlarını saklamaz ve kayıt tutmaz. Yalnızca senin Alfa AI adresinden (hvsg9sgfmn-del.github.io) gelen istekleri kabul eder.
 
+## Kolay yol: GitHub'dan kur (kod kopyalamak yok)
+1. https://dash.cloudflare.com/sign-up adresinde ücretsiz hesap aç, e-postanı onayla.
+2. **Workers & Pages** → **Create application** → **Import a repository** yanındaki **Get started**.
+3. GitHub'ı bağla. İzin ekranında **Only select repositories** → `alfa-ai-` seç.
+4. `alfa-ai-` deposunu seç. Proje adı kutusuna `mia-kopru` yaz (başka ad yazma). Diğer kutulara dokunma, **Save and Deploy**'a bas.
+5. Bitince `https://mia-kopru.….workers.dev` adresini kopyala, aşağıdaki "Adresi Alfa AI'ya yapıştır" adımına geç.
+
+Köprü kodu depoda güncellenince Cloudflare kendiliğinden yeniler.
+
+---
+
+# Elle kurulum (kolay yol olmazsa)
+
 ## 1. Köprü kodunu kopyala
 Alfa AI'yı aç → **Panel** → **Köprü** bölümü → **Köprü kodunu kopyala**.
 

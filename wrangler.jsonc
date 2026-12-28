@@ -1,0 +1,7 @@
+// Cloudflare köprü ayarı: sadece worker.js yayınlanır. Anahtar içermez.
+{
+  "name": "mia-kopru",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}
