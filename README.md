@@ -7,6 +7,10 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.9: güvenlik kontrolü (dürüst)
+- "Telefonumu tara", "dinleniyor muyum", "casus yazılım var mı", "ortam dinleme cihazı var mı" deyince Mia sahte bir tarama göstermez; telefona (iPhone/Android) göre gerçek, adım adım güvenlik kontrol listesi verir.
+- Kapalı telefonun dinlenemeyeceğini, böcek dedektörü uygulamalarının güvenilmez olduğunu açıkça söyler; ciddi şüphede profesyonel desteğe yönlendirir.
+
 ## Sürüm 5.8: kişisel asistan
 - **Durum raporu**: "günaydın" ya da "durum raporu" deyince tarih, hava, kur, günün hatırlatmaları, alacak, borç, puantaj ve dikkat edilecekler okunur. Günün ilk sesli açılışında kendiliğinden verir.
 - **Hatırlatma**: "yarın 9'da demirciyi aramamı hatırlat", "20 dakika sonra uyar", "her gün 8'de…". Uygulama açıkken Mia söyler; "Takvime ekle" ile uygulama kapalıyken telefon uyarır.

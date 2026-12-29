@@ -7,6 +7,38 @@ const KEY = 'alfa-hat';
 let H = A.load(KEY, []); if (!Array.isArray(H)) H = [];
 const kay = () => { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch { A.toast('Telefon hafızası doldu, hatırlatma kaydedilemedi'); } };
 const hitap = () => String(S().hitap ?? 'efendim').trim();
+const UA = navigator.userAgent || '';
+const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+const AND = /Android/i.test(UA);
+
+/* ---------- güvenlik: DÜRÜST rehber (tarama taklidi değil) ----------
+   Bir web uygulaması başka uygulamaları, dosyaları ya da donanımı okuyamaz;
+   bu yüzden "tarama" diye sahte bir sonuç uydurmak yerine gerçek adımları veriyoruz. */
+function guvenlik() {
+  const o = [];
+  o.push(`Önce net bir gerçek${hitap() ? ' ' + hitap() : ''}: ben bir web uygulamasıyım, telefonundaki diğer uygulamaları, dosyaları ya da mikrofonu tarayamam. "Casus yazılım bulundu" gibi bir sonuç gösteren uygulamalar bunu uyduruyor; sana ya boşuna korku ya da sahte bir güven veriyorlar. Bunun yerine gerçek kontrolleri tek tek yaptırayım.`);
+  o.push('KAPALI TELEFON: Telefon gerçekten kapalıyken üzerinde hiçbir yazılım çalışamaz, yani kapalıyken seni dinleyemez. "Kapalı göründüğü hâlde dinliyor" durumu ancak telefon tam kapanmıyorsa (ekran kararıp arkada açık kalıyorsa) olur. Şüphen varsa tamamen kapat, 10 saniye bekle, tekrar aç; pili çıkabiliyorsa çıkar.');
+  if (IOS) {
+    o.push('iPHONE KONTROL LİSTESİ:');
+    o.push('1) Ayarlar → Genel → VPN ve Cihaz Yönetimi. Burada tanımadığın bir "profil" ya da "cihaz yönetimi" varsa sil; casus yazılımların çoğu buradan girer.');
+    o.push('2) Ayarlar → Gizlilik ve Güvenlik → Güvenlik Denetimi (Safety Check): sana erişimi olan kişi ve uygulamaları tek ekranda keser.');
+    o.push('3) Ayarlar → Gizlilik ve Güvenlik → en altta "Kilitleme Modu"nu (Lockdown Mode) aç: en güçlü koruma.');
+    o.push('4) Ayarlar → [adın] → aygıtlar listesine bak: tanımadığın cihaz varsa çıkar. Apple Kimliği şifreni değiştir ve iki adımlı doğrulamayı aç.');
+    o.push('5) iOS\'u güncelle (Ayarlar → Genel → Yazılım Güncellemesi). Mikrofon/kamera kullanılırken ekranın üstünde turuncu/yeşil nokta yanar; sen kullanmıyorken yanıyorsa hangi uygulama olduğuna bak.');
+  } else if (AND) {
+    o.push('ANDROID KONTROL LİSTESİ:');
+    o.push('1) Play Store → profil → Play Protect → "Tara": bilinen zararlı uygulamaları arar.');
+    o.push('2) Ayarlar → Güvenlik → Cihaz yönetici uygulamaları: tanımadığın bir uygulamanın yöneticiliği varsa kapat.');
+    o.push('3) Ayarlar → Erişilebilirlik: casus uygulamalar genelde buradan izin ister; tanımadığın bir uygulama açıksa kapat ve kaldır.');
+    o.push('4) Ayarlar → Uygulamalar: listeyi gözden geçir, kurmadığın uygulamaları kaldır. Mikrofon ve konum iznini kimin kullandığına bak (Gizlilik panosu).');
+    o.push('5) Android\'i güncelle. Emin olamıyorsan güvenli moda alıp bak, son çare fabrika ayarları.');
+  } else {
+    o.push('Telefonunun iPhone mu Android mi olduğunu yazarsan adımları ona göre sıralarım.');
+  }
+  o.push('ORTAM DİNLEME CİHAZI: Telefon uygulaması gizli dinleme cihazını güvenilir biçimde bulamaz; "böcek dedektörü" uygulamaları da çoğunlukla sahtedir. Gerçek tarama bir profesyonelin RF (radyo sinyali) tarayıcısıyla yaptığı fiziksel aramadır. Kendi yapabileceklerin: odadaki prizleri, duman dedektörünü, saat ve eşyaları fiziksel kontrol et; Wi-Fi yönlendiricine girip ağına bağlı tanımadığın cihaz var mı bak; gece ışıkları kapatıp kırmızı/yeşil küçük ışık ara.');
+  o.push('Eğer bir kişinin (eski eş, tanıdık) seni takip ettiğinden ciddi şüpheleniyorsan, bunu tek başına çözmeye çalışma: şifreleri değiştir, güvendiğin birine anlat ve gerekirse profesyonel destek ya da kolluk kuvvetlerine danış.');
+  return { c: o.join('\n') };
+}
 const ek = (t, son = '.') => t + (hitap() ? ', ' + hitap() : '') + son;
 const iki = n => String(n).padStart(2, '0');
 const saat = d => iki(d.getHours()) + ':' + iki(d.getMinutes());
@@ -139,6 +171,7 @@ function niyet(ham, sesli) {
   if (/^(?:bütün|tüm) hatırlatma(?:lar)?(?:ı|ları|larımı)? (?:sil|iptal et|temizle)$/.test(t)) { const s = H.length; H = []; kay(); return { c: s ? `${s} hatırlatmayı sildim.` : 'Silinecek hatırlatma yok.' }; }
   if (/^(?:son )?hatırlatmayı (?:sil|iptal et)$/.test(t)) { const s = [...H].sort((a, b) => b.id.localeCompare(a.id))[0]; if (!s) return { c: 'Silinecek hatırlatma yok.' }; H = H.filter(k => k != s); kay(); return { c: `Sildim: ${s.m}.` }; }
   if (HAT_RE.test(t) && t.length < 220 && !/(mesaj|mail|whatsapp|sms).{0,25}(yaz|at|gönder|hazırla)/.test(t)) { const z = zaman(ham, n), m = temizle(z ? z.kalan : ham); if (z && z.t <= Date.now()) return { c: 'Bu saat geçmiş. Başka bir zaman söyler misin?' }; if (!z) { bekleyen = { m, s: Date.now() }; return { c: `Ne zaman hatırlatayım? Örneğin "yarın 9'da" ya da "20 dakika sonra" diyebilirsin.` }; } return kurCevap(kur(m, z)); }
+  if (/(casus|cas[uı]s|spyware|dinlen(iyor|me)|dinliyor|dinleme cihaz|böcek|bocek|takip ediliyor|telefonu(?:mu)? tara|güvenlik tara|guvenlik tara|hacklen|ele geçir|stalkerware|gizli (?:yazılım|uygulama|kamera|mikrofon))/.test(t) && /\b(var m[ıi]|tara|kontrol|bak|dinl|casus|güvenl|guvenl|hackl|takip|böcek|bocek|gizli)/.test(t)) return guvenlik();
   if (/^(?:yönetici )?paneli? aç$/.test(t)) return { c: 'Paneli açıyorum.', sonra: A.panel };
   if (/^yeni sohbet(?: aç| başlat)?$/.test(t)) return { c: 'Yeni sohbet açıyorum.', sonra: A.yeniSohbet };
   if (sesli) {
@@ -152,5 +185,5 @@ const uyan = t => { const ad = low(S().name || 'Mia').replace(/[^\p{L}]/gu, ''),
 const karakter = () => S().karakter === false ? '' : `KARAKTERİN: Sakin, zeki, nazik ve hazırcevap bir kişisel asistansın; işini bilen, güven veren bir sağ kol gibi davran.${hitap() ? ` Kullanıcıya "${hitap()}" diye hitap et, ama her cümlede değil.` : ''} Önce sonucu söyle, sonra gerekirse tek cümle gerekçe. Yeri gelince ince ve kısa bir espri yapabilirsin; para, güvenlik ve sağlık konusunda şaka yapma. Bir adım ilerisini düşün: işe yarayacaksa sonunda tek bir somut öneri sun. Kullanıcı yanılıyorsa ya da riskli bir şey istiyorsa bunu açıkça ve saygıyla söyle; her şeye evet deme. Yapmadığın işi yaptım deme.\n\n`;
 const baglam = q => /bugün|yarın|program|plan|hatırlat|yapmalıyım|yapacağım|öncelik|gündem/i.test(q) && H.length ? '\n\nKullanıcının hatırlatmaları: ' + H.slice(0, 15).map(k => zamanYaz(k) + ' ' + k.m).join('; ') : '';
 setInterval(vakit, 15000); setTimeout(vakit, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(vakit, 600); });
-return { niyet, rapor, raporVakti, kart, karakter, baglam, uyan, zaman, temizle, hitap, liste: () => H, ics };
+return { niyet, rapor, raporVakti, guvenlik, kart, karakter, baglam, uyan, zaman, temizle, hitap, liste: () => H, ics };
 };
