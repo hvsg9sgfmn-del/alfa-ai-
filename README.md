@@ -7,6 +7,10 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.5: OmniRoute
+- **OmniRoute** eklendi: kendi sunucundaki yönlendirici üzerinden birçok yapay zeka tek kodla kullanılır. Panel → Diğer yapay zekalar → Başka servis ekle → OmniRoute kutusuna sunucu kurulumunun verdiği bağlantı kodunu yapıştır, "Kaydet ve test et"e bas.
+- NVIDIA ana motor olarak kalır; OmniRoute sıradaki yapay zekadır. Bağlantı köprüden geçmez, doğrudan kendi sunucuna gider.
+
 ## Sürüm 5.4: tertemiz ana sayfa
 - Bölümler (Sohbet, Sesli, Araştır, Muhasebe, Puantaj, Teklif, Belgeler) ve Yönetici paneli üstteki **+** menüsünün içinde.
 - **+** artık yeni sohbet açmaz. Yeni sohbet için ekranı aşağı çek (sohbetin en üstünden ya da üst bardan) ya da Sohbetler → "+ Yeni sohbet".

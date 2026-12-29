@@ -351,7 +351,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.4</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.5</p>
     </details>
   </div></div>
 </div>
@@ -379,6 +379,7 @@ const I={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"
 const PERMS=[['mail','Mail hazırlama','Mail uygulamanı doldurup açar'],['whatsapp','WhatsApp mesajı','Mesajı yazıp WhatsApp\'ı açar'],['sms','SMS','Mesajı yazıp SMS uygulamasını açar'],['ara','Telefonla arama','Aranacak kişiyi gösterir'],['harita','Yol tarifi','Haritada yol tarifini açar'],['uygulama','Uygulama açma','Excel, mail, banka gibi uygulamalarını açar (şifreyi sen girersin)'],['teklif','Fiyat teklifi / Excel','Tablo hazırlar, Excel indirir'],['not','Hafızaya kaydetme','Onaylarsan bir bilgiyi hatırlar'],['site','Web sitemi yönetme','SEO denetimi, düzeltme ve yeni sayfa; onayınla uygular'],['muhasebe','Muhasebe','Gelir, gider, alacak ve borcu söyleyince onay sormadan yazar; sorunca kayıtların cevap için yapay zekaya gönderilir'],['puantaj','Puantaj','Ustaların günü, yevmiyesi, mesaisi, avansı ve kalanı'],['belge','Belge ve PDF','Belge hazırlar, PDF\'e çevirir'],['sekme','Sekme ekleme','Söylediğinde yeni sekme hazırlar, onayınla ekler']];
 const PRESETS=[
  {id:'nvidia',ad:'NVIDIA Nemotron',kisa:'Nemotron',not:'ana motor',url:'https://integrate.api.nvidia.com/v1/chat/completions',model:'nvidia/nemotron-3.5-super-vl-120b-a12b',guclu:'nvidia/nemotron-3-ultra-550b-a55b',vision:true,kopru:true,link:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…'},
+ {id:'omniroute',ad:'OmniRoute',kisa:'OmniRoute',not:'kendi sunucundan, birçok yapay zeka tek kodla',omni:true,model:'auto',ph:'https://omni.…|sk-…',yardim:'Kurulum bitince ekrana yazılan Mia bağlantı kodunu yapıştır'},
  {id:'gemini',ad:'Google Gemini',kisa:'Gemini',not:'ücretsiz',gemini:true,vision:true,model:'gemini-3.8-flash',link:'https://aistudio.google.com/apikey',ph:'AIza…'},
  {id:'openrouter',ad:'OpenRouter',kisa:'OpenRouter',not:'ücretsiz modeller',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free',guclu:'nvidia/nemotron-3-ultra-550b-a55b:free',vision:true,link:'https://openrouter.ai/keys',ph:'sk-or-…'},
  {id:'groq',ad:'Groq',kisa:'Groq',not:'ücretsiz, çok hızlı',url:'https://api.groq.com/openai/v1/chat/completions',model:'openai/gpt-oss-120b',link:'https://console.groq.com/keys',ph:'gsk_…'},
@@ -548,7 +549,9 @@ const order=()=>provs().map(p=>p.id);
 const pget=id=>provs().find(p=>p.id==id);
 const keyOf=id=>{const p=pget(id);return p?(p.custom?p.key:S.keys[id])||(p.nokey?'free':''):''};
 const modelOf=id=>{const p=pget(id);return p?(p.custom?p.model:(S.models[id]||p.model)):''};
-const urlOf=p=>p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
+/* OmniRoute kodu: adres|anahtar. Doğrudan kendi sunucuna gider, köprüden geçmez. */
+const omniKod=()=>{const m=String(S.keys.omniroute||'').match(/^(https:\/\/[^|\/?#@]+)(?:\/v1)?\/?\|([^|]+)$/i);return m?{url:m[1]+'/v1/chat/completions',key:m[2]}:null};
+const urlOf=p=>p.omni?omniKod()?.url:p.custom?String(p.url).trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions':p.url;
 const nameOf=id=>pget(id)?.kisa||(id=='github'?'GitHub':id);
 const canSee=p=>!!p&&(p.custom||!!p.vision);
 const kapali=id=>!!(S.off&&S.off[id]);
@@ -577,12 +580,12 @@ async function callGeminiM(model,msgs,onText,signal,search,guc){
  if(!r.ok)await fail(r);let text='',src=[];
  await sse(r,j=>{const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought)text+=p.text;for(const g of c?.groundingMetadata?.groundingChunks||[])if(g.web?.uri&&!src.some(s=>s.url==g.web.uri))src.push({url:g.web.uri,title:g.web.title||''});onText(text)});
  return{text,src}}
-async function callOpenAI(id,msgs,onText,signal,model,guc){const p=pget(id);if(!canSee(p)||(model&&model!=modelOf(id)))msgs=msgs.map(m=>m.b64?{r:m.r,c:m.c+' [fotoğraf eklenmişti]'}:m);
+async function callOpenAI(id,msgs,onText,signal,model,guc){const p=pget(id);if(p.omni&&!omniKod()){const x=new Error('OmniRoute kodu eksik: https://…|sk-… biçiminde olmalı');x.status=401;throw x}if(!canSee(p)||(model&&model!=modelOf(id)))msgs=msgs.map(m=>m.b64?{r:m.r,c:m.c+' [fotoğraf eklenmişti]'}:m);
  const messages=[{role:'system',content:sys()},...msgs.map(m=>m.b64&&m.r=='u'?{role:'user',content:[{type:'text',text:m.c},{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+m.b64}}]}:{role:m.r=='u'?'user':'assistant',content:m.c})];
- const pb=proxyBase();const target=urlOf(p);const url=pb?pb+'?u='+encodeURIComponent(target):target;
- let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+keyOf(id)},body:JSON.stringify({model:model||modelOf(id),messages,stream:true,[p.yeniTok?'max_completion_tokens':'max_tokens']:guc||p.ucretli?12000:4096}),signal})}
- catch(e){if(signal.aborted)throw e;const x=new Error(pb?'Köprüye ulaşılamadı. İnternetini kontrol et.':p.ad+' tarayıcıdan doğrudan bağlanmaya izin vermiyor; köprü gerekiyor (Panel → Köprü).');x.status=0;throw x}
- if(!r.ok)await fail(r);let text='';
+ const pb=p.omni?'':proxyBase();const target=urlOf(p);const url=pb?pb+'?u='+encodeURIComponent(target):target;
+ let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(p.omni?omniKod().key:keyOf(id))},body:JSON.stringify({model:model||modelOf(id),messages,stream:true,[p.yeniTok?'max_completion_tokens':'max_tokens']:guc||p.ucretli?12000:4096}),signal})}
+ catch(e){if(signal.aborted)throw e;const x=new Error(p.omni?'OmniRoute sunucusuna ulaşılamadı. Sunucunun açık olduğunu kontrol et.':pb?'Köprüye ulaşılamadı. İnternetini kontrol et.':p.ad+' tarayıcıdan doğrudan bağlanmaya izin vermiyor; köprü gerekiyor (Panel → Köprü).');x.status=0;throw x}
+ if(!r.ok){if(p.omni&&r.status==404){const x=new Error('OmniRoute çalışıyor ama içinde yapay zeka hesabı yok: OmniRoute paneli → Providers bölümünden ekle');x.status=424;throw x}await fail(r)}let text='';
  if(/json/.test(r.headers.get('content-type')||'')&&!/event-stream/.test(r.headers.get('content-type')||'')){const j=await r.json();text=j.choices?.[0]?.message?.content||'';onText(clean(text))}
  else await sse(r,j=>{const t=j.choices?.[0]?.delta?.content??j.choices?.[0]?.message?.content;if(t){text+=t;onText(clean(text))}else if(j.choices?.[0]?.delta&&onText.canli)onText.canli()});
  return{text:clean(text),src:[]}}
@@ -1024,7 +1027,7 @@ function keyEl(p){const w=document.createElement('div');w.className='key';
   const b=document.createElement('b');b.textContent=p.ad+' ';const sm=document.createElement('small');sm.textContent=p.custom?'senin eklediğin':p.not;b.append(sm);
   const st=document.createElement('span');st.className='chipst';st.id='st-'+p.id;const v=p.custom?p.key:D.keys[p.id];st.textContent=v?'kayıtlı':'boş';
   if(v||p.nokey){if(SON[p.id]){st.className='chipst '+SON[p.id][0];st.textContent=SON[p.id][1]}else if(v&&D.off[p.id]){st.className='chipst no';st.textContent=D.off[p.id]}else if(p.nokey)st.textContent='hazır'}
-  const help=document.createElement('small');if(p.link){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.style.color='var(--link)';a.textContent='Anahtar al';help.append(a,document.createTextNode(p.yardim?' · '+p.yardim:''))}else help.textContent=p.url||'';
+  const help=document.createElement('small');if(p.omni)help.textContent=p.yardim;else if(p.link){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.style.color='var(--link)';a.textContent='Anahtar al';help.append(a,document.createTextNode(p.yardim?' · '+p.yardim:''))}else help.textContent=p.url||'';
   const right=document.createElement('span');if(p.custom){const x=document.createElement('button');x.className='btn alt';x.style.cssText='min-height:36px;padding:0 12px;font-size:14px';x.textContent='Sil';x.onclick=()=>{collectKeys();D.custom=D.custom.filter(c=>c.id!=p.id);delete D.off[p.id];drawKeys();drawModels()};right.append(x)}
   if(p.nokey){w.append(b,st);return w}const i=document.createElement('input');i.type='password';i.autocomplete='off';i.placeholder=p.ph||'anahtarı yapıştır';i.dataset.k=p.id;i.value=v||'';i.setAttribute('aria-label',p.ad+' anahtarı');
   w.append(b,st,help,right,i);return w}
@@ -1084,7 +1087,7 @@ async function ayikla(){const cikan=[];const yaz=(id,sn,t)=>{SON[id]=[sn,t];cons
   if(keyOf(id)!==k){delete SON[id];return} /* test sürerken anahtar değişti */
   if(r.ok){yaz(id,'ok','çalışıyor');isaret(id,'');delete COOL[id];return}
   if(!r.x){yaz(id,'no','boş cevap');return}
-  const st=r.x.status,t=r.sure?'zaman aşımı':[401,403].includes(st)&&keyHint(id)?'yanlış kutu / yanlış anahtar':({401:'anahtar hatalı',403:'izin yok',404:'model yok',429:'kota doldu',402:'kredi bitti',500:'servis yoğun',503:'servis yoğun',529:'servis yoğun',0:'bağlanamadı'})[st]||(id=='gemini'&&st==400&&/api key/i.test(r.x.message)?'anahtar hatalı':'hata');
+  const st=r.x.status,t=r.sure?'zaman aşımı':[401,403].includes(st)&&keyHint(id)?'yanlış kutu / yanlış anahtar':({401:'anahtar hatalı',403:'izin yok',404:'model yok',429:'kota doldu',402:'kredi bitti',500:'servis yoğun',503:'servis yoğun',529:'servis yoğun',424:'hesap eklenmeli',0:'bağlanamadı'})[st]||(id=='gemini'&&st==400&&/api key/i.test(r.x.message)?'anahtar hatalı':'hata');
   yaz(id,'no',t);const e=$('st-'+id);if(e)e.title=nice(r.x);
   if(!p.nokey&&!r.sure&&([401,402,403,404].includes(st)||t=='anahtar hatalı')){isaret(id,t);cikan.push(nameOf(id))}}));
  if(S.prov!='auto'&&kapali(S.prov)){S.prov='auto';if(D)D.prov='auto'}
