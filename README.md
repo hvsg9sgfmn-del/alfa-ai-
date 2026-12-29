@@ -7,6 +7,10 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.6: site düzeltmesi yanlış yere yazılmaz
+- urasyapı.com için hazırlanan düzeltme Mia'nın kendi sayfasına yazılmıştı; sayfa başlığı "Alfa AI" olarak geri alındı.
+- Mia'nın kendi deposu artık site deposu olarak seçilemez; seçiliyse kendiliğinden kaldırılır.
+
 ## Sürüm 5.5: OmniRoute
 - **OmniRoute** eklendi: kendi sunucundaki yönlendirici üzerinden birçok yapay zeka tek kodla kullanılır. Panel → Diğer yapay zekalar → Başka servis ekle → OmniRoute kutusuna sunucu kurulumunun verdiği bağlantı kodunu yapıştır, "Kaydet ve test et"e bas.
 - NVIDIA ana motor olarak kalır; OmniRoute sıradaki yapay zekadır. Bağlantı köprüden geçmez, doğrudan kendi sunucuna gider.

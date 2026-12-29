@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Uras Yapı | Merter Yapı ve Tadilat Hizmetleri</title>
+<title>Alfa AI</title>
 <meta name="theme-color" content="#00463c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -351,7 +351,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.5</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.6</p>
     </details>
   </div></div>
 </div>
@@ -404,7 +404,10 @@ function migrate(o){if(!o){const s=clone(DEF);firmaDoldur(s.firm);return s}const
  /* GitHub Models 30.07.2026'da kapandı: eski anahtar GitHub kimliğine taşınır */
  const eg=s.keys.github||o.ghKey;if(eg&&!s.site.token)s.site.token=eg;delete s.keys.github;delete s.models.github;delete s.ghKey;if(s.models.sambanova=='Meta-Llama-3.3-70B-Instruct')s.models.sambanova=DEF.models.sambanova;s.off={...(o.off||{})};if(s.prov=='github')s.prov='auto';
  for(const k of['notes','kisi','yer','app','custom'])if(!Array.isArray(s[k]))s[k]=[];return s}
-let S=migrate(load('mia-s',null));
+/* Mia'nın kendi deposu, başka bir sitenin (urasyapı.com) deposu sanılmasın: düzeltmeler Mia'nın sayfasına yazılıyordu */
+const kendiDepo=o=>/(^|\/)alfa-ai-?(\.git)?\/?$/i.test(String(o.repo||'').trim())&&!/github\.io\/alfa-ai/i.test(o.url||'');
+function depoTemizle(s){if(s.site&&kendiDepo(s.site)){s.site.repo='';return true}return false}
+let S=migrate(load('mia-s',null));if(depoTemizle(S))try{localStorage.setItem('mia-s',JSON.stringify(S))}catch{}
 let chats=load('mia-c',[]),cur=null,busy=false,ctrl=null,img=null,autoProxy='';
 function store(){try{localStorage.setItem('mia-s',JSON.stringify(S))}catch{}}
 function saveChats(){try{localStorage.setItem('mia-c',JSON.stringify(chats.filter(c=>c.msgs.length).slice(0,40).map(c=>({...c,msgs:c.msgs.slice(-80).map(m=>({...m,img:undefined,b64:undefined}))}))))}catch{toast('Hafıza doldu, eski sohbetleri sil')}}
@@ -725,7 +728,7 @@ function b64utf8(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(b
 const GH_API='2026-03-10';
 async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+S.site.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+(opt.method?'':'?ref='+encodeURIComponent(S.site.branch||'main')),{...opt,headers:{'Authorization':'Bearer '+S.site.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':GH_API,...(opt.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){let m='';try{m=(await r.json()).message}catch{}const e=new Error(r.status==404?'Dosya ya da depo bulunamadı':r.status==401?'GitHub anahtarı geçersiz ya da süresi dolmuş: Panel → GitHub kimliği bölümünden yenile':r.status==403?'GitHub anahtarının izni yetmiyor: bu depo için Contents: Read and write gerekli':(m||'GitHub hatası '+r.status));e.status=r.status;throw e}return r.json()}
 async function repoFile(p){const j=await gh(p);return{text:b64utf8(j.content||''),sha:j.sha}}
-async function repoPut(path,text,msg,sha){return gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:utf8b64(text),branch:S.site.branch||'main',...(sha?{sha}:{})})})}
+async function repoPut(path,text,msg,sha){if(kendiDepo(S.site))throw new Error('Seçili depo Mia\'nın kendi deposu, sitenin değil. Düzeltme yazılmadı.');return gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:utf8b64(text),branch:S.site.branch||'main',...(sha?{sha}:{})})})}
 const gscCode=v=>{v=String(v||'').trim();const m=v.match(/content=["']([^"']+)["']/i);return(m?m[1]:v).replace(/[<>"'\s]/g,'')};
 const siteHref=()=>{try{return new URL(S.site.url).href}catch{return S.site.url}};
 const psiLink=()=>'https://pagespeed.web.dev/analysis?url='+encodeURIComponent(siteHref());
@@ -1048,7 +1051,7 @@ $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.tr
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad)return toast('Uygulamanın adını yaz');if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url;if(url&&!SAFE_URL(url))return toast('Bu adres kullanılamaz');D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
 const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.ajan=$('aAjan').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;D.off=D.off||{};for(const p of provs()){const c=D.custom.find(c=>c.id==p.id);if((c?c.key:D.keys[p.id])!==(p.custom?p.key:S.keys[p.id])||(!c&&D.models[p.id]!==S.models[p.id])){delete D.off[p.id];delete SON[p.id]}}S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.ajan=$('aAjan').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;D.off=D.off||{};for(const p of provs()){const c=D.custom.find(c=>c.id==p.id);if((c?c.key:D.keys[p.id])!==(p.custom?p.key:S.keys[p.id])||(!c&&D.models[p.id]!==S.models[p.id])){delete D.off[p.id];delete SON[p.id]}}if(depoTemizle(D)){$('wRepo').value='';toast('Mia\'nın kendi deposu site deposu olamaz, kaldırıldı')}S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
 $('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};
