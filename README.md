@@ -7,6 +7,9 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.7: kâr tutarları yerinde
+- Sürüm 5.4'teki + menüsünün stili artıdaki tutarları yerinden kaydırıyordu (Muhasebe'de sağ üstte duran tutar). İş dosyaları, tablolar, puantaj ve sohbet kartlarında düzeltildi.
+
 ## Sürüm 5.6: site düzeltmesi yanlış yere yazılmaz
 - urasyapı.com için hazırlanan düzeltme Mia'nın kendi sayfasına yazılmıştı; sayfa başlığı "Alfa AI" olarak geri alındı.
 - Mia'nın kendi deposu artık site deposu olarak seçilemez; seçiliyse kendiliğinden kaldırılır.
