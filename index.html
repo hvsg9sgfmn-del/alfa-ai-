@@ -93,6 +93,11 @@ footer{flex:none;background:var(--bg);padding:10px calc(env(safe-area-inset-righ
 .voice .top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
 .voice .top b{font:700 20px "Inter Tight",sans-serif}
 .orb{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--lime) 0 34%,#137a63 35% 62%,#0b5c4e 63%);transition:transform .3s}
+.orb{position:relative}.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:2px solid transparent;pointer-events:none}
+.orb::before{inset:-16px;border-top-color:var(--lime);border-left-color:rgba(230,245,200,.35);animation:spin 9s linear infinite}
+.orb::after{inset:-30px;border-bottom-color:rgba(230,245,200,.7);border-right-color:rgba(230,245,200,.2);animation:spin 14s linear infinite reverse}
+.orb.think::before{animation-duration:1.4s}.orb.think::after{animation-duration:2.2s}.orb.wait{opacity:.72}
+@media(prefers-reduced-motion:reduce){.orb,.orb::before,.orb::after{animation:none!important}}
 .orb.listen{animation:pulse 1.2s infinite;background:radial-gradient(circle,#fff 0 34%,var(--coral) 35% 62%,#0b5c4e 63%)}
 .orb.speak{animation:pulse .7s infinite}
 .orb.think{animation:spin 1.6s linear infinite;background:conic-gradient(var(--lime),#137a63,var(--lime))}
@@ -258,6 +263,18 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld" id="ghRepoL" style="display:none"><span>Sitenin deposu</span><select id="ghRepo"></select></label>
     </div>
 
+    <div class="sec"><h3>Kişisel asistan</h3>
+      <p class="hint">"Durum raporu", "hava nasıl", "dolar kaç", "yarın 9'da demirciyi aramamı hatırlat", "muhasebeyi aç" de; yazıyla da sesle de çalışır.</p>
+      <label class="tg"><span>Asistan karakteri <small>sakin, zeki, bir adım ilerisini düşünen</small></span><input type="checkbox" id="kKar"></label>
+      <label class="tg"><span>Günün ilk sesli açılışında durum raporu ver <small>hava, kur, hatırlatmalar, alacak ve borç</small></span><input type="checkbox" id="kSab"></label>
+      <label class="tg"><span>Sesli ekran açıkken adıyla çağırınca dinlesin <small>iPhone; 10 dakika bekler</small></span><input type="checkbox" id="kUyan"></label>
+      <div class="grid2"><label class="fld"><span>Sana nasıl hitap etsin?</span><input id="kHitap" placeholder="efendim"></label>
+      <label class="fld"><span>Hava durumu şehri</span><input id="kSehir" placeholder="İstanbul"></label></div>
+      <label class="fld"><span>Mia'nın sesi</span><select id="kSes"></select></label>
+      <button class="btn alt" id="kDinle" type="button" style="margin-top:8px">Sesi dinle</button>
+      <p class="hint">Daha doğal ses için iPhone: Ayarlar → Erişilebilirlik → Konuşulan İçerik → Sesler → Türkçe. Hava: <a href="https://open-meteo.com" target="_blank" rel="noopener" style="color:var(--link)">Open-Meteo</a>, kur: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:var(--link)">Exchange Rate API</a>.</p>
+    </div>
+
     <div class="sec"><h3>"Hey Siri, Mia" ile aç</h3>
       <p class="hint">iPhone uygulamaların kendi uyandırma sözcüğünü dinlemesine izin vermiyor, "Hey Mia" sadece Siri üzerinden çalışabiliyor. Bir kez kurarsın, sonra <b>"Hey Siri, Mia"</b> dediğinde Mia açılır ve seni hemen dinlemeye başlar. Ekran kilitliyken de çalışır, telefon önce kilidi açmanı ister.</p>
       <button class="btn" id="siriCopy" style="width:100%;margin:8px 0">Siri bağlantısını kopyala</button>
@@ -351,7 +368,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
       <label class="fld"><span>Adres</span><input id="fAdres"></label>
       <label class="fld"><span>Teklif alt notu</span><textarea id="fNot"></textarea></label>
       <button class="btn alt" id="wipe" style="margin-top:10px">Tüm sohbetleri sil</button>
-      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.7</p>
+      <p class="hint" style="margin-top:14px;text-align:center">Alfa AI · sürüm 5.8</p>
     </details>
   </div></div>
 </div>
@@ -365,6 +382,7 @@ summary.ac{min-height:44px;display:flex;align-items:center;font-weight:600}
 </div>
 
 <script src="araclar.js"></script>
+<script src="asistan.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -393,7 +411,7 @@ const PRESETS=[
  {id:'openai',ad:'OpenAI GPT-5.6 Sol',kisa:'GPT-5.6',not:'çok güçlü, ücretli',ucretli:true,yeniTok:true,vision:true,url:'https://api.openai.com/v1/chat/completions',model:'gpt-5.6-sol',link:'https://platform.openai.com/api-keys',ph:'sk-proj-…',yardim:'kullandıkça öde'},
  {id:'deepseek',ad:'DeepSeek V4 Pro',kisa:'DeepSeek',not:'güçlü, ücretli',ucretli:true,url:'https://api.deepseek.com/chat/completions',model:'deepseek-v4-pro',link:'https://platform.deepseek.com/api_keys',ph:'sk-…',yardim:'kullandıkça öde'},
  {id:'yedek',ad:'Ücretsiz yedek',kisa:'Yedek',not:'anahtar gerekmez, her zaman açık; diğerleri çalışmazsa devreye girer',url:'https://text.pollinations.ai/openai',model:'openai',vision:true,nokey:true}];
-const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],off:{},ajan:true,pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',kdv:20,cur:'TL',firm:{baslik:'URAS YAPI',ad:'',tel:'',mail:'',web:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.',onay:false},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
+const DEF={keys:Object.fromEntries(PRESETS.map(p=>[p.id,''])),models:Object.fromEntries(PRESETS.map(p=>[p.id,p.model])),custom:[],off:{},ajan:true,pin:'',prov:'auto',proxy:'',search:true,name:'Mia',extra:'',autoSpeak:true,rate:'1',ses:'',karakter:true,sabah:true,uyan:true,hitap:'efendim',sehir:'İstanbul',kdv:20,cur:'TL',firm:{baslik:'URAS YAPI',ad:'',tel:'',mail:'',web:'',vergi:'',adres:'',not:'Teklifimiz 15 gün geçerlidir.',onay:false},site:{url:'https://urasyapı.com',repo:'',branch:'main',dosya:'index.html',token:'',last:0,ozet:'',psi:'',gsc:'',freq:'1',bildir:true,duzenleyici:'https://vincen.space',bad:[],hist:[]},notes:[],kisi:[],yer:[],app:[],perm:Object.fromEntries(PERMS.map(p=>[p[0],true])),mailApp:'Apple Mail'};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 /* sitedeki (urasyapı.com) iletişim bilgileri; boş alanlara bir kez yazılır, kullanıcı onaylamadan teklife basılmaz */
@@ -507,9 +525,12 @@ function openApp(r){if(!r)return false;try{if(/^https?:/i.test(r.url))window.ope
 /* ---------- araç sekmeleri (araclar.js) ---------- */
 const AR=window.AlfaAraclar({S:()=>S,store,esc,low,toast,load,num,paraNum,paraYaz,saveChats,getText:u=>getText(u),shrink:f=>shrink(f),toB64:b=>toB64(b),loadXL:()=>loadXL(),quoteCard:(d,k,t)=>quoteCard(d,k,t),sesAc:()=>openVoice(),gonder:t=>{if(busy)return toast('Önceki cevap bitsin, sonra tekrar dene');send(t)},sor:(q,on)=>sor(q,on),arastir:(q,d,on)=>arastir(q,d,on)});
 
+/* ---------- asistan katmanı (asistan.js) ---------- */
+const AS=window.MiaAsistan({S:()=>S,store,toast,load,durum:()=>AR.durum(),dosyaVer:(b,a)=>AR.dosyaVer(b,a),sekme:t=>AR.sekmeNiyet(t),ac:id=>AR.ac(id),panel:()=>openPanel(),yeniSohbet:()=>yeniSohbet(),duyur:t=>duyur(t)});
+
 /* ---------- Mia'nın beyni: talimat ---------- */
 function sys(){const n=S.name||'Mia',on=PERMS.filter(p=>S.perm[p[0]]).map(p=>p[0]),off=PERMS.filter(p=>!S.perm[p[0]]).map(p=>p[1]);
-return (VOICE_MODE?VOICE_NOTE:'')+`Sen ${n}'sın: kullanıcının kişisel asistanı. Türkçe konuş. Kısa, net ve doğru cevap ver; önce cevabı söyle. Telefonda okunuyor: basit sorulara 1-3 cümle, uzun konularda başlık ve madde (Markdown). Bilmediğini uydurma; emin değilsen söyle. Kullanıcı "detaylı araştır" derse kapsamlı rapor yaz (Özet, Detaylar, Öneri).
+return (VOICE_MODE?VOICE_NOTE:'')+AS.karakter()+`Sen ${n}'sın: kullanıcının kişisel asistanı. Türkçe konuş. Kısa, net ve doğru cevap ver; önce cevabı söyle. Telefonda okunuyor: basit sorulara 1-3 cümle, uzun konularda başlık ve madde (Markdown). Bilmediğini uydurma; emin değilsen söyle. Kullanıcı "detaylı araştır" derse kapsamlı rapor yaz (Özet, Detaylar, Öneri).
 
 GÖREVLER: Kullanıcı bir iş yaptırmak isterse önce tek cümleyle ne hazırladığını söyle, sonra her iş için şu biçimde bir blok ekle (JSON, tek satır olabilir):
 \`\`\`islem
@@ -658,7 +679,7 @@ function rehberBtn(ft,bd,kime,tur,telEl,upd,metinEl,sub){if(telOnly(telEl.value)
   const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent=`iPhone rehberi Kestirmeler ile açılır (ilk sefer: Panel → Kişiler → "iPhone rehberi" kurulumu). İstersen numarayı yukarıya yaz, kaydederim.`;bd.append(p)}
  else if(tur!='whatsapp'){const p=document.createElement('p');p.className='st';p.style.margin='6px 0 0';p.textContent='Bu tarayıcı rehbere izin vermiyor (Android\'de Chrome izin verir). Numarayı yukarıya yaz, kaydederim.';bd.append(p)}}
 function telNorm(t){let d=String(t||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);else if(d.length==10&&d[0]=='5')d='90'+d;return d}
-function cardEl(a){const tur=a.tur;const w=document.createElement('div');w.className='card';
+function cardEl(a){const tur=a.tur;if(tur=='hatirlatma')return AS.kart(a);const w=document.createElement('div');w.className='card';
  const k=a.kime!=null?find(S.kisi,a.kime):null;
  w.innerHTML=`<div class="hd"><b>${esc(TITLE[tur]||'İşlem')}</b><small></small></div><div class="bd"></div><div class="ft"></div>`;
  const sub=w.querySelector('small'),bd=w.querySelector('.bd'),ft=w.querySelector('.ft');
@@ -875,10 +896,21 @@ inp.oninput=grow;
 inp.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();send()}};
 sendBtn.onclick=()=>busy?ctrl?.abort():(inp.value.trim()||img)?send():openVoice();
 
-async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;let st;if(!img&&!VOICE_MODE&&(st=AR.sekmeNiyet(text))){inp.value='';grow();AR.ac(st.id);return null}if(!img&&S.site.url&&S.perm.site&&siteOpenIntent(text))return quickOpen(text);let ci;if(!img&&S.perm.ara&&(ci=callIntent(text)))return quickCall(text,ci);let mn;if(!img&&(mn=AR.muhNiyet(text,cur.msgs,cur)))return muhGonder(text,mn);if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
+async function send(text){text=(text??inp.value).trim();if(busy||(!text&&!img))return null;let st,an;if(!img&&(an=AS.niyet(text,VOICE_MODE)))return yerel(text,an);if(!img&&!VOICE_MODE&&(st=AR.sekmeNiyet(text))){inp.value='';grow();AR.ac(st.id);return null}if(!img&&S.site.url&&S.perm.site&&siteOpenIntent(text))return quickOpen(text);let ci;if(!img&&S.perm.ara&&(ci=callIntent(text)))return quickCall(text,ci);let mn;if(!img&&(mn=AR.muhNiyet(text,cur.msgs,cur)))return muhGonder(text,mn);if(!anyKey()){openPanel();toast('Önce bir anahtar ekle');return null}
  const m={r:'u',c:text||'Bu fotoğrafa bak.'};if(img){m.img=URL.createObjectURL(img);m.b64=await toB64(img);clearImg()}
  if(!cur.msgs.length){cur.title=(text||'Fotoğraf').slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
  cur.msgs.push(m);inp.value='';render();return ask()}
+/* telefonda anında çözülen asistan komutları: durum raporu, hatırlatma, hava, saat, bölüm açma */
+async function yerel(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
+ const c=cur;c.msgs.push({r:'u',c:text});inp.value='';busy=true;render();grow();const k=ctrl=new AbortController();stateEl.textContent='…';let y=null;
+ try{y=await Promise.race([Promise.resolve(p),new Promise(z=>k.signal.addEventListener('abort',()=>z(null)))])}catch{y={c:'Bunu şu an yapamadım, tekrar dener misin?'}}
+ let m=null;if(y){m={r:'a',c:y.c,src:[],via:'Mia',acts:y.acts||[]};c.msgs.push(m)}stateEl.textContent='';busy=false;c.updated=Date.now();saveChats();if(cur===c)render();grow();
+ if(y&&y.sonra){if(VOICE_MODE)SONRA=y.sonra;else setTimeout(y.sonra,350)}return m}
+let SONRA=null;
+/* zamanı gelen hatırlatma: sohbete yazar, ses açıksa söyler */
+function duyur(t){if(!cur.msgs.length){cur.title=t.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}cur.msgs.push({r:'a',c:t,src:[],via:'Hatırlatma',acts:[]});cur.updated=Date.now();saveChats();if(!busy)render();toast(t);
+ if(vOn&&vPhase!='think'){stopRec();stopTalk();soyle(t)}else if(!vOn&&S.autoSpeak&&!document.hidden)speak(t)}
+
 /* "muhasebeye kaydet": doğrudan yazar, yapay zeka sadece karışık cümlede devreye girer */
 async function muhGonder(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48);if(!chats.includes(cur))chats.unshift(cur)}
  const c=cur,u={r:'u',c:text};c.msgs.push(u);inp.value='';busy=true;render();grow();const k=ctrl=new AbortController();const pt=!!p.puan;if(pt)u._pu=1;stateEl.textContent=pt?'Puantaja bakıyor':'Muhasebeye yazıyor';p.iptal=()=>k.signal.aborted;
@@ -887,7 +919,7 @@ async function muhGonder(text,p){if(!cur.msgs.length){cur.title=text.slice(0,48)
  stateEl.textContent='';busy=false;c.updated=Date.now();saveChats();if(cur===c)render();grow();return m}
 async function ask(){busy=true;grow();stateEl.textContent='…';
  const d=document.createElement('div');d.className='msg ai';const b=document.createElement('div');b.className='bub';d.append(b);log.append(d);toEnd();
- const last=cur.msgs[cur.msgs.length-1].c,search=S.search&&aramali(last);const ajan=ajanSec(last,!!cur.msgs[cur.msgs.length-1].b64),EKIP=S.ajan&&!VOICE_MODE&&EKIP_RE.test(last.toLocaleLowerCase('tr'));EK=AR.baglam(last,cur)+(ajan?'\n\nBU İŞTEKİ UZMANLIĞIN ('+ajan.ad+'): '+ajan.t:'');let web;
+ const last=cur.msgs[cur.msgs.length-1].c,search=S.search&&aramali(last);const ajan=ajanSec(last,!!cur.msgs[cur.msgs.length-1].b64),EKIP=S.ajan&&!VOICE_MODE&&EKIP_RE.test(last.toLocaleLowerCase('tr'));EK=AR.baglam(last,cur)+AS.baglam(last)+(ajan?'\n\nBU İŞTEKİ UZMANLIĞIN ('+ajan.ad+'): '+ajan.t:'');let web;
  const hist=cur.msgs.slice(-24).map(x=>({r:x.r,c:x.c,b64:x.b64}));while(hist.length&&hist[0].r!='u')hist.shift();
  ctrl=new AbortController();let text='',res=null,via='';const errs=[];
  const on=t=>{text=t;if(t)durumYaz();if(VOICE_HOOK)try{VOICE_HOOK(t)}catch{};b.innerHTML=md(strip(t)+(/```(islem|teklif)/.test(t)?'\n\n_(hazırlanıyor…)_':''));if(main.scrollHeight-main.scrollTop-main.clientHeight<160)toEnd()};
@@ -945,7 +977,7 @@ function speak(t){return new Promise(res=>{if(!('speechSynthesis' in window))ret
 const orb=$('orb'),vState=$('vState'),vText=$('vText');
 let rec=null,vOn=false,vPhase='idle',silT=0,maxT=0,miss=0,vGen=0,spoken=0,ttsQ=[],ttsBusy=false,streamDone=false,afterTalk=null;
 function vSet(c,t){orb.className='orb '+c;vState.textContent=t}
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));return vs.find(v=>/premium|enhanced|neural|natural|geliştirilmiş/i.test(v.name+' '+(v.voiceURI||'')))||vs.find(v=>/yelda|emel|seda/i.test(v.name))||vs[0]||null}catch{return null}}
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));return vs.find(v=>S.ses&&v.name==S.ses)||vs.find(v=>/premium|enhanced|neural|natural|geliştirilmiş/i.test(v.name+' '+(v.voiceURI||'')))||vs.find(v=>/yelda|emel|seda/i.test(v.name))||vs[0]||null}catch{return null}}
 const sayable=t=>plain(strip(t)).replace(/https?:\/\/\S+/g,'').replace(/[•–—]/g,', ').replace(/\s+/g,' ');
 /* konuşma kuyruğu: cevap gelirken cümle cümle okur */
 function playNext(g){if(g!==vGen||!vOn)return;if(!ttsQ.length){ttsBusy=false;if(streamDone){const f=afterTalk;afterTalk=null;f&&f()}return}
@@ -965,22 +997,33 @@ function listen(){if(!vOn)return;stopRec();vPhase='listen';vSet('listen','Dinliy
  r.onresult=e=>{fin='';mid='';for(const x of e.results)x.isFinal?fin+=x[0].transcript:mid+=x[0].transcript;vText.textContent=(fin+' '+mid).trim();clearTimeout(silT);silT=setTimeout(finish,mid?1500:900)};
  r.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){vOn&&(vPhase='idle',vSet('','Mikrofon izni gerekli: dokun ve izin ver'));r.onend=null;rec=null}};
  r.onend=()=>{if(rec!==r)return;rec=null;clearTimeout(silT);clearTimeout(maxT);if(!vOn)return;const q=(fin+' '+mid).trim();
-  if(!q){if(++miss>=3){vPhase='idle';vSet('','Buradayım. Konuşmak için dokun.');return}return setTimeout(()=>vOn&&vPhase=='listen'&&listen(),200)}
+  if(!q){if(++miss>=3){if(S.uyan!==false&&IS_IOS)return bekle();vPhase='idle';vSet('','Buradayım. Konuşmak için dokun.');return}return setTimeout(()=>vOn&&vPhase=='listen'&&listen(),200)}
   miss=0;answer(q)};
  maxT=setTimeout(finish,45000);
  try{r.start()}catch{rec=null;vPhase='idle';vSet('','Konuşmak için dokun')}}
+/* bekleme: ekran açıkken adını duyana kadar sessizce bekler, 10 dakika sonra bırakır */
+let bekBit=0;
+function bekle(yeni=true){if(!vOn)return;if(yeni)bekBit=Date.now()+600000;stopRec();if(Date.now()>bekBit){vPhase='idle';vSet('','Buradayım. Konuşmak için dokun.');return}
+ vPhase='wait';vSet('wait','"'+(S.name||'Mia')+'" de, dinleyeyim');vText.textContent='';let duy='';const r=new SR();rec=r;r.lang='tr-TR';r.interimResults=true;r.continuous=true;
+ r.onresult=e=>{duy='';for(const x of e.results)duy+=x[0].transcript+' ';if(AS.uyan(duy)==null){if(duy.length>400)try{r.stop()}catch{}return}orb.className='orb listen';clearTimeout(silT);silT=setTimeout(()=>{if(rec===r)try{r.stop()}catch{}},1200)};
+ r.onerror=e=>{if(/not-allowed|service/.test(e.error)){r.onend=null;rec=null;vPhase='idle';vSet('','Mikrofon izni gerekli: dokun ve izin ver')}};
+ r.onend=()=>{if(rec!==r)return;rec=null;clearTimeout(silT);if(!vOn||vPhase!='wait')return;const q=AS.uyan(duy);if(q==null)return setTimeout(()=>vOn&&vPhase=='wait'&&bekle(false),300);miss=0;q?answer(q):soyle('Buyurun'+(AS.hitap()?' '+AS.hitap():'')+'.')};
+ try{r.start()}catch{rec=null;vPhase='idle';vSet('','Konuşmak için dokun')}}
+/* Mia kendisi söze başlar, bitince dinler */
+function soyle(t){const g=++vGen;spoken=0;ttsQ=[];ttsBusy=false;streamDone=true;vPhase='';afterTalk=()=>setTimeout(()=>{if(g===vGen&&vOn)listen()},300);feed(t,true,g);if(!ttsBusy&&!ttsQ.length){afterTalk=null;listen()}}
+let uyanik=null;const ekranAcik=async()=>{try{uyanik=await navigator.wakeLock?.request('screen')}catch{}};
 async function answer(q){const g=++vGen;vPhase='think';vSet('think','Düşünüyorum…');vText.textContent=q;spoken=0;ttsQ=[];ttsBusy=false;streamDone=false;
  VOICE_HOOK=t=>{if(g===vGen)feed(t,false,g)};
  const m=await send(q);VOICE_HOOK=null;if(g!==vGen||!vOn)return;
  if(!m){vPhase='idle';vSet('','Bağlantıda sorun oldu. Tekrar denemek için dokun.');return}
- const acts=(m.acts||[]).some(a=>a.tur!='puankayit'&&(a.tur!='muhkayit'||a.items.some(x=>!x.id)));
- afterTalk=()=>{if(g!==vGen||!vOn)return;if(acts){closeVoice();toast('Onayın için ekranda hazır');return}setTimeout(()=>{if(g===vGen&&vOn)listen()},350)};
+ const acts=(m.acts||[]).some(a=>a.tur!='puankayit'&&a.tur!='hatirlatma'&&(a.tur!='muhkayit'||a.items.some(x=>!x.id)));
+ const son=SONRA;SONRA=null;afterTalk=()=>{if(g!==vGen||!vOn)return;if(son){closeVoice();son();return}if(acts){closeVoice();toast('Onayın için ekranda hazır');return}setTimeout(()=>{if(g===vGen&&vOn)listen()},350)};
  streamDone=true;feed(m.c,true,g);if(!ttsBusy&&!ttsQ.length){const f=afterTalk;afterTalk=null;f()}}
 function openVoice(){if(!SR){toast('Bu tarayıcıda sesli giriş yok. iPhone\'da Safari, Android\'de Chrome kullan.');return}if(!anyKey()){openPanel();return}
  vOn=true;VOICE_MODE=true;miss=0;$('voice').classList.add('show');
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{} /* iPhone'da sesi açar */
- listen()}
-function closeVoice(){if(!vOn&&!$('voice').classList.contains('show'))return;vOn=false;VOICE_MODE=false;stopRec();stopTalk();if(busy)ctrl?.abort();vPhase='idle';$('voice').classList.remove('show')}
+ ekranAcik();if(AS.raporVakti())answer('Durum raporu');else listen()}
+function closeVoice(){if(!vOn&&!$('voice').classList.contains('show'))return;vOn=false;VOICE_MODE=false;stopRec();stopTalk();if(busy)ctrl?.abort();vPhase='idle';SONRA=null;try{uyanik?.release()}catch{}uyanik=null;$('voice').classList.remove('show')}
 $('vClose').onclick=closeVoice;
 orb.onclick=()=>{if(!vOn){vOn=true;VOICE_MODE=true}
  if(vPhase=='listen'&&rec){clearTimeout(silT);try{rec.stop()}catch{};return}  /* hemen gönder */
@@ -1038,9 +1081,11 @@ function drawModels(){const M=$('modelsL');M.innerHTML='';for(const p of PRESETS
  const sel=$('sProv');sel.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;sel.append(e)};o('auto','Otomatik: önce Nemotron, olmazsa sıradaki');for(const p of [...PRESETS,...D.custom])o(p.id,'Sadece '+(p.kisa||p.ad));sel.value=D.prov||'auto'}
 const WF=[['wUrl','url'],['wRepo','repo'],['wBranch','branch'],['wDosya','dosya'],['wToken','token'],['wFreq','freq'],['wEdit','duzenleyici'],['wGsc','gsc'],['wPsi','psi']];
 const F=[['sName','name'],['sExtra','extra'],['sProv','prov'],['sProxy','proxy'],['sRate','rate'],['sKdv','kdv'],['sCur','cur']],FF=[['fBaslik','baslik'],['fAd','ad'],['fWeb','web'],['fTel','tel'],['fMail','mail'],['fVergi','vergi'],['fAdres','adres'],['fNot','not']];
-function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son tarama: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('wNotify').checked=D.site.bildir!==false;$('sAuto').checked=!!D.autoSpeak;$('aAjan').checked=D.ajan!==false;$('ajanL').innerHTML=AJANLAR.map(a=>'<li><b>'+esc(a.ad)+'</b>: '+esc(a.is)+'</li>').join('');$('sSearch').checked=!!D.search;
+function openPanel(){D=clone(S);drawKeys();drawModels();$('pinNote').textContent=S.pin?'PIN açık.':'PIN yok.';F.forEach(([i,k])=>$(i).value=D[k]??'');FF.forEach(([i,k])=>$(i).value=D.firm[k]??'');WF.forEach(([i,k])=>$(i).value=D.site[k]??'');$('wNote').textContent=D.site.last?'Son tarama: '+new Date(D.site.last).toLocaleDateString('tr-TR')+(D.site.ozet?' — '+D.site.ozet:''):'';$('wNotify').checked=D.site.bildir!==false;$('sAuto').checked=!!D.autoSpeak;$('kKar').checked=D.karakter!==false;$('kSab').checked=D.sabah!==false;$('kUyan').checked=D.uyan!==false;$('kHitap').value=D.hitap??'efendim';$('kSehir').value=D.sehir||'';sesDoldur();$('aAjan').checked=D.ajan!==false;$('ajanL').innerHTML=AJANLAR.map(a=>'<li><b>'+esc(a.ad)+'</b>: '+esc(a.is)+'</li>').join('');$('sSearch').checked=!!D.search;
  $('kurLink').href=KURULUM_URL;$('proxyNote').textContent=autoProxy?'Köprü hazır: bütün servisler çalışır.':(D.proxy?'Köprü adresi girilmiş. Emin olmak için "Köprüyü test et"e bas.':'Köprü yok: Nemotron ve Cerebras atlanır, diğerleri çalışır.');
  ghSifirla();drawPL();AR.panelCiz();$('panel').classList.add('show')}
+function sesDoldur(){const s=$('kSes');s.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;s.append(e)};o('','Otomatik: en doğal ses');try{for(const v of speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang)))o(v.name,v.name)}catch{}s.value=D.ses||'';if(s.selectedIndex<0)s.value=''}
+$('kDinle').onclick=()=>{const e=S.ses;S.ses=$('kSes').value;speak('Merhaba, ben '+(S.name||'Mia')+'. Sistemler hazır, sizi dinliyorum.');S.ses=e};
 function li(main,sub,del){const d=document.createElement('div');d.className='li';const s=document.createElement('span');s.textContent=main;if(sub){const sm=document.createElement('small');sm.textContent=sub;s.append(sm)}const x=document.createElement('button');x.className='ib';x.innerHTML=I.del;x.setAttribute('aria-label','Sil: '+main);x.onclick=del;d.append(s,x);return d}
 function drawPL(){const L=(id,arr,f)=>{const e=$(id);e.innerHTML='';if(!arr.length)e.innerHTML='<p class="empty">Henüz yok.</p>';arr.forEach((x,i)=>e.append(li(...f(x),()=>{arr.splice(i,1);drawPL()})))};
  L('Lkisi',D.kisi,x=>[x.ad,[x.mail,x.tel].filter(Boolean).join(' · ')]);L('Lyer',D.yer,x=>[x.ad,x.adres]);L('Lapp',D.app,x=>[x.ad,x.url||'Kestirme ile açılır']);$('sMailApp').value=D.mailApp||'Apple Mail';L('Lnot',D.notes,x=>[x,'']);
@@ -1051,7 +1096,7 @@ $('yAdd').onclick=()=>{const ad=$('yAd').value.trim(),adres=$('yAdres').value.tr
 $('aAdd').onclick=()=>{const ad=$('aAd').value.trim();let url=$('aUrl').value.trim();if(!ad)return toast('Uygulamanın adını yaz');if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url))url='https://'+url;if(url&&!SAFE_URL(url))return toast('Bu adres kullanılamaz');D.app.push({ad,url});$('aAd').value=$('aUrl').value='';drawPL()};
 $('nAdd').onclick=()=>{const v=$('nIn').value.trim();if(v){D.notes.push(v);$('nIn').value='';drawPL()}};
 const cleanKey=v=>String(v||'').replace(/^\s*(bearer\s+)/i,'').replace(/[\s"'“”‘’]/g,'');
-function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.ajan=$('aAjan').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;D.off=D.off||{};for(const p of provs()){const c=D.custom.find(c=>c.id==p.id);if((c?c.key:D.keys[p.id])!==(p.custom?p.key:S.keys[p.id])||(!c&&D.models[p.id]!==S.models[p.id])){delete D.off[p.id];delete SON[p.id]}}if(depoTemizle(D)){$('wRepo').value='';toast('Mia\'nın kendi deposu site deposu olamaz, kaldırıldı')}S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
+function collect(){document.querySelectorAll('#keysL input[data-k]').forEach(i=>{const id=i.dataset.k,v=cleanKey(i.value);const c=D.custom.find(c=>c.id==id);if(c)c.key=v;else D.keys[id]=v});document.querySelectorAll('#modelsL input[data-m]').forEach(i=>D.models[i.dataset.m]=i.value.trim()||DEF.models[i.dataset.m]);F.forEach(([i,k])=>D[k]=$(i).value.trim());FF.forEach(([i,k])=>D.firm[k]=$(i).value.trim());WF.forEach(([i,k])=>D.site[k]=$(i).value.trim());if(D.site.url&&!/^https?:\/\//i.test(D.site.url))D.site.url='https://'+D.site.url;D.site.token=cleanKey(D.site.token);D.site.gsc=gscCode(D.site.gsc);if(D.site.duzenleyici&&!/^https?:\/\//i.test(D.site.duzenleyici))D.site.duzenleyici='https://'+D.site.duzenleyici;D.site.bildir=$('wNotify').checked;if(D.site.bildir&&!S.site.bildir&&'Notification' in window&&Notification.permission=='default')try{Notification.requestPermission()}catch{}D.site.branch=D.site.branch||'main';D.site.dosya=D.site.dosya||'index.html';D.proxy=normProxy(D.proxy);D.mailApp=$('sMailApp').value;D.autoSpeak=$('sAuto').checked;D.karakter=$('kKar').checked;D.sabah=$('kSab').checked;D.uyan=$('kUyan').checked;D.hitap=$('kHitap').value.trim();D.sehir=$('kSehir').value.trim()||'İstanbul';D.ses=$('kSes').value;D.sonRapor=S.sonRapor;D.ajan=$('aAjan').checked;D.search=$('sSearch').checked;D.kdv=num(D.kdv);D.name=D.name||'Mia';D.pin=S.pin;D.off=D.off||{};for(const p of provs()){const c=D.custom.find(c=>c.id==p.id);if((c?c.key:D.keys[p.id])!==(p.custom?p.key:S.keys[p.id])||(!c&&D.models[p.id]!==S.models[p.id])){delete D.off[p.id];delete SON[p.id]}}if(depoTemizle(D)){$('wRepo').value='';toast('Mia\'nın kendi deposu site deposu olamaz, kaldırıldı')}S=clone(D);store();apply();for(const k in COOL)delete COOL[k]}
 function normProxy(v){v=String(v||'').trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;return v.replace(/\/+$/,'').replace(/\/ping$/,'')}
 async function pingProxy(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+'/ping',{cache:'no-store',signal:c.signal});return r.ok&&(await r.text()).trim()=='mia-kopru'}catch{return false}finally{clearTimeout(t)}}
 $('siriCopy').onclick=async()=>{collect();store();const u=siriLink();try{await navigator.clipboard.writeText(u);toast('Siri bağlantısı kopyalandı')}catch{prompt('Bağlantıyı kopyala:',u)}};

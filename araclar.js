@@ -1211,7 +1211,7 @@ function baglam(q, chat) { let o = ''; const p = S().perm; if (p.puantaj && pu.u
   if (p.sekme && /sekme|özellik/i.test(q)) { o += '\n\nMevcut sekmeler: ' + sek.l.map(t => t.ad).join(', '); const t = sek.l.find(t => t.tip && low(q).includes(low(t.ad))); if (t) { const { id, acik, html, ...x } = t; o += `\n"${t.ad}" sekmesinin şu anki tanımı (değişiklikte tamamını yeniden yaz, korunacakları koru): ${JSON.stringify(x)}` + (html ? '\nKodu:\n' + html : ''); } } return o; }
 
 /* ================= YEDEK ================= */
-const YK = k => /^(mia-s|mia-c|alfa-(sek|muh|puan|bel|tek|v-.+))$/.test(k);
+const YK = k => /^(mia-s|mia-c|alfa-(sek|muh|puan|bel|tek|hat|v-.+))$/.test(k);
 function yedekAl() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (YK(k)) o[k] = localStorage.getItem(k); } if (o['mia-s']) { const s = JSON.parse(o['mia-s']); s.keys = {}; s.pin = ''; (s.custom || []).forEach(c => c.key = ''); if (s.site) s.site.token = s.site.psi = ''; o['mia-s'] = JSON.stringify(s); } return dosyaVer(new Blob([JSON.stringify({ alfa: 1, tarih: bugun(), veri: o })], { type: 'application/json' }), dosyaAdi('Alfa yedek ' + bugun(), 'json')); }
 async function yedekYukle() { const [f] = await dosyaSec('.json,application/json'); if (!f) return; let j; try { j = JSON.parse(await f.text()); } catch {} if (!j || j.alfa !== 1 || !j.veri) throw new Error('Bu bir Alfa yedeği değil'); for (const k in j.veri) { try { if (!YK(k)) throw 0; JSON.parse(j.veri[k]); } catch { throw new Error('Yedek dosyası bozuk'); } }
   if (!confirm(`${tarihYaz(j.tarih)} tarihli yedek yüklenecek. Bu telefondaki kayıtların yerine geçer. Anahtarların ve PIN'in korunur. Devam edeyim mi?`)) return; const eski = {}; for (let i = localStorage.length; i--;) { const k = localStorage.key(i); if (YK(k)) { eski[k] = localStorage.getItem(k); } }
@@ -1226,5 +1226,7 @@ if (muh.v !== 5) {
   for (const m of muh.m) if (!muh.k.some(k => k.musteri == m.ad) && !musDosya(m.ad) && !dosyaVar(m.ad)) dosyaKur(m.ad, m.ad);
   muh.v = 5; if (dolu) muhKay();
 }
-return { aktifIs, muhNiyet, muhKomut, muhCoz, puanCoz, otoKaydet, ac, ciz, cubukCiz, sekmeNiyet, panelCiz, webBaglam, DISVERI, kart, kartDugme, kdvOf, curOf, tutarlar, tarihYaz, sysEk, baglam, yedekAl, yedekYukle, isBtn, dosyaVer, firmaBas, firmaAlt, firmaTamam, tekTemiz, birimDuz };
+/* durum raporu için kesin rakamlar */
+const durum = () => { const b = bugun(), G = pu.g.filter(g => g.tarih == b && !g.dev && g.gun); return { is: projeler().map(ad => { const s = dHesap(ad); return { ad, alacak: s.alacak, borc: s.borc, kar: s.kar }; }), usta: pu.u.length, calisan: new Set(G.map(g => g.u)).size, ustaKalan: pu.u.reduce((t, u) => t + Math.max(0, pHes(u.id).kalan), 0) }; };
+return { durum, aktifIs, muhNiyet, muhKomut, muhCoz, puanCoz, otoKaydet, ac, ciz, cubukCiz, sekmeNiyet, panelCiz, webBaglam, DISVERI, kart, kartDugme, kdvOf, curOf, tutarlar, tarihYaz, sysEk, baglam, yedekAl, yedekYukle, isBtn, dosyaVer, firmaBas, firmaAlt, firmaTamam, tekTemiz, birimDuz };
 };

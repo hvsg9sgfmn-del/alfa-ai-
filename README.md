@@ -7,6 +7,13 @@ Anahtarlar ve sohbetler sadece senin cihazında saklanır; bu depoda hiçbir ana
 - **Gemini, OpenRouter, Groq, Mistral** ve diğerleri doğrudan çalışır.
 - **NVIDIA Nemotron ve Cerebras** için bir kez köprü kurulur: [KURULUM.md](KURULUM.md)
 
+## Sürüm 5.8: kişisel asistan
+- **Durum raporu**: "günaydın" ya da "durum raporu" deyince tarih, hava, kur, günün hatırlatmaları, alacak, borç, puantaj ve dikkat edilecekler okunur. Günün ilk sesli açılışında kendiliğinden verir.
+- **Hatırlatma**: "yarın 9'da demirciyi aramamı hatırlat", "20 dakika sonra uyar", "her gün 8'de…". Uygulama açıkken Mia söyler; "Takvime ekle" ile uygulama kapalıyken telefon uyarır.
+- **Sesli komut**: hava, saat, kur, "muhasebeyi aç", "paneli aç", "yeni sohbet", "kapat".
+- **Adıyla uyanma** (iPhone): sesli ekran açıkken "Mia" deyince dinler. Ekran kapalıyken çalışmaz; onun için "Hey Siri, Mia".
+- **Karakter**: sakin, zeki, hazırcevap; hitap şekli, ses ve şehir panelden seçilir.
+
 ## Sürüm 5.7: kâr tutarları yerinde
 - Sürüm 5.4'teki + menüsünün stili artıdaki tutarları yerinden kaydırıyordu (Muhasebe'de sağ üstte duran tutar). İş dosyaları, tablolar, puantaj ve sohbet kartlarında düzeltildi.
 
